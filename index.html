@@ -3,95 +3,38 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>العراب | أ. محمود الحنفي — منصة اللغة العربية المبهجة</title>
+  <title>العراب | أ. محمود الحنفي — منصة اللغة العربية</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@500;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
-            cairo: ['Cairo', 'sans-serif'],
-            tajawal: ['Tajawal', 'sans-serif']
-          },
-          colors: {
-            joy: {
-              cream: '#FFFDF7',
-              sun: '#FFD13B',
-              amber: '#FF9F1C',
-              mint: '#0EA57E',
-              emerald: '#065F46',
-              sky: '#0284C7',
-              berry: '#E11D48',
-              ink: '#132238'
-            }
+            cairo: ['Cairo', 'sans-serif']
           }
         }
       }
     };
   </script>
   <style>
-    html {
-      scroll-behavior: smooth;
-    }
-
     body {
       font-family: 'Cairo', sans-serif;
-      background-color: #FFFDF7;
-      color: #132238;
-      background-image:
-        radial-gradient(circle at 8% 12%, rgba(255, 209, 59, 0.22) 0%, transparent 34%),
-        radial-gradient(circle at 92% 18%, rgba(14, 165, 126, 0.14) 0%, transparent 36%),
-        radial-gradient(circle at 50% 85%, rgba(2, 132, 199, 0.10) 0%, transparent 42%);
+      overflow-x: hidden;
     }
 
-    .joy-card {
-      background: #FFFFFF;
-      border: 2px solid rgba(19, 34, 56, 0.08);
-      box-shadow: 0 12px 30px -12px rgba(19, 34, 56, 0.12);
-      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    .pop-card {
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
 
-    .joy-card:hover {
-      transform: translateY(-4px);
-      border-color: #FF9F1C;
-      box-shadow: 0 18px 36px -12px rgba(255, 159, 28, 0.25);
+    .pop-card:hover {
+      transform: translateY(-5px);
     }
 
-    .btn-sun {
-      background: linear-gradient(135deg, #FFD13B 0%, #FF9F1C 100%);
-      color: #132238;
-      box-shadow: 0 8px 20px -6px rgba(255, 159, 28, 0.55);
-      transition: transform 0.2s ease, filter 0.2s ease;
-    }
-
-    .btn-sun:hover {
-      filter: brightness(1.04);
-      transform: translateY(-2px);
-    }
-
-    .btn-mint {
-      background: linear-gradient(135deg, #10B981 0%, #059669 100%);
-      color: #FFFFFF;
-      box-shadow: 0 8px 20px -6px rgba(16, 185, 129, 0.45);
-      transition: transform 0.2s ease, filter 0.2s ease;
-    }
-
-    .btn-mint:hover {
-      filter: brightness(1.05);
-      transform: translateY(-2px);
-    }
-
-    .photo-frame {
-      position: relative;
-      overflow: hidden;
-      border-radius: 1.25rem;
-      background: #EAF6F2;
-    }
-
-    .photo-frame img {
+    .img-cover {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -99,423 +42,316 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-joy-sun selection:text-joy-ink">
+<body class="min-h-screen bg-[#FFFDF7] text-[#142033] dark:bg-[#0B1120] dark:text-slate-100 transition-colors duration-300">
 
-  <!-- الشريط العلوي المبهج -->
-  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-lg border-b-2 border-joy-sun/50">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
-      <a href="#top" class="flex items-center gap-3 group shrink-0">
-        <div class="photo-frame w-12 h-12 rounded-2xl ring-2 ring-joy-sun shadow-md">
-          <img src="1001025970.jpg" alt="أ. محمود الحنفي - العراب" onerror="handleImgFallback(this, 'العرّاب')" />
+  <!-- الهيدر الكبسولة العائم (قائمة + شعار + تبديل فاتح/داكن) -->
+  <div class="sticky top-3 z-40 px-4">
+    <header class="max-w-4xl mx-auto rounded-full bg-white dark:bg-[#131C31] border-2 border-[#FF9F1C]/40 shadow-xl px-4 py-2.5 flex items-center justify-between gap-3">
+      <button onclick="toggleDrawer(true)" aria-label="فتح القائمة" class="w-11 h-11 rounded-full bg-[#FF9F1C]/15 hover:bg-[#FF9F1C]/30 text-[#FF7A00] flex items-center justify-center text-xl font-black transition">
+        ☰
+      </button>
+
+      <a href="#hero-section" class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-full overflow-hidden ring-2 ring-[#FF9F1C]">
+          <img src="1001025970.jpg" alt="العراب" class="img-cover" onerror="setFallback(this, 'العراب')" />
         </div>
-        <div>
-          <div class="flex items-center gap-2">
-            <span class="font-black text-lg sm:text-xl text-joy-ink">العراب</span>
-            <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-joy-sun text-joy-ink">محمود الحنفي</span>
-          </div>
-          <p class="text-xs font-bold text-joy-mint">اللغة العربية ببهجة وبساطة</p>
+        <div class="leading-tight">
+          <div class="font-black text-sm sm:text-base text-[#142033] dark:text-white">العراب <span class="text-[#0EA57E]">محمود الحنفي</span></div>
+          <div class="text-[11px] font-bold text-[#FF7A00]">عربي ببهجة وتفوق</div>
         </div>
       </a>
 
-      <nav class="hidden lg:flex items-center gap-1.5 text-sm font-extrabold">
-        <a href="#top" class="px-3.5 py-2 rounded-xl text-joy-ink hover:bg-joy-sun/25 transition">البداية</a>
-        <a href="#photo-gallery" class="px-3.5 py-2 rounded-xl text-joy-ink hover:bg-joy-sun/25 transition">ألبوم العراب</a>
-        <a href="#lectures-hub" class="px-3.5 py-2 rounded-xl text-joy-ink hover:bg-joy-sun/25 transition">المحاضرات والمراجعات</a>
-        <a href="#schedules-centers" class="px-3.5 py-2 rounded-xl text-joy-ink hover:bg-joy-sun/25 transition">المواعيد والسناتر</a>
-        <a href="#quick-quiz" class="px-3.5 py-2 rounded-xl text-joy-ink hover:bg-joy-sun/25 transition">اختبار سريع</a>
-      </nav>
+      <button onclick="toggleTheme()" aria-label="تبديل المظهر" class="px-3 py-1.5 rounded-full bg-[#FF7A00] text-white text-xs font-black flex items-center gap-1.5 shadow">
+        <span id="themeIcon">☀️</span>
+        <span id="themeLabel" class="hidden sm:inline">نهاري</span>
+      </button>
+    </header>
+  </div>
 
-      <div class="flex items-center gap-2.5 shrink-0">
-        <a href="https://wa.me/201147307491" target="_blank" rel="noopener" class="btn-mint px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-2">
-          <span>واتساب: 01147307491</span>
+  <!-- القائمة الجانبية المنزلقة -->
+  <div id="drawerBackdrop" onclick="toggleDrawer(false)" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex justify-start">
+    <aside onclick="event.stopPropagation()" class="w-80 max-w-[85vw] h-full bg-white dark:bg-[#131C31] p-5 flex flex-col justify-between shadow-2xl overflow-y-auto">
+      <div class="space-y-5">
+        <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-700 pb-4">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl overflow-hidden ring-2 ring-[#FF9F1C]">
+              <img src="1001025970.jpg" alt="أ. محمود الحنفي" class="img-cover" onerror="setFallback(this, 'العراب')" />
+            </div>
+            <div>
+              <div class="font-black text-base">العراب • محمود الحنفي</div>
+              <div class="text-xs font-bold text-[#0EA57E]">01147307491</div>
+            </div>
+          </div>
+          <button onclick="toggleDrawer(false)" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 font-black">✕</button>
+        </div>
+
+        <nav class="space-y-2 text-sm font-extrabold">
+          <a href="#hero-section" onclick="toggleDrawer(false)" class="flex items-center gap-3 p-3 rounded-2xl bg-[#FF9F1C]/15 text-[#142033] dark:text-white">
+            <span>🏠</span><span>البداية والترحيب</span>
+          </a>
+          <a href="#feature-cards" onclick="toggleDrawer(false)" class="flex items-center gap-3 p-3 rounded-2xl hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <span>✨</span><span>مميزات الشرح بالصور</span>
+          </a>
+          <a href="#courses-section" onclick="toggleDrawer(false)" class="flex items-center gap-3 p-3 rounded-2xl hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <span>📚</span><span>المراجعات والكورسات</span>
+          </a>
+          <a href="#schedules-section" onclick="toggleDrawer(false)" class="flex items-center gap-3 p-3 rounded-2xl hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <span>🗓️</span><span>مواعيد المجموعات والسناتر</span>
+          </a>
+        </nav>
+
+        <div class="rounded-2xl overflow-hidden border-2 border-[#0EA57E]/30">
+          <img src="1001025962.jpg" alt="المختصر المفيد للنحو" class="w-full h-44 object-cover" onerror="setFallback(this, 'نحو دون تعقيد')" />
+          <div class="p-3 bg-[#0EA57E]/10 text-xs font-extrabold text-[#065F46] dark:text-emerald-300">
+            المختصر المفيد لنحو دون تعقيد مع العراب
+          </div>
+        </div>
+      </div>
+
+      <a href="https://wa.me/201147307491" target="_blank" rel="noopener" class="mt-6 block text-center py-3 rounded-2xl bg-[#0EA57E] text-white font-black text-sm shadow-lg">
+        تواصل واتساب: 01147307491
+      </a>
+    </aside>
+  </div>
+
+  <!-- قسم البداية النابض بالحياة بصورة العراب -->
+  <section id="hero-section" class="mt-4 mx-3 sm:mx-6 rounded-[2.5rem] bg-gradient-to-b from-[#FF7A00] via-[#FF5A1F] to-[#E11D48] text-white px-5 py-10 sm:py-14 shadow-2xl">
+    <div class="max-w-5xl mx-auto text-center space-y-6">
+      <div class="relative mx-auto w-60 h-60 sm:w-72 sm:h-72 rounded-full bg-[#FFD13B] p-2 shadow-2xl ring-8 ring-white/25 overflow-hidden cursor-pointer" onclick="openPhoto('1001025970.jpg', 'أ. محمود الحنفي — بهجة الشرح والتواصل')">
+        <img src="1001025970.jpg" alt="أ. محمود الحنفي" class="w-full h-full object-cover rounded-full" onerror="setFallback(this, 'العراب')" />
+      </div>
+
+      <div class="space-y-2">
+        <span class="inline-block px-4 py-1 rounded-full bg-white/20 text-xs sm:text-sm font-black">
+          أهلاً بك يا بطل في منصة العراب
+        </span>
+        <h1 class="text-3xl sm:text-5xl font-black leading-tight">
+          منصتك الأولى لفهم <span class="text-[#FFD13B]">اللغة العربية</span> بأسلوب ممتع ومبهج
+        </h1>
+        <p class="text-sm sm:text-base text-white/90 font-bold max-w-2xl mx-auto">
+          كل قسم ودرس ومراجعة وميعاد معروض بالصورة والوضوح مع الأستاذ محمود الحنفي.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-3 pt-1">
+        <a href="#courses-section" class="px-6 py-3.5 rounded-2xl bg-[#FFD13B] text-[#142033] font-black text-sm shadow-lg hover:scale-105 transition">
+          شاهد المحاضرات بالصور
+        </a>
+        <a href="#schedules-section" class="px-6 py-3.5 rounded-2xl bg-white text-[#142033] font-black text-sm shadow-lg hover:scale-105 transition">
+          مواعيد السناتر
         </a>
       </div>
     </div>
+  </section>
 
-    <!-- تنقل سريع للشاشات الصغيرة والمتوسطة -->
-    <div class="lg:hidden border-t border-slate-100 bg-joy-cream px-3 py-2 flex items-center gap-2 overflow-x-auto text-xs font-extrabold">
-      <a href="#top" class="px-3 py-1.5 rounded-full bg-joy-sun text-joy-ink whitespace-nowrap">البداية</a>
-      <a href="#photo-gallery" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 text-joy-ink whitespace-nowrap">ألبوم الصور</a>
-      <a href="#lectures-hub" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 text-joy-ink whitespace-nowrap">المحاضرات</a>
-      <a href="#schedules-centers" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 text-joy-ink whitespace-nowrap">المواعيد</a>
-      <a href="#quick-quiz" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 text-joy-ink whitespace-nowrap">اختبار سريع</a>
+  <!-- كروت بارزة مصورة بأسلوب الصورة المرجعية الثانية -->
+  <section id="feature-cards" class="max-w-6xl mx-auto px-4 sm:px-6 pt-16 pb-10">
+    <div class="grid md:grid-cols-3 gap-x-6 gap-y-20 pt-10">
+      <!-- كارت 1 -->
+      <div class="pop-card relative bg-white dark:bg-[#131C31] rounded-3xl pt-24 pb-6 px-5 text-center shadow-xl border border-slate-100 dark:border-slate-800 cursor-pointer" onclick="openPhoto('1001025962.jpg', 'المختصر المفيد لنحو دون تعقيد')">
+        <div class="absolute -top-14 left-1/2 -translate-x-1/2 w-32 h-32 rounded-3xl overflow-hidden ring-4 ring-[#0EA57E] shadow-xl bg-[#0EA57E]">
+          <img src="1001025962.jpg" alt="نحو دون تعقيد" class="img-cover" onerror="setFallback(this, 'النحو')" />
+        </div>
+        <span class="inline-block px-3 py-0.5 rounded-full bg-[#0EA57E]/15 text-[#0EA57E] text-xs font-black mb-2">نحو دون تعقيد</span>
+        <h3 class="text-lg font-black mb-1.5">المختصر المفيد — الدفعة الرابعة</h3>
+        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-semibold leading-relaxed">
+          قواعد النحو مشروحة بصورة مبسطة ومباشرة من غير أي تعقيد أو حشو.
+        </p>
+      </div>
+
+      <!-- كارت 2 -->
+      <div class="pop-card relative bg-white dark:bg-[#131C31] rounded-3xl pt-24 pb-6 px-5 text-center shadow-xl border border-slate-100 dark:border-slate-800 cursor-pointer" onclick="openPhoto('1001025965.jpg', 'مراجعة الصرف النهائية')">
+        <div class="absolute -top-14 left-1/2 -translate-x-1/2 w-32 h-32 rounded-3xl overflow-hidden ring-4 ring-[#FF9F1C] shadow-xl bg-[#FF9F1C]">
+          <img src="1001025965.jpg" alt="مراجعة الصرف" class="img-cover" onerror="setFallback(this, 'الصرف')" />
+        </div>
+        <span class="inline-block px-3 py-0.5 rounded-full bg-[#FF9F1C]/20 text-[#D97706] text-xs font-black mb-2">مراجعة الصرف</span>
+        <h3 class="text-lg font-black mb-1.5">مراجعة الصرف النهائية</h3>
+        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-semibold leading-relaxed">
+          تنظيم ومتابعة وحل تدريبات الصرف للأزهريين بخطوات واضحة ومبهجة.
+        </p>
+      </div>
+
+      <!-- كارت 3 -->
+      <div class="pop-card relative bg-white dark:bg-[#131C31] rounded-3xl pt-24 pb-6 px-5 text-center shadow-xl border border-slate-100 dark:border-slate-800 cursor-pointer" onclick="openPhoto('1001025969.jpg', 'معلومة البرد — لام الجحود والتعليل')">
+        <div class="absolute -top-14 left-1/2 -translate-x-1/2 w-32 h-32 rounded-3xl overflow-hidden ring-4 ring-[#0284C7] shadow-xl bg-[#0284C7]">
+          <img src="1001025969.jpg" alt="معلومة البرد" class="img-cover" onerror="setFallback(this, 'فروق نحوية')" />
+        </div>
+        <span class="inline-block px-3 py-0.5 rounded-full bg-[#0284C7]/15 text-[#0284C7] text-xs font-black mb-2">تريكات وفروق</span>
+        <h3 class="text-lg font-black mb-1.5">لام الجحود ولام التعليل بالصورة</h3>
+        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-semibold leading-relaxed">
+          فرّق بين الحالات بلمحة بصرية سريعة وأمثلة توضيحية واضحة.
+        </p>
+      </div>
     </div>
-  </header>
+  </section>
 
-  <main class="flex-1">
+  <!-- قسم المراجعات والكورسات المصورة -->
+  <section id="courses-section" class="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-6">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div>
+        <span class="text-xs font-black text-[#FF7A00]">🔥 مراجعات العراب</span>
+        <h2 class="text-2xl sm:text-3xl font-black">بطاقات المراجعات بالصورة</h2>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="renderRevisions('all', this)" class="rev-btn px-4 py-2 rounded-full text-xs font-black bg-[#FF7A00] text-white">الكل</button>
+        <button onclick="renderRevisions('qadya', this)" class="rev-btn px-4 py-2 rounded-full text-xs font-black bg-white dark:bg-[#131C31] border border-slate-200 dark:border-slate-700">القاضية</button>
+        <button onclick="renderRevisions('taqfeel', this)" class="rev-btn px-4 py-2 rounded-full text-xs font-black bg-white dark:bg-[#131C31] border border-slate-200 dark:border-slate-700">التقفيل</button>
+      </div>
+    </div>
 
-    <!-- قسم البداية المبهج بصورة الأستاذ محمود الحنفي -->
-    <section id="top" class="py-12 lg:py-16">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-8 items-center">
-        <div class="lg:col-span-7 space-y-5">
-          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-joy-mint/15 text-joy-emerald font-extrabold text-xs sm:text-sm">
-            <span>🌟</span>
-            <span>منصة العراب • أ. محمود الحنفي — لغة عربية تفرح وتُفهم</span>
-          </div>
+    <div id="revisionsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </section>
 
-          <h1 class="text-3xl sm:text-5xl font-black leading-[1.25] text-joy-ink">
-            العربي مع <span class="text-joy-amber">العراب</span>
-            <span class="block text-joy-emerald mt-1">بهجة، وضوح، وتقفيل من أول مرة!</span>
-          </h1>
+  <!-- قسم المواعيد والسناتر المصورة -->
+  <section id="schedules-section" class="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-6">
+    <div>
+      <span class="text-xs font-black text-[#0EA57E]">🗓️ جداول الحصص</span>
+      <h2 class="text-2xl sm:text-3xl font-black">مواعيد المجموعات والسناتر بالصورة</h2>
+    </div>
 
-          <p class="text-slate-600 text-sm sm:text-base leading-relaxed max-w-2xl font-semibold">
-            أهلاً بك في منصة الأستاذ محمود الحنفي! جمعنا لك الشرح المبسّط، والمراجعات القوية (النحو، الصرف، القاضية، والتقفيل)، ومواعيد المجموعات والسناتر في مكان واحد مليان طاقة إيجابية وصور واضحة لكل محاضرة.
-          </p>
-
-          <div class="flex flex-wrap items-center gap-3 pt-1">
-            <a href="#lectures-hub" class="btn-sun px-6 py-3.5 rounded-2xl text-sm font-black">
-              استعرض المحاضرات بالصور
-            </a>
-            <a href="#schedules-centers" class="btn-mint px-6 py-3.5 rounded-2xl text-sm font-black">
-              شوف مواعيد المجموعات
-            </a>
-          </div>
-
-          <div class="grid grid-cols-3 gap-3.5 pt-3 max-w-lg">
-            <div class="joy-card rounded-2xl p-3.5 text-center">
-              <div class="text-xl sm:text-2xl font-black text-joy-amber">إعدادي وثانوي</div>
-              <div class="text-xs font-bold text-slate-500">عام وأزهر</div>
-            </div>
-            <div class="joy-card rounded-2xl p-3.5 text-center">
-              <div class="text-xl sm:text-2xl font-black text-joy-mint">100% بالصور</div>
-              <div class="text-xs font-bold text-slate-500">بطاقات بصرية واضحة</div>
-            </div>
-            <div class="joy-card rounded-2xl p-3.5 text-center">
-              <div class="text-xl sm:text-2xl font-black text-joy-sky">تواصل مباشر</div>
-              <div class="text-xs font-bold text-slate-500">01147307491</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- صورة رئيسية بهيجة للأستاذ مع بطاقة صورة مصغرة -->
-        <div class="lg:col-span-5">
-          <div class="joy-card rounded-[2rem] p-4 sm:p-5 space-y-4">
-            <div class="photo-frame h-80 sm:h-96 cursor-pointer" onclick="openLightbox('1001025970.jpg', 'أ. محمود الحنفي وسط طلابه بابتسامة مليئة بالبهجة والشرح الواضح')">
-              <img id="heroMainPhoto" src="1001025970.jpg" alt="أ. محمود الحنفي يشرح للطلاب بابتسامة" onerror="handleImgFallback(this, 'أ. محمود الحنفي')" />
-              <span class="absolute bottom-3 right-3 px-3.5 py-1.5 rounded-full bg-white/95 text-joy-ink text-xs font-black shadow">
-                اضغط لتكبير الصورة 🔍
-              </span>
-            </div>
-
-            <div class="grid grid-cols-3 gap-2.5">
-              <button onclick="switchHeroPhoto('1001025970.jpg')" class="photo-frame h-20 ring-2 ring-joy-sun">
-                <img src="1001025970.jpg" alt="لقطة شرح" onerror="handleImgFallback(this, 'شرح')" />
-              </button>
-              <button onclick="switchHeroPhoto('1001025962.jpg')" class="photo-frame h-20 border border-slate-200">
-                <img src="1001025962.jpg" alt="المختصر المفيد للنحو" onerror="handleImgFallback(this, 'نحو')" />
-              </button>
-              <button onclick="switchHeroPhoto('1001025963.jpg')" class="photo-frame h-20 border border-slate-200">
-                <img src="1001025963.jpg" alt="مراجعة القاضية" onerror="handleImgFallback(this, 'مراجعة')" />
-              </button>
-            </div>
-          </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div onclick="openPhoto('1001025968.jpg', 'مواعيد البداية — سنتر المستقبل')" class="pop-card rounded-3xl overflow-hidden bg-white dark:bg-[#131C31] shadow-lg border border-slate-100 dark:border-slate-800 cursor-pointer">
+        <img src="1001025968.jpg" alt="سنتر المستقبل" class="w-full h-56 object-cover" onerror="setFallback(this, 'سنتر المستقبل')" />
+        <div class="p-4">
+          <div class="text-xs font-black text-[#0EA57E]">سنتر المستقبل</div>
+          <div class="font-black text-base mt-0.5">مواعيد البداية للمراحل</div>
         </div>
       </div>
-    </section>
 
-    <!-- قسم ألبوم الصور المبهج للعراب -->
-    <section id="photo-gallery" class="py-12 lg:py-16 bg-white/70 border-y border-joy-sun/30">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-7">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div>
-            <span class="inline-block px-3.5 py-1 rounded-full bg-joy-sun/30 text-joy-ink text-xs font-black">📸 معرض الصور الكامل</span>
-            <h2 class="text-2xl sm:text-4xl font-black text-joy-ink mt-1.5">كل لحظة وبوستر للعراب بالصورة</h2>
-            <p class="text-slate-600 text-sm font-semibold mt-1">اختر أي صورة لعرضها بالحجم الكامل أو استخدمها كواجهة لأي درس.</p>
-          </div>
-          <span class="text-xs font-extrabold px-3.5 py-2 rounded-xl bg-joy-mint/10 text-joy-emerald">
-            8 صور مرفقة متصلة بالمنصة
-          </span>
-        </div>
-
-        <div id="galleryGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5"></div>
-      </div>
-    </section>
-
-    <!-- قسم المحاضرات والمراجعات (كل محاضرة بصورتها الخاصة) -->
-    <section id="lectures-hub" class="py-12 lg:py-16">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div>
-            <span class="inline-block px-3.5 py-1 rounded-full bg-joy-sky/15 text-joy-sky text-xs font-black">🎓 بنك المحاضرات المصورة</span>
-            <h2 class="text-2xl sm:text-4xl font-black text-joy-ink mt-1.5">محاضرات ومراجعات العراب</h2>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-2">
-            <button onclick="filterCards('all', this)" class="filter-chip px-4 py-2 rounded-full text-xs font-black bg-joy-sun text-joy-ink">الكل</button>
-            <button onclick="filterCards('nahw', this)" class="filter-chip px-4 py-2 rounded-full text-xs font-black bg-white border border-slate-200 text-joy-ink">النحو والصرف</button>
-            <button onclick="filterCards('revision', this)" class="filter-chip px-4 py-2 rounded-full text-xs font-black bg-white border border-slate-200 text-joy-ink">المراجعات القوية</button>
-            <button onclick="filterCards('schedules', this)" class="filter-chip px-4 py-2 rounded-full text-xs font-black bg-white border border-slate-200 text-joy-ink">جداول المواعيد</button>
-          </div>
-        </div>
-
-        <div id="cardsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-      </div>
-    </section>
-
-    <!-- قسم المواعيد والسناتر المصورة -->
-    <section id="schedules-centers" class="py-12 lg:py-16 bg-gradient-to-b from-joy-sun/15 to-joy-mint/10 border-y border-joy-sun/35">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-        <div class="text-center max-w-2xl mx-auto space-y-2">
-          <span class="inline-block px-4 py-1 rounded-full bg-white text-joy-emerald text-xs font-black shadow-sm">🗓️ مواعيد المجموعات والسناتر</span>
-          <h2 class="text-2xl sm:text-4xl font-black text-joy-ink">جداول الحصص والسناتر بالصورة</h2>
-          <p class="text-slate-600 text-sm font-semibold">بطاقات المواعيد المصورة لسنتر المستقبل وسنتر مبدع ومختلف المراحل.</p>
-        </div>
-
-        <div class="grid md:grid-cols-3 gap-6">
-          <div class="joy-card rounded-3xl p-4 space-y-4">
-            <div class="photo-frame h-56 cursor-pointer" onclick="openLightbox('1001025968.jpg', 'مواعيد البداية — سنتر المستقبل')">
-              <img src="1001025968.jpg" alt="مواعيد البداية سنتر المستقبل" onerror="handleImgFallback(this, 'سنتر المستقبل')" />
-            </div>
-            <div class="space-y-1.5 px-1">
-              <span class="text-xs font-black text-joy-emerald">سنتر المستقبل • مواعيد البداية</span>
-              <h3 class="text-lg font-black text-joy-ink">ثالثة إعدادي، ثانية إعدادي، أولى إعدادي، وثانية ثانوي أزهر</h3>
-              <p class="text-xs text-slate-600 font-semibold">تفاصيل الأيام والساعات واضحة بالكامل داخل الصورة.</p>
-            </div>
-          </div>
-
-          <div class="joy-card rounded-3xl p-4 space-y-4">
-            <div class="photo-frame h-56 cursor-pointer" onclick="openLightbox('1001025967.jpg', 'بداية الأزهر والمراحل')">
-              <img src="1001025967.jpg" alt="بداية الأزهر والمراحل" onerror="handleImgFallback(this, 'بداية الأزهر')" />
-            </div>
-            <div class="space-y-1.5 px-1">
-              <span class="text-xs font-black text-joy-amber">بداية الأزهر والمراحل</span>
-              <h3 class="text-lg font-black text-joy-ink">أولى ثانوي (أدبي وعلمي)، ثالثة إعدادي، ثانية وأولى إعدادي</h3>
-              <p class="text-xs text-slate-600 font-semibold">مواعيد منظمة وميسّرة لطلاب المعاهد والمراحل المختلفة.</p>
-            </div>
-          </div>
-
-          <div class="joy-card rounded-3xl p-4 space-y-4">
-            <div class="photo-frame h-56 cursor-pointer" onclick="openLightbox('1001025966.jpg', 'مواعيد الثانوي العام والأزهري')">
-              <img src="1001025966.jpg" alt="مواعيد الثانوي" onerror="handleImgFallback(this, 'مواعيد الثانوي')" />
-            </div>
-            <div class="space-y-1.5 px-1">
-              <span class="text-xs font-black text-joy-sky">المرحلة الثانوية • مواعيد الأسبوع</span>
-              <h3 class="text-lg font-black text-joy-ink">أولى ثانوي، ثانية ثانوي، ثالثة ثانوي عام وثالثة ثانوي أزهر</h3>
-              <p class="text-xs text-slate-600 font-semibold">متابعة مستمرة مع العراب محمود الحنفي (01147307491).</p>
-            </div>
-          </div>
+      <div onclick="openPhoto('1001025967.jpg', 'بداية الأزهر والمراحل')" class="pop-card rounded-3xl overflow-hidden bg-white dark:bg-[#131C31] shadow-lg border border-slate-100 dark:border-slate-800 cursor-pointer">
+        <img src="1001025967.jpg" alt="بداية الأزهر" class="w-full h-56 object-cover" onerror="setFallback(this, 'بداية الأزهر')" />
+        <div class="p-4">
+          <div class="text-xs font-black text-[#FF7A00]">الأزهر والمراحل</div>
+          <div class="font-black text-base mt-0.5">مواعيد ثانوي عام وأزهري وإعدادي</div>
         </div>
       </div>
-    </section>
 
-    <!-- قسم اختبار سريع مبهج مع صورة -->
-    <section id="quick-quiz" class="py-12 lg:py-16">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="joy-card rounded-[2rem] p-6 sm:p-8 grid lg:grid-cols-12 gap-8 items-center">
-          <div class="lg:col-span-4">
-            <div class="photo-frame h-72 cursor-pointer" onclick="openLightbox('1001025969.jpg', 'معلومة البرد — لام الجحود ولام التعليل مع العراب')">
-              <img src="1001025969.jpg" alt="معلومة البرد لام الجحود ولام التعليل" onerror="handleImgFallback(this, 'معلومة البرد')" />
-            </div>
-          </div>
-
-          <div class="lg:col-span-8 space-y-4">
-            <span class="inline-block px-3.5 py-1 rounded-full bg-joy-berry/10 text-joy-berry text-xs font-black">⚡ تحدي العراب السريع بالصورة</span>
-            <h2 class="text-2xl sm:text-3xl font-black text-joy-ink">اختبر نفسك في «لام الجحود» و«لام التعليل»</h2>
-            <p class="text-sm text-slate-600 font-bold">
-              في جملة: <span class="text-joy-emerald font-black">«ما كنتُ جبانًا لأهربَ»</span> — نوع اللام في «لأهربَ» هو:
-            </p>
-
-            <div class="grid sm:grid-cols-3 gap-3 pt-1">
-              <button onclick="checkJoyAnswer(this, false, 'خلي بالك! هنا (لام تعليل) لأن المعنى يعلل سبب عدم الجبن ولم تقع في خبر كان المنفية مباشرة.')" class="p-3.5 rounded-2xl border-2 border-slate-200 hover:border-joy-sun text-xs sm:text-sm font-extrabold text-joy-ink text-right transition">
-                لام جحود
-              </button>
-              <button onclick="checkJoyAnswer(this, true, 'برافو عليك! أحسنت يا بطل — لام تعليل والسبب واضح ومبهج زي العراب!')" class="p-3.5 rounded-2xl border-2 border-slate-200 hover:border-joy-mint text-xs sm:text-sm font-extrabold text-joy-ink text-right transition">
-                لام تعليل
-              </button>
-              <button onclick="checkJoyAnswer(this, false, 'ليست لام أمر — اللام هنا سبقت بفعل مضارع منصوب وتعليلية.')" class="p-3.5 rounded-2xl border-2 border-slate-200 hover:border-joy-sky text-xs sm:text-sm font-extrabold text-joy-ink text-right transition">
-                لام أمر
-              </button>
-            </div>
-
-            <div id="quizResultBox" class="hidden p-4 rounded-2xl text-xs sm:text-sm font-extrabold"></div>
-          </div>
+      <div onclick="openPhoto('1001025966.jpg', 'مواعيد الثانوي العام والأزهري')" class="pop-card rounded-3xl overflow-hidden bg-white dark:bg-[#131C31] shadow-lg border border-slate-100 dark:border-slate-800 cursor-pointer">
+        <img src="1001025966.jpg" alt="مواعيد الثانوي" class="w-full h-56 object-cover" onerror="setFallback(this, 'مواعيد الثانوي')" />
+        <div class="p-4">
+          <div class="text-xs font-black text-[#0284C7]">المرحلة الثانوية</div>
+          <div class="font-black text-base mt-0.5">جداول أيام وأوقات الحصص</div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-  </main>
-
-  <!-- فوتر مبهج -->
-  <footer class="bg-joy-ink text-white py-9">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+  <!-- فوتر مبسط -->
+  <footer class="mt-10 bg-[#142033] text-white py-8 px-4">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
       <div class="flex items-center gap-3">
-        <div class="photo-frame w-11 h-11 rounded-xl ring-2 ring-joy-sun">
-          <img src="1001025970.jpg" alt="العراب محمود الحنفي" onerror="handleImgFallback(this, 'العراب')" />
+        <div class="w-11 h-11 rounded-full overflow-hidden ring-2 ring-[#FFD13B]">
+          <img src="1001025970.jpg" alt="العراب" class="img-cover" onerror="setFallback(this, 'العراب')" />
         </div>
         <div>
-          <div class="font-black text-base text-joy-sun">العراب • أ. محمود الحنفي</div>
-          <div class="text-xs text-slate-300">تواصل وحجز: 01147307491</div>
+          <div class="font-black text-sm text-[#FFD13B]">العراب • أ. محمود الحنفي</div>
+          <div class="text-xs text-slate-300 font-bold">للحجز والاستفسار: 01147307491</div>
         </div>
       </div>
-      <div class="text-xs text-slate-300 font-bold">
-        منصة تعليمية مبهجة للغة العربية © 2026
-      </div>
+      <div class="text-xs font-bold text-slate-300">منصة العراب التعليمية © 2026</div>
     </div>
   </footer>
 
-  <!-- نافذة عرض الصورة بالحجم الكامل -->
-  <div id="lightboxModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm p-4 flex items-center justify-center" onclick="closeLightbox()">
-    <div class="max-w-2xl w-full bg-white rounded-3xl p-4 space-y-3 shadow-2xl" onclick="event.stopPropagation()">
+  <!-- نافذة عرض الصورة الكبيرة -->
+  <div id="photoModal" onclick="closePhoto()" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-xs p-4 flex items-center justify-center">
+    <div onclick="event.stopPropagation()" class="max-w-2xl w-full bg-white dark:bg-[#131C31] rounded-3xl p-4 space-y-3 shadow-2xl">
       <div class="flex items-center justify-between">
-        <p id="lightboxCaption" class="text-sm font-black text-joy-ink"></p>
-        <button onclick="closeLightbox()" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 font-black text-joy-ink">✕</button>
+        <p id="photoModalTitle" class="text-sm font-black"></p>
+        <button onclick="closePhoto()" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 font-black">✕</button>
       </div>
-      <div class="photo-frame max-h-[75vh]">
-        <img id="lightboxImg" src="" alt="صورة مكبرة" />
-      </div>
+      <img id="photoModalImg" src="" alt="صورة مكبرة" class="w-full max-h-[75vh] object-contain rounded-2xl bg-slate-950" />
     </div>
   </div>
 
   <script>
-    const ATTACHED_PHOTOS = [
-      { file: '1001025970.jpg', title: 'ابتسامة الشرح داخل الفصل', badge: 'بهجة وحماس' },
-      { file: '1001025969.jpg', title: 'معلومة البرد — لام الجحود والتعليل', badge: 'نحو' },
-      { file: '1001025968.jpg', title: 'مواعيد البداية — سنتر المستقبل', badge: 'مواعيد' },
-      { file: '1001025967.jpg', title: 'بداية الأزهر والمراحل الدراسية', badge: 'مواعيد' },
-      { file: '1001025966.jpg', title: 'مواعيد المرحلة الثانوية', badge: 'مواعيد' },
-      { file: '1001025965.jpg', title: 'مراجعة الصرف النهائية — أولى ثانوي أزهري', badge: 'صرف' },
-      { file: '1001025962.jpg', title: 'المختصر المفيد لنحو دون تعقيد', badge: 'نحو' },
-      { file: '1001025963.jpg', title: 'مراجعة القاضية — سنتر المستقبل', badge: 'مراجعة' },
-      { file: '1001025964.jpg', title: 'مراجعة التقفيل — سنتر مبدع', badge: 'مراجعة' }
-    ];
-
-    const PLATFORM_CARDS = [
+    const REVISIONS_DATA = [
       {
-        category: 'nahw',
-        image: '1001025962.jpg',
-        tag: 'نحو دون تعقيد',
-        title: 'المختصر المفيد — الدفعة الرابعة',
-        desc: 'تبسيط قواعد النحو بأسلوب واضح ومباشر يخليك تحل أي سؤال بثقة وراحة.'
-      },
-      {
-        category: 'nahw',
-        image: '1001025965.jpg',
-        tag: 'مراجعة الصرف النهائية',
-        title: 'أول ثانوي أزهري (علمي وأدبي)',
-        desc: 'مراجعة شاملة للصرف مع متابعة وتحضير منظم خطوة بخطوة.'
-      },
-      {
-        category: 'nahw',
-        image: '1001025969.jpg',
-        tag: 'تريكات النحو',
-        title: 'الفرق بين لام الجحود ولام التعليل',
-        desc: 'فروق دقيقة بتوضح إمتى تختار كل لام من غير لخبطة أو تسرع.'
-      },
-      {
-        category: 'revision',
-        image: '1001025963.jpg',
-        tag: 'مراجعة القاضية',
+        type: 'qadya',
+        img: '1001025963.jpg',
+        badge: 'مراجعة القاضية',
         title: 'مراجعة القاضية — سنتر المستقبل',
-        desc: 'حصص مراجعة مركزة ومحمّسة لتثبيت المنهج وتجهيزك للامتحان.'
+        desc: 'مراجعة قوية ومحمّسة لتثبيت المنهج والاستعداد الكامل.'
       },
       {
-        category: 'revision',
-        image: '1001025964.jpg',
-        tag: 'مراجعة التقفيل',
+        type: 'taqfeel',
+        img: '1001025964.jpg',
+        badge: 'مراجعة التقفيل',
         title: 'مراجعة التقفيل — سنتر مبدع',
-        desc: 'تقفيل المنهج بأسلوب سهل ومنظم مع ورقة المراجعة الأساسية.'
+        desc: 'تقفيل منظم وسهل مع ورقة المراجعة الأساسية.'
       },
       {
-        category: 'schedules',
-        image: '1001025968.jpg',
-        tag: 'جداول السناتر',
-        title: 'مواعيد المجموعات والبداية',
-        desc: 'اطلع على مواعيد إعدادي وثانوي وأزهر وتواصل للحجز على 01147307491.'
+        type: 'qadya',
+        img: '1001025962.jpg',
+        badge: 'المختصر المفيد',
+        title: 'نحو دون تعقيد — الدفعة الرابعة',
+        desc: 'خلاصة القواعد النحوية بأسلوب ممتع وسريع الفهم.'
       }
     ];
 
-    function handleImgFallback(imgEl, label) {
-      if (imgEl.dataset.fallbackApplied) return;
-      imgEl.dataset.fallbackApplied = '1';
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400">
-        <rect width="600" height="400" fill="#FFF3C4"/>
-        <circle cx="300" cy="165" r="70" fill="#0EA57E"/>
-        <text x="300" y="178" text-anchor="middle" font-family="Cairo, sans-serif" font-size="34" font-weight="900" fill="#FFFFFF">العراب</text>
-        <text x="300" y="275" text-anchor="middle" font-family="Cairo, sans-serif" font-size="24" font-weight="800" fill="#132238">${label}</text>
-        <text x="300" y="315" text-anchor="middle" font-family="Cairo, sans-serif" font-size="16" font-weight="700" fill="#065F46">أ. محمود الحنفي • ضع ملف الصورة بجانب الصفحة</text>
+    function setFallback(el, label) {
+      if (el.dataset.done) return;
+      el.dataset.done = '1';
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="500" height="400" viewBox="0 0 500 400">
+        <rect width="500" height="400" fill="#FFE89E"/>
+        <circle cx="250" cy="155" r="65" fill="#FF7A00"/>
+        <text x="250" y="168" text-anchor="middle" font-family="Cairo, sans-serif" font-size="30" font-weight="900" fill="#FFFFFF">العراب</text>
+        <text x="250" y="265" text-anchor="middle" font-family="Cairo, sans-serif" font-size="24" font-weight="800" fill="#142033">${label}</text>
       </svg>`;
-      imgEl.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+      el.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
     }
 
-    function switchHeroPhoto(fileName) {
-      const mainImg = document.getElementById('heroMainPhoto');
-      mainImg.dataset.fallbackApplied = '';
-      mainImg.src = fileName;
+    function toggleDrawer(open) {
+      document.getElementById('drawerBackdrop').classList.toggle('hidden', !open);
     }
 
-    function openLightbox(src, caption) {
-      const img = document.getElementById('lightboxImg');
-      img.dataset.fallbackApplied = '';
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.classList.toggle('dark');
+      document.getElementById('themeIcon').textContent = isDark ? '🌙' : '☀️';
+      document.getElementById('themeLabel').textContent = isDark ? 'ليلي' : 'نهاري';
+    }
+
+    function openPhoto(src, title) {
+      const img = document.getElementById('photoModalImg');
+      img.dataset.done = '';
       img.src = src;
-      document.getElementById('lightboxCaption').textContent = caption;
-      document.getElementById('lightboxModal').classList.remove('hidden');
+      document.getElementById('photoModalTitle').textContent = title;
+      document.getElementById('photoModal').classList.remove('hidden');
     }
 
-    function closeLightbox() {
-      document.getElementById('lightboxModal').classList.add('hidden');
+    function closePhoto() {
+      document.getElementById('photoModal').classList.add('hidden');
     }
 
-    function renderGallery() {
-      const grid = document.getElementById('galleryGrid');
-      grid.innerHTML = ATTACHED_PHOTOS.map(item => `
-        <div onclick="openLightbox('${item.file}', '${item.title}')" class="joy-card rounded-2xl p-2.5 cursor-pointer space-y-2">
-          <div class="photo-frame h-44">
-            <img src="${item.file}" alt="${item.title}" onerror="handleImgFallback(this, '${item.badge}')" />
-          </div>
-          <div class="px-1 pb-1 flex items-center justify-between gap-2">
-            <span class="text-xs font-extrabold text-joy-ink truncate">${item.title}</span>
-            <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-joy-sun/40 text-joy-ink shrink-0">${item.badge}</span>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function filterCards(category, btnEl) {
-      document.querySelectorAll('.filter-chip').forEach(b => {
-        b.className = 'filter-chip px-4 py-2 rounded-full text-xs font-black bg-white border border-slate-200 text-joy-ink';
+    function renderRevisions(type, btnEl) {
+      document.querySelectorAll('.rev-btn').forEach(b => {
+        b.className = 'rev-btn px-4 py-2 rounded-full text-xs font-black bg-white dark:bg-[#131C31] border border-slate-200 dark:border-slate-700';
       });
       if (btnEl) {
-        btnEl.className = 'filter-chip px-4 py-2 rounded-full text-xs font-black bg-joy-sun text-joy-ink';
+        btnEl.className = 'rev-btn px-4 py-2 rounded-full text-xs font-black bg-[#FF7A00] text-white';
       }
 
-      const items = category === 'all'
-        ? PLATFORM_CARDS
-        : PLATFORM_CARDS.filter(c => c.category === category);
-
-      document.getElementById('cardsGrid').innerHTML = items.map(card => `
-        <article class="joy-card rounded-3xl p-4 flex flex-col justify-between gap-4">
-          <div class="space-y-3">
-            <div class="photo-frame h-52 cursor-pointer" onclick="openLightbox('${card.image}', '${card.title}')">
-              <img src="${card.image}" alt="${card.title}" onerror="handleImgFallback(this, '${card.tag}')" />
-            </div>
-            <span class="inline-block text-[11px] font-black px-3 py-0.5 rounded-full bg-joy-mint/15 text-joy-emerald">${card.tag}</span>
-            <h3 class="text-lg font-black text-joy-ink">${card.title}</h3>
-            <p class="text-xs sm:text-sm text-slate-600 font-semibold leading-relaxed">${card.desc}</p>
+      const list = type === 'all' ? REVISIONS_DATA : REVISIONS_DATA.filter(x => x.type === type);
+      document.getElementById('revisionsGrid').innerHTML = list.map(item => `
+        <article onclick="openPhoto('${item.img}', '${item.title}')" class="pop-card rounded-3xl overflow-hidden bg-white dark:bg-[#131C31] shadow-lg border border-slate-100 dark:border-slate-800 cursor-pointer">
+          <img src="${item.img}" alt="${item.title}" class="w-full h-56 object-cover" onerror="setFallback(this, '${item.badge}')" />
+          <div class="p-4 space-y-1.5">
+            <span class="inline-block text-[11px] font-black px-2.5 py-0.5 rounded-full bg-[#FF7A00]/15 text-[#FF7A00]">${item.badge}</span>
+            <h3 class="font-black text-base">${item.title}</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300 font-semibold">${item.desc}</p>
           </div>
-          <button onclick="openLightbox('${card.image}', '${card.title}')" class="btn-sun w-full py-2.5 rounded-xl text-xs font-black">
-            عرض بطاقة المحاضرة بالصورة
-          </button>
         </article>
       `).join('');
     }
 
-    function checkJoyAnswer(btn, isCorrect, message) {
-      const box = document.getElementById('quizResultBox');
-      box.classList.remove('hidden');
-      if (isCorrect) {
-        box.className = 'p-4 rounded-2xl text-xs sm:text-sm font-extrabold bg-emerald-100 text-emerald-900 border border-emerald-300';
-      } else {
-        box.className = 'p-4 rounded-2xl text-xs sm:text-sm font-extrabold bg-amber-100 text-amber-900 border border-amber-300';
-      }
-      box.textContent = message;
-    }
-
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'Escape') {
+        closePhoto();
+        toggleDrawer(false);
+      }
     });
 
-    renderGallery();
-    filterCards('all');
+    renderRevisions('all');
   </script>
 </body>
 </html>
