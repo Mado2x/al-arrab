@@ -6,7 +6,7 @@
   <title>العراب | أ. محمود الحنفي — منصة اللغة العربية</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -14,7 +14,8 @@
       theme: {
         extend: {
           fontFamily: {
-            cairo: ['Cairo', 'sans-serif']
+            cairo: ['Cairo', 'sans-serif'],
+            amiri: ['Amiri', 'serif']
           }
         }
       }
@@ -26,12 +27,17 @@
       overflow-x: hidden;
     }
 
-    .pop-card {
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    .font-arabic-rule {
+      font-family: 'Amiri', serif;
     }
 
-    .pop-card:hover {
-      transform: translateY(-5px);
+    .joy-card {
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .joy-card:hover {
+      transform: translateY(-4px);
+      border-color: #FF9F1C;
     }
 
     .img-cover {
@@ -44,9 +50,9 @@
 </head>
 <body class="min-h-screen bg-[#FFFDF7] text-[#142033] dark:bg-[#0B1120] dark:text-slate-100 transition-colors duration-300">
 
-  <!-- الشريط العلوي الكبسولة المبهج -->
+  <!-- الشريط العلوي الكبسولة -->
   <div class="sticky top-3 z-40 px-4">
-    <header class="max-w-4xl mx-auto rounded-full bg-white dark:bg-[#131C31] border-2 border-[#FF9F1C]/45 shadow-xl px-4 py-2.5 flex items-center justify-between gap-3">
+    <header class="max-w-5xl mx-auto rounded-full bg-white dark:bg-[#131C31] border-2 border-[#FF9F1C]/45 shadow-xl px-4 py-2.5 flex items-center justify-between gap-3">
       <button onclick="toggleDrawer(true)" aria-label="فتح القائمة" class="w-11 h-11 rounded-full bg-[#FF9F1C]/15 hover:bg-[#FF9F1C]/30 text-[#FF7A00] flex items-center justify-center text-xl font-black transition">
         ☰
       </button>
@@ -56,8 +62,8 @@
           <img data-slot="logo" alt="العراب محمود الحنفي" class="img-cover" />
         </div>
         <div class="leading-tight">
-          <div class="font-black text-sm sm:text-base text-[#142033] dark:text-white">العراب <span class="text-[#0EA57E]">محمود الحنفي</span></div>
-          <div class="text-[11px] font-bold text-[#FF7A00]">عربي ببهجة وتفوق</div>
+          <div class="font-black text-sm sm:text-base">العراب <span class="text-[#0EA57E]">محمود الحنفي</span></div>
+          <div class="text-[11px] font-bold text-[#FF7A00]">منصة اللغة العربية</div>
         </div>
       </a>
 
@@ -68,7 +74,7 @@
     </header>
   </div>
 
-  <!-- القائمة الجانبية المنزلقة -->
+  <!-- القائمة الجانبية -->
   <div id="drawerBackdrop" onclick="toggleDrawer(false)" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex justify-start">
     <aside onclick="event.stopPropagation()" class="w-80 max-w-[85vw] h-full bg-white dark:bg-[#131C31] p-5 flex flex-col justify-between shadow-2xl overflow-y-auto">
       <div class="space-y-5">
@@ -85,30 +91,23 @@
           <button onclick="toggleDrawer(false)" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 font-black">✕</button>
         </div>
 
-        <nav class="space-y-2 text-sm font-extrabold">
-          <a href="#hero-section" onclick="toggleDrawer(false)" class="flex items-center gap-3 p-3 rounded-2xl bg-[#FF9F1C]/15 text-[#142033] dark:text-white">
-            <span>🏠</span><span>البداية والترحيب</span>
+        <nav class="space-y-1.5 text-sm font-extrabold">
+          <a href="#hero-section" onclick="toggleDrawer(false)" class="flex items-center gap-3 p-3 rounded-2xl bg-[#FF9F1C]/15">
+            <span>🏠</span><span>البداية والمنهج</span>
           </a>
-          <a href="#feature-cards" onclick="toggleDrawer(false)" class="flex items-center gap-3 p-3 rounded-2xl hover:bg-slate-100 dark:hover:bg-slate-800 transition">
-            <span>✨</span><span>الكروت المصورة</span>
+          <a href="#curriculum-section" onclick="toggleDrawer(false)" class="flex items-center gap-3 p-3 rounded-2xl hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <span>📖</span><span>دروس النحو والصرف والبلاغة</span>
           </a>
-          <a href="#courses-section" onclick="toggleDrawer(false)" class="flex items-center gap-3 p-3 rounded-2xl hover:bg-slate-100 dark:hover:bg-slate-800 transition">
-            <span>📚</span><span>المراجعات والكورسات</span>
+          <a href="#quiz-section" onclick="toggleDrawer(false)" class="flex items-center gap-3 p-3 rounded-2xl hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <span>📝</span><span>اختبار وتدريب فوري</span>
           </a>
-          <a href="#schedules-section" onclick="toggleDrawer(false)" class="flex items-center gap-3 p-3 rounded-2xl hover:bg-slate-100 dark:hover:bg-slate-800 transition">
-            <span>🗓️</span><span>المواعيد والسناتر</span>
+          <a href="#revisions-schedules" onclick="toggleDrawer(false)" class="flex items-center gap-3 p-3 rounded-2xl hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <span>🗓️</span><span>المراجعات والمواعيد</span>
           </a>
           <a href="#album-section" onclick="toggleDrawer(false)" class="flex items-center gap-3 p-3 rounded-2xl hover:bg-slate-100 dark:hover:bg-slate-800 transition">
-            <span>🖼️</span><span>ألبوم صور العراب</span>
+            <span>🖼️</span><span>صور العراب</span>
           </a>
         </nav>
-
-        <div class="rounded-2xl overflow-hidden border-2 border-[#0EA57E]/30 bg-[#FFE89E]">
-          <img data-slot="card1" alt="المختصر المفيد للنحو" class="w-full h-44 object-cover" />
-          <div class="p-3 bg-[#0EA57E]/10 text-xs font-extrabold text-[#065F46] dark:text-emerald-300">
-            العراب • أ. محمود الحنفي — لغة عربية مبهجة
-          </div>
-        </div>
       </div>
 
       <a href="https://wa.me/201147307491" target="_blank" rel="noopener" class="mt-6 block text-center py-3 rounded-2xl bg-[#0EA57E] text-white font-black text-sm shadow-lg">
@@ -117,159 +116,137 @@
     </aside>
   </div>
 
-  <!-- قسم البداية النابض بالحيوية -->
-  <section id="hero-section" class="mt-4 mx-3 sm:mx-6 rounded-[2.5rem] bg-gradient-to-b from-[#FF7A00] via-[#FF5A1F] to-[#E11D48] text-white px-5 py-10 sm:py-14 shadow-2xl">
-    <div class="max-w-5xl mx-auto text-center space-y-6">
-      <div class="relative mx-auto w-60 h-60 sm:w-72 sm:h-72 rounded-full bg-[#FFD13B] p-2 shadow-2xl ring-8 ring-white/25 overflow-hidden cursor-pointer" onclick="openSlotModal('hero', 'أ. محمود الحنفي — العراب')">
-        <img data-slot="hero" alt="أ. محمود الحنفي" class="w-full h-full object-cover rounded-full" />
-      </div>
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 space-y-12 pt-6 pb-14">
 
-      <div class="space-y-2">
-        <span class="inline-block px-4 py-1 rounded-full bg-white/20 text-xs sm:text-sm font-black">
-          أهلاً بك يا بطل في منصة العراب
-        </span>
-        <h1 class="text-3xl sm:text-5xl font-black leading-tight">
-          منصتك الأولى لفهم <span class="text-[#FFD13B]">اللغة العربية</span> بأسلوب ممتع ومبهج
-        </h1>
-        <p class="text-sm sm:text-base text-white/90 font-bold max-w-2xl mx-auto">
-          كل قسم ودرس ومراجعة وميعاد معروض بالصورة مع الأستاذ محمود الحنفي.
-        </p>
-      </div>
-
-      <div class="flex flex-wrap justify-center gap-3 pt-1">
-        <a href="#courses-section" class="px-6 py-3.5 rounded-2xl bg-[#FFD13B] text-[#142033] font-black text-sm shadow-lg hover:scale-105 transition">
-          شاهد المحاضرات بالصور
-        </a>
-        <a href="#schedules-section" class="px-6 py-3.5 rounded-2xl bg-white text-[#142033] font-black text-sm shadow-lg hover:scale-105 transition">
-          مواعيد السناتر
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- كروت بارزة مصورة -->
-  <section id="feature-cards" class="max-w-6xl mx-auto px-4 sm:px-6 pt-16 pb-10">
-    <div class="grid md:grid-cols-3 gap-x-6 gap-y-20 pt-10">
-      <div class="pop-card relative bg-white dark:bg-[#131C31] rounded-3xl pt-24 pb-6 px-5 text-center shadow-xl border border-slate-100 dark:border-slate-800 cursor-pointer" onclick="openSlotModal('card1', 'النحو دون تعقيد — العراب')">
-        <div class="absolute -top-14 left-1/2 -translate-x-1/2 w-32 h-32 rounded-3xl overflow-hidden ring-4 ring-[#0EA57E] shadow-xl bg-[#FFE89E]">
-          <img data-slot="card1" alt="النحو" class="img-cover" />
+    <!-- البداية المبهجة مع مضمون اللغة العربية -->
+    <section id="hero-section" class="rounded-[2.25rem] bg-gradient-to-br from-[#FF7A00] via-[#FF5A1F] to-[#E11D48] text-white p-6 sm:p-10 shadow-2xl">
+      <div class="grid lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-4">
+          <span class="inline-block px-4 py-1 rounded-full bg-white/20 text-xs sm:text-sm font-black">
+            منصة العراب • أ. محمود الحنفي
+          </span>
+          <h1 class="text-2xl sm:text-4xl lg:text-5xl font-black leading-tight">
+            اللغة العربية <span class="text-[#FFD13B]">فهم وتطبيق</span> ببهجة وبساطة
+          </h1>
+          <p class="text-sm sm:text-base text-white/95 font-bold leading-relaxed">
+            شرح القواعد النحوية والصرفية والبلاغية والأدبية بأمثلة واضحة، وتدريبات محلولة ومفسرة، مع مراجعات العراب ومواعيد المجموعات.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-1">
+            <a href="#curriculum-section" class="px-5 py-3 rounded-2xl bg-[#FFD13B] text-[#142033] font-black text-sm shadow-lg hover:scale-105 transition">
+              ابدأ قراءة الدروس والشرح
+            </a>
+            <a href="#quiz-section" class="px-5 py-3 rounded-2xl bg-white text-[#142033] font-black text-sm shadow-lg hover:scale-105 transition">
+              حل اختبار النحو والبلاغة
+            </a>
+          </div>
         </div>
-        <span class="inline-block px-3 py-0.5 rounded-full bg-[#0EA57E]/15 text-[#0EA57E] text-xs font-black mb-2">نحو دون تعقيد</span>
-        <h3 class="text-lg font-black mb-1.5">المختصر المفيد مع العراب</h3>
-        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-semibold leading-relaxed">
-          قواعد النحو مشروحة بصورة مبسطة ومباشرة من غير تعقيد.
-        </p>
+
+        <div class="lg:col-span-5">
+          <div onclick="openSlotModal('hero', 'أ. محمود الحنفي — العراب')" class="relative mx-auto w-56 h-56 sm:w-64 sm:h-64 rounded-full bg-[#FFD13B] p-2 ring-8 ring-white/25 shadow-2xl overflow-hidden cursor-pointer">
+            <img data-slot="hero" alt="أ. محمود الحنفي" class="w-full h-full object-cover rounded-full" />
+          </div>
+        </div>
       </div>
+    </section>
 
-      <div class="pop-card relative bg-white dark:bg-[#131C31] rounded-3xl pt-24 pb-6 px-5 text-center shadow-xl border border-slate-100 dark:border-slate-800 cursor-pointer" onclick="openSlotModal('card2', 'مراجعة الصرف النهائية')">
-        <div class="absolute -top-14 left-1/2 -translate-x-1/2 w-32 h-32 rounded-3xl overflow-hidden ring-4 ring-[#FF9F1C] shadow-xl bg-[#FFE89E]">
-          <img data-slot="card2" alt="الصرف" class="img-cover" />
+    <!-- قسم الدروس والمضمون التعليمي (النحو - الصرف - البلاغة - الأدب والنصوص) -->
+    <section id="curriculum-section" class="space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-black text-[#0EA57E]">📖 المضمون الدراسي</span>
+          <h2 class="text-2xl sm:text-3xl font-black">دروس وقواعد اللغة العربية</h2>
         </div>
-        <span class="inline-block px-3 py-0.5 rounded-full bg-[#FF9F1C]/20 text-[#D97706] text-xs font-black mb-2">مراجعة الصرف</span>
-        <h3 class="text-lg font-black mb-1.5">مراجعة الصرف والتطبيق</h3>
-        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-semibold leading-relaxed">
-          تنظيم ومتابعة وحل تدريبات بخطوات واضحة ومبهجة.
-        </p>
-      </div>
 
-      <div class="pop-card relative bg-white dark:bg-[#131C31] rounded-3xl pt-24 pb-6 px-5 text-center shadow-xl border border-slate-100 dark:border-slate-800 cursor-pointer" onclick="openSlotModal('card3', 'تريكات وفروق مع العراب')">
-        <div class="absolute -top-14 left-1/2 -translate-x-1/2 w-32 h-32 rounded-3xl overflow-hidden ring-4 ring-[#0284C7] shadow-xl bg-[#FFE89E]">
-          <img data-slot="card3" alt="تريكات النحو" class="img-cover" />
-        </div>
-        <span class="inline-block px-3 py-0.5 rounded-full bg-[#0284C7]/15 text-[#0284C7] text-xs font-black mb-2">تريكات وفروق</span>
-        <h3 class="text-lg font-black mb-1.5">معلومات وتريكات بالصورة</h3>
-        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-semibold leading-relaxed">
-          فرّق بين القواعد بلمحة بصرية سريعة وممتعة.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- قسم المراجعات والكورسات المصورة -->
-  <section id="courses-section" class="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-6">
-    <div>
-      <span class="text-xs font-black text-[#FF7A00]">🔥 مراجعات العراب</span>
-      <h2 class="text-2xl sm:text-3xl font-black">بطاقات المراجعات بالصورة</h2>
-    </div>
-
-    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      <article onclick="openSlotModal('rev1', 'مراجعة القاضية — سنتر المستقبل')" class="pop-card rounded-3xl overflow-hidden bg-white dark:bg-[#131C31] shadow-lg border border-slate-100 dark:border-slate-800 cursor-pointer">
-        <div class="h-56 bg-[#FFE89E]"><img data-slot="rev1" alt="مراجعة القاضية" class="img-cover" /></div>
-        <div class="p-4 space-y-1">
-          <span class="inline-block text-[11px] font-black px-2.5 py-0.5 rounded-full bg-[#FF7A00]/15 text-[#FF7A00]">مراجعة القاضية</span>
-          <h3 class="font-black text-base">مراجعة القاضية مع العراب</h3>
-          <p class="text-xs text-slate-600 dark:text-slate-300 font-semibold">مراجعة قوية ومحمّسة لتثبيت المنهج.</p>
-        </div>
-      </article>
-
-      <article onclick="openSlotModal('rev2', 'مراجعة التقفيل — سنتر مبدع')" class="pop-card rounded-3xl overflow-hidden bg-white dark:bg-[#131C31] shadow-lg border border-slate-100 dark:border-slate-800 cursor-pointer">
-        <div class="h-56 bg-[#FFE89E]"><img data-slot="rev2" alt="مراجعة التقفيل" class="img-cover" /></div>
-        <div class="p-4 space-y-1">
-          <span class="inline-block text-[11px] font-black px-2.5 py-0.5 rounded-full bg-[#0EA57E]/15 text-[#0EA57E]">مراجعة التقفيل</span>
-          <h3 class="font-black text-base">مراجعة التقفيل السريعة</h3>
-          <p class="text-xs text-slate-600 dark:text-slate-300 font-semibold">تقفيل منظم وسهل مع ورقة المراجعة.</p>
-        </div>
-      </article>
-
-      <article onclick="openSlotModal('rev3', 'حصص وبوسترات العراب')" class="pop-card rounded-3xl overflow-hidden bg-white dark:bg-[#131C31] shadow-lg border border-slate-100 dark:border-slate-800 cursor-pointer">
-        <div class="h-56 bg-[#FFE89E]"><img data-slot="rev3" alt="حصص العراب" class="img-cover" /></div>
-        <div class="p-4 space-y-1">
-          <span class="inline-block text-[11px] font-black px-2.5 py-0.5 rounded-full bg-[#0284C7]/15 text-[#0284C7]">متابعة مستمرة</span>
-          <h3 class="font-black text-base">تدريبات ومراجعات أ. محمود الحنفي</h3>
-          <p class="text-xs text-slate-600 dark:text-slate-300 font-semibold">اضغط على أي صورة لعرضها وتغييرها بسهولة.</p>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <!-- قسم المواعيد والسناتر المصورة -->
-  <section id="schedules-section" class="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-6">
-    <div>
-      <span class="text-xs font-black text-[#0EA57E]">🗓️ جداول الحصص</span>
-      <h2 class="text-2xl sm:text-3xl font-black">مواعيد المجموعات والسناتر بالصورة</h2>
-    </div>
-
-    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      <div onclick="openSlotModal('sch1', 'مواعيد البداية — سنتر المستقبل')" class="pop-card rounded-3xl overflow-hidden bg-white dark:bg-[#131C31] shadow-lg border border-slate-100 dark:border-slate-800 cursor-pointer">
-        <div class="h-56 bg-[#FFE89E]"><img data-slot="sch1" alt="سنتر المستقبل" class="img-cover" /></div>
-        <div class="p-4">
-          <div class="text-xs font-black text-[#0EA57E]">سنتر المستقبل</div>
-          <div class="font-black text-base mt-0.5">مواعيد البداية للمراحل</div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="filterLessons('all', this)" class="lesson-tab px-4 py-2 rounded-full text-xs font-black bg-[#FF7A00] text-white">كل الفروع</button>
+          <button onclick="filterLessons('nahw', this)" class="lesson-tab px-4 py-2 rounded-full text-xs font-black bg-white dark:bg-[#131C31] border border-slate-200 dark:border-slate-700">النحو</button>
+          <button onclick="filterLessons('sarf', this)" class="lesson-tab px-4 py-2 rounded-full text-xs font-black bg-white dark:bg-[#131C31] border border-slate-200 dark:border-slate-700">الصرف</button>
+          <button onclick="filterLessons('balagha', this)" class="lesson-tab px-4 py-2 rounded-full text-xs font-black bg-white dark:bg-[#131C31] border border-slate-200 dark:border-slate-700">البلاغة والأدب</button>
         </div>
       </div>
 
-      <div onclick="openSlotModal('sch2', 'بداية الأزهر والمراحل')" class="pop-card rounded-3xl overflow-hidden bg-white dark:bg-[#131C31] shadow-lg border border-slate-100 dark:border-slate-800 cursor-pointer">
-        <div class="h-56 bg-[#FFE89E]"><img data-slot="sch2" alt="بداية الأزهر" class="img-cover" /></div>
-        <div class="p-4">
-          <div class="text-xs font-black text-[#FF7A00]">الأزهر والمراحل</div>
-          <div class="font-black text-base mt-0.5">مواعيد ثانوي عام وأزهري وإعدادي</div>
+      <div id="lessonsGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- قسم الاختبار التفاعلي مع التصحيح والتفسير -->
+    <section id="quiz-section" class="rounded-[2rem] bg-white dark:bg-[#131C31] border-2 border-[#FF9F1C]/30 p-6 sm:p-8 shadow-xl space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
+        <div>
+          <span class="text-xs font-black text-[#FF7A00]">📝 تدريب وتقييم</span>
+          <h2 class="text-2xl sm:text-3xl font-black">اختبر فهمك في النحو والصرف والبلاغة</h2>
+        </div>
+        <div id="quizScoreBadge" class="px-4 py-2 rounded-2xl bg-[#FFD13B]/30 text-[#142033] dark:text-[#FFD13B] text-xs sm:text-sm font-black">
+          الدرجة: لم يُسلَّم بعد
         </div>
       </div>
 
-      <div onclick="openSlotModal('sch3', 'مواعيد الأسبوع والسناتر')" class="pop-card rounded-3xl overflow-hidden bg-white dark:bg-[#131C31] shadow-lg border border-slate-100 dark:border-slate-800 cursor-pointer">
-        <div class="h-56 bg-[#FFE89E]"><img data-slot="sch3" alt="مواعيد الأسبوع" class="img-cover" /></div>
-        <div class="p-4">
-          <div class="text-xs font-black text-[#0284C7]">جداول المواعيد</div>
-          <div class="font-black text-base mt-0.5">أيام وأوقات الحصص مع العراب</div>
-        </div>
-      </div>
-    </div>
-  </section>
+      <div id="quizQuestionsList" class="space-y-5"></div>
 
-  <!-- ألبوم الصور المكتشفة تلقائياً من المستودع -->
-  <section id="album-section" class="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-5">
-    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-3">
+        <button onclick="gradeFullQuiz()" class="px-6 py-3 rounded-2xl bg-[#0EA57E] hover:bg-[#059669] text-white font-black text-sm shadow-lg transition">
+          اعتماد الإجابات وعرض التفسير
+        </button>
+        <button onclick="resetFullQuiz()" class="px-5 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 font-black text-sm transition">
+          إعادة المحاولة
+        </button>
+      </div>
+    </section>
+
+    <!-- قسم المراجعات والمواعيد المصورة -->
+    <section id="revisions-schedules" class="space-y-6">
       <div>
-        <span class="text-xs font-black text-[#0EA57E]">🖼️ معرض صور المستودع</span>
-        <h2 class="text-2xl sm:text-3xl font-black">صور العراب المتاحة في المستودع</h2>
+        <span class="text-xs font-black text-[#0284C7]">🗓️ مراجعات وجداول العراب</span>
+        <h2 class="text-2xl sm:text-3xl font-black">مراجعات القاضية والتقفيل ومواعيد السناتر</h2>
       </div>
-      <span id="detectedCountBadge" class="px-3.5 py-1.5 rounded-full bg-[#FFD13B]/35 text-xs font-black">جاري فحص الصور...</span>
-    </div>
-    <div id="albumGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4"></div>
-  </section>
 
-  <!-- فوتر مبسط -->
-  <footer class="mt-10 bg-[#142033] text-white py-8 px-4">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div onclick="openSlotModal('rev1', 'مراجعة القاضية — سنتر المستقبل')" class="joy-card rounded-3xl overflow-hidden bg-white dark:bg-[#131C31] border border-slate-100 dark:border-slate-800 shadow-md cursor-pointer">
+          <div class="h-44 bg-[#FFE89E]"><img data-slot="rev1" alt="مراجعة القاضية" class="img-cover" /></div>
+          <div class="p-4">
+            <div class="text-xs font-black text-[#FF7A00]">مراجعة القاضية</div>
+            <div class="font-black text-sm mt-1">تدريب شامل وحل مكثف</div>
+          </div>
+        </div>
+
+        <div onclick="openSlotModal('rev2', 'مراجعة التقفيل — سنتر مبدع')" class="joy-card rounded-3xl overflow-hidden bg-white dark:bg-[#131C31] border border-slate-100 dark:border-slate-800 shadow-md cursor-pointer">
+          <div class="h-44 bg-[#FFE89E]"><img data-slot="rev2" alt="مراجعة التقفيل" class="img-cover" /></div>
+          <div class="p-4">
+            <div class="text-xs font-black text-[#0EA57E]">مراجعة التقفيل</div>
+            <div class="font-black text-sm mt-1">تقفيل القواعد والمنهج</div>
+          </div>
+        </div>
+
+        <div onclick="openSlotModal('sch1', 'مواعيد البداية — سنتر المستقبل')" class="joy-card rounded-3xl overflow-hidden bg-white dark:bg-[#131C31] border border-slate-100 dark:border-slate-800 shadow-md cursor-pointer">
+          <div class="h-44 bg-[#FFE89E]"><img data-slot="sch1" alt="مواعيد سنتر المستقبل" class="img-cover" /></div>
+          <div class="p-4">
+            <div class="text-xs font-black text-[#0284C7]">سنتر المستقبل</div>
+            <div class="font-black text-sm mt-1">مواعيد المراحل والبداية</div>
+          </div>
+        </div>
+
+        <div onclick="openSlotModal('sch2', 'مواعيد الثانوي والأزهر')" class="joy-card rounded-3xl overflow-hidden bg-white dark:bg-[#131C31] border border-slate-100 dark:border-slate-800 shadow-md cursor-pointer">
+          <div class="h-44 bg-[#FFE89E]"><img data-slot="sch2" alt="مواعيد الثانوي والأزهر" class="img-cover" /></div>
+          <div class="p-4">
+            <div class="text-xs font-black text-[#E11D48]">ثانوي عام وأزهري</div>
+            <div class="font-black text-sm mt-1">جداول الحصص الأسبوعية</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ألبوم الصور المتاحة -->
+    <section id="album-section" class="space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-xl sm:text-2xl font-black">صور العراب المتاحة في المنصة</h2>
+        <span id="detectedCountBadge" class="px-3 py-1 rounded-full bg-[#FFD13B]/35 text-xs font-black">جاري فحص الصور...</span>
+      </div>
+      <div id="albumGrid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 gap-3.5"></div>
+    </section>
+
+  </main>
+
+  <!-- فوتر -->
+  <footer class="bg-[#142033] text-white py-7 px-4">
     <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
       <div class="flex items-center gap-3">
         <div class="w-11 h-11 rounded-full overflow-hidden ring-2 ring-[#FFD13B] bg-[#FFE89E]">
@@ -280,27 +257,134 @@
           <div class="text-xs text-slate-300 font-bold">للحجز والاستفسار: 01147307491</div>
         </div>
       </div>
-      <div class="text-xs font-bold text-slate-300">منصة العراب التعليمية © 2026</div>
+      <div class="text-xs font-bold text-slate-300">منصة اللغة العربية © 2026</div>
     </div>
   </footer>
 
+  <!-- نافذة قراءة الدرس وتفاصيله -->
+  <div id="lessonModal" onclick="closeLessonModal()" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs p-4 flex items-center justify-center overflow-y-auto">
+    <div onclick="event.stopPropagation()" class="max-w-2xl w-full bg-white dark:bg-[#131C31] rounded-3xl p-5 sm:p-6 space-y-4 shadow-2xl my-auto">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span id="lessonModalBranch" class="inline-block text-xs font-black px-3 py-0.5 rounded-full bg-[#0EA57E]/15 text-[#0EA57E]"></span>
+          <h3 id="lessonModalTitle" class="text-xl font-black mt-1"></h3>
+        </div>
+        <button onclick="closeLessonModal()" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 font-black shrink-0">✕</button>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-[#FFF8DC] dark:bg-slate-900 border-r-4 border-[#FF9F1C]">
+        <div class="text-xs font-black text-[#FF7A00] mb-1">خلاصة القاعدة</div>
+        <p id="lessonModalRule" class="text-sm font-bold leading-relaxed"></p>
+      </div>
+
+      <div class="space-y-2">
+        <div class="text-xs font-black text-[#0EA57E]">أمثلة تطبيقية وإعراب/تحليل</div>
+        <div id="lessonModalExamples" class="space-y-2 text-xs sm:text-sm font-semibold"></div>
+      </div>
+
+      <div class="flex flex-wrap justify-between items-center gap-3 pt-2 border-t border-slate-100 dark:border-slate-800">
+        <button id="lessonModalImgBtn" class="px-4 py-2.5 rounded-xl bg-[#FF9F1C]/20 text-[#FF7A00] font-black text-xs">
+          عرض/تغيير صورة الدرس
+        </button>
+        <button onclick="closeLessonModal()" class="px-5 py-2.5 rounded-xl bg-[#142033] text-white font-black text-xs">
+          إغلاق الدرس
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- نافذة معاينة وتبديل صورة القسم -->
-  <div id="photoModal" onclick="closeModal()" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-xs p-4 flex items-center justify-center">
+  <div id="photoModal" onclick="closePhotoModal()" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-xs p-4 flex items-center justify-center">
     <div onclick="event.stopPropagation()" class="max-w-2xl w-full bg-white dark:bg-[#131C31] rounded-3xl p-4 sm:p-5 space-y-4 shadow-2xl">
       <div class="flex items-center justify-between">
-        <p id="modalTitle" class="text-sm sm:text-base font-black"></p>
-        <button onclick="closeModal()" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 font-black">✕</button>
+        <p id="photoModalTitle" class="text-sm sm:text-base font-black"></p>
+        <button onclick="closePhotoModal()" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 font-black">✕</button>
       </div>
-      <img id="modalImg" src="" alt="صورة مكبرة" class="w-full max-h-[65vh] object-contain rounded-2xl bg-slate-950" />
-      <div id="modalPicker" class="space-y-2">
+      <img id="photoModalImg" src="" alt="صورة مكبرة" class="w-full max-h-[65vh] object-contain rounded-2xl bg-slate-950" />
+      <div id="photoModalPicker" class="space-y-2">
         <div class="text-xs font-black text-[#FF7A00]">اختر صورة أخرى من صورك لهذا المكان:</div>
-        <div id="modalThumbRow" class="flex gap-2 overflow-x-auto pb-1"></div>
+        <div id="photoModalThumbs" class="flex gap-2 overflow-x-auto pb-1"></div>
       </div>
     </div>
   </div>
 
   <script>
-    // قائمة مرشحة بأسماء صورك المرفوعة على GitHub والأسماء الأصلية
+    const LESSONS = [
+      {
+        id: 'l1',
+        branch: 'nahw',
+        branchLabel: 'النحو',
+        slot: 'card1',
+        title: 'لام الجحود ولام التعليل والفارق بينهما',
+        summary: 'متى تكون اللام جحودًا تنصب المضارع بعدها، ومتى تكون تعليلًا؟',
+        rule: 'لام الجحود تُسبق بـ (كون منفي: ما كان / لم يكن) وتقع في خبر كان، فتفيد إنكار الفعل بشدة. أما لام التعليل فتفيد بيان سبب حدوث الفعل دون اشتراط كون منفي.',
+        examples: [
+          '«ما كنتُ لأهملَ واجبي»: (لأهملَ) فعل مضارع منصوب بلام الجحود وعلامة نصبه الفتحة لأنها سُبقت بكون منفي.',
+          '«ذاكرْتُ لأتفوقَ»: (لأتفوقَ) فعل مضارع منصوب بلام التعليل لأنها توضح سبب المذاكرة.'
+        ]
+      },
+      {
+        id: 'l2',
+        branch: 'nahw',
+        branchLabel: 'النحو',
+        slot: 'card3',
+        title: 'المعرب والمبني من الأفعال والأسماء',
+        summary: 'الفرق بين الحالة الإعرابية المتغيرة والبناء الثابت على آخر الكلمة.',
+        rule: 'الأصل في الأسماء الإعراب إلا الضمائر وأسماء الإشارة (عدا هذان/هاتان) والأسماء الموصولة (عدا اللذان/اللتان) وأسماء الشرط والاستفهام وبعض الظروف. والفعل المضارع يُبنى إذا اتصل بنون النسوة أو نون التوكيد المباشرة.',
+        examples: [
+          '«الطالباتُ يكتبْنَ الدرسَ»: (يكتبْنَ) فعل مضارع مبني على السكون لاتصاله بنون النسوة.',
+          '«الحقُّ منتصرٌ»: (الحقُّ) مبتدأ مرفوع بالضمة الظاهرة لأنه اسم معرب.'
+        ]
+      },
+      {
+        id: 'l3',
+        branch: 'sarf',
+        branchLabel: 'الصرف',
+        slot: 'card2',
+        title: 'الميزان الصرفي وأصول الكلمات',
+        summary: 'كيف تزن الكلمة وتردها إلى أصلها الثلاثي (ف - ع - ل) بسهولة؟',
+        rule: 'نقابل الحروف الأصول للكلمة بـ (الفاء والعين واللام)؛ فإذا حُذف حرف من أصل الكلمة في النطق أو الصرف حُذف ما يقابله في الميزان، وإذا زيد حرف أضفناه في الميزان.',
+        examples: [
+          'وزن (قُلْ): أصلها (قَوَلَ) وحُذفت واو العين، فوزنها (فُلْ).',
+          'وزن (استخرج): أصلها (خ ر ج) مع زيادة الهمزة والسين والتاء، فوزنها (استفعل).'
+        ]
+      },
+      {
+        id: 'l4',
+        branch: 'balagha',
+        branchLabel: 'البلاغة والأدب',
+        slot: 'rev1',
+        title: 'التشبيه البليغ والاستعارة وسر الجمال',
+        summary: 'كيف تحدد نوع الصورة البيانية وتذكر أثرها الفني بدقة؟',
+        rule: 'التشبيه البليغ يجمع المشبه والمشبه به فقط بلا أداة ولا وجه شبه. الاستعارة المكنية تحذف المشبه به وتُبقي من لوازمه، والتصريحية تُصرّح بالمشبه به وتحذف المشبه.',
+        examples: [
+          '«العلمُ نورٌ»: تشبيه بليغ يبرز قيمة العلم ووضوح أثره.',
+          '«ابتسمَ الصباحُ»: استعارة مكنية صوّر الصباح بإنسان يبتسم، وسر جمالها التشخيص.'
+        ]
+      }
+    ];
+
+    const QUIZ_ITEMS = [
+      {
+        q: 'في قولنا: (لم يكنِ المؤمنُ ليقصرَ في حقه)، نوع اللام في (ليقصرَ):',
+        options: ['لام جحود', 'لام تعليل', 'لام الأمر', 'حرف جر أصلي'],
+        answer: 0,
+        explain: 'سُبقت بـ (لم يكن) وهو كون منفي، واللام واقعة في خبر كان المنفية؛ فهي لام جحود.'
+      },
+      {
+        q: 'ما وزن الفعل (اقضِ) في قولنا: (اقضِ بالحق بين الناس)؟',
+        options: ['افعل', 'افعِ', 'افعلْ', 'تفعّل'],
+        answer: 1,
+        explain: 'أصل الكلمة (قَضَى) ولامها حرف علة حُذف في الأمر، فيُحذف ما يقابله في الميزان فيصير (افعِ).'
+      },
+      {
+        q: 'في عبارة: (تحدّث الكتابُ عن تاريخ الأمة)، الصورة البيانية هي:',
+        options: ['استعارة مكنية', 'استعارة تصريحية', 'تشبيه مجمل', 'كناية عن نسبة'],
+        answer: 0,
+        explain: 'شُبّه الكتاب بإنسان يتحدث وحُذف المشبه به (الإنسان) مع بقاء صفة من صفاته (تحدّث)؛ فهي استعارة مكنية.'
+      }
+    ];
+
     const CANDIDATE_IMAGES = [
       'FB_IMG_1796678936605.jpg',
       'FB_IMG_1796678944988.jpg',
@@ -331,21 +415,19 @@
       card3: 3,
       rev1: 4,
       rev2: 5,
-      rev3: 6,
-      sch1: 7,
-      sch2: 8,
-      sch3: 9
+      sch1: 6,
+      sch2: 7
     };
 
     let validImages = [];
     let activeSlotKey = null;
 
-    function makePlaceholderSvg(text) {
+    function makePlaceholderSvg(label) {
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="500" height="400" viewBox="0 0 500 400">
         <rect width="500" height="400" fill="#FFE89E"/>
-        <circle cx="250" cy="155" r="64" fill="#FF7A00"/>
-        <text x="250" y="168" text-anchor="middle" font-family="Cairo, sans-serif" font-size="30" font-weight="900" fill="#FFFFFF">العراب</text>
-        <text x="250" y="265" text-anchor="middle" font-family="Cairo, sans-serif" font-size="22" font-weight="800" fill="#142033">${text}</text>
+        <circle cx="250" cy="155" r="62" fill="#FF7A00"/>
+        <text x="250" y="168" text-anchor="middle" font-family="Cairo, sans-serif" font-size="28" font-weight="900" fill="#FFFFFF">العراب</text>
+        <text x="250" y="265" text-anchor="middle" font-family="Cairo, sans-serif" font-size="22" font-weight="800" fill="#142033">${label}</text>
       </svg>`;
       return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
     }
@@ -353,110 +435,184 @@
     function probeImages() {
       return new Promise((resolve) => {
         const found = [];
-        let completed = 0;
-
-        if (!CANDIDATE_IMAGES.length) {
-          resolve(found);
-          return;
-        }
-
+        let done = 0;
+        if (!CANDIDATE_IMAGES.length) return resolve(found);
         CANDIDATE_IMAGES.forEach((src) => {
-          const tester = new Image();
-          tester.onload = () => {
+          const img = new Image();
+          img.onload = () => {
             found.push(src);
-            completed++;
-            if (completed === CANDIDATE_IMAGES.length) resolve(found);
+            done++;
+            if (done === CANDIDATE_IMAGES.length) resolve(found);
           };
-          tester.onerror = () => {
-            completed++;
-            if (completed === CANDIDATE_IMAGES.length) resolve(found);
+          img.onerror = () => {
+            done++;
+            if (done === CANDIDATE_IMAGES.length) resolve(found);
           };
-          tester.src = src + '?v=' + Date.now();
+          img.src = src + '?v=' + Date.now();
         });
       });
     }
 
-    function getSlotImageSrc(slotKey) {
-      if (!validImages.length) {
-        return makePlaceholderSvg('محمود الحنفي');
-      }
-      const saved = localStorage.getItem('arrab_slot_' + slotKey);
-      if (saved && validImages.includes(saved)) {
-        return saved;
-      }
-      const idx = (DEFAULT_SLOTS[slotKey] || 0) % validImages.length;
-      return validImages[idx];
+    function getSlotSrc(slotKey) {
+      if (!validImages.length) return makePlaceholderSvg('محمود الحنفي');
+      const saved = localStorage.getItem('arrab_v2_slot_' + slotKey);
+      if (saved && validImages.includes(saved)) return saved;
+      return validImages[(DEFAULT_SLOTS[slotKey] || 0) % validImages.length];
     }
 
     function applyAllSlots() {
-      document.querySelectorAll('img[data-slot]').forEach((img) => {
-        const slotKey = img.dataset.slot;
-        img.src = getSlotImageSrc(slotKey);
+      document.querySelectorAll('img[data-slot]').forEach((el) => {
+        el.src = getSlotSrc(el.dataset.slot);
       });
+    }
+
+    function filterLessons(branch, btnEl) {
+      document.querySelectorAll('.lesson-tab').forEach((b) => {
+        b.className = 'lesson-tab px-4 py-2 rounded-full text-xs font-black bg-white dark:bg-[#131C31] border border-slate-200 dark:border-slate-700';
+      });
+      if (btnEl) {
+        btnEl.className = 'lesson-tab px-4 py-2 rounded-full text-xs font-black bg-[#FF7A00] text-white';
+      }
+
+      const list = branch === 'all' ? LESSONS : LESSONS.filter((l) => l.branch === branch);
+      document.getElementById('lessonsGrid').innerHTML = list.map((lesson) => `
+        <article class="joy-card rounded-3xl overflow-hidden bg-white dark:bg-[#131C31] border border-slate-100 dark:border-slate-800 shadow-md flex flex-col justify-between">
+          <div>
+            <div class="h-44 bg-[#FFE89E] overflow-hidden">
+              <img src="${getSlotSrc(lesson.slot)}" alt="${lesson.title}" class="img-cover" />
+            </div>
+            <div class="p-5 space-y-2.5">
+              <span class="inline-block text-xs font-black px-3 py-0.5 rounded-full bg-[#0EA57E]/15 text-[#0EA57E]">${lesson.branchLabel}</span>
+              <h3 class="text-lg font-black leading-snug">${lesson.title}</h3>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-semibold leading-relaxed">${lesson.summary}</p>
+            </div>
+          </div>
+          <div class="px-5 pb-5">
+            <button onclick="openLessonModal('${lesson.id}')" class="w-full py-2.5 rounded-2xl bg-[#FF7A00] hover:bg-[#EA580C] text-white font-black text-xs sm:text-sm transition">
+              اقرأ القاعدة والأمثلة
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function openLessonModal(lessonId) {
+      const lesson = LESSONS.find((l) => l.id === lessonId);
+      if (!lesson) return;
+      document.getElementById('lessonModalBranch').textContent = lesson.branchLabel;
+      document.getElementById('lessonModalTitle').textContent = lesson.title;
+      document.getElementById('lessonModalRule').textContent = lesson.rule;
+      document.getElementById('lessonModalExamples').innerHTML = lesson.examples.map((ex) => `
+        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">${ex}</div>
+      `).join('');
+
+      const imgBtn = document.getElementById('lessonModalImgBtn');
+      imgBtn.onclick = () => {
+        closeLessonModal();
+        openSlotModal(lesson.slot, lesson.title);
+      };
+
+      document.getElementById('lessonModal').classList.remove('hidden');
+    }
+
+    function closeLessonModal() {
+      document.getElementById('lessonModal').classList.add('hidden');
+    }
+
+    function renderQuiz() {
+      document.getElementById('quizQuestionsList').innerHTML = QUIZ_ITEMS.map((item, idx) => `
+        <div class="p-4 rounded-2xl bg-[#FFFDF7] dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 space-y-3">
+          <p class="text-sm sm:text-base font-black">${idx + 1}. ${item.q}</p>
+          <div class="grid sm:grid-cols-2 gap-2.5">
+            ${item.options.map((opt, oIdx) => `
+              <label class="flex items-center gap-2.5 p-3 rounded-xl bg-white dark:bg-[#131C31] border border-slate-200 dark:border-slate-700 cursor-pointer text-xs sm:text-sm font-bold">
+                <input type="radio" name="q_${idx}" value="${oIdx}" class="accent-[#FF7A00]" />
+                <span>${opt}</span>
+              </label>
+            `).join('')}
+          </div>
+          <div id="qExplain_${idx}" class="hidden p-3 rounded-xl text-xs sm:text-sm font-extrabold"></div>
+        </div>
+      `).join('');
+    }
+
+    function gradeFullQuiz() {
+      let score = 0;
+      QUIZ_ITEMS.forEach((item, idx) => {
+        const chosen = document.querySelector(`input[name="q_${idx}"]:checked`);
+        const ans = chosen ? Number(chosen.value) : -1;
+        const box = document.getElementById(`qExplain_${idx}`);
+        box.classList.remove('hidden');
+        if (ans === item.answer) {
+          score++;
+          box.className = 'p-3 rounded-xl text-xs sm:text-sm font-extrabold bg-emerald-100 text-emerald-900 border border-emerald-300';
+          box.textContent = `إجابة صحيحة: ${item.explain}`;
+        } else {
+          box.className = 'p-3 rounded-xl text-xs sm:text-sm font-extrabold bg-amber-100 text-amber-950 border border-amber-300';
+          box.textContent = `الصحيح (${item.options[item.answer]}): ${item.explain}`;
+        }
+      });
+      document.getElementById('quizScoreBadge').textContent = `الدرجة: ${score} من ${QUIZ_ITEMS.length}`;
+    }
+
+    function resetFullQuiz() {
+      document.getElementById('quizScoreBadge').textContent = 'الدرجة: لم يُسلَّم بعد';
+      renderQuiz();
     }
 
     function renderAlbum() {
       const badge = document.getElementById('detectedCountBadge');
       const grid = document.getElementById('albumGrid');
-
       if (!validImages.length) {
         badge.textContent = 'لم يتم العثور على صور بعد';
-        grid.innerHTML = `
-          <div class="col-span-full p-5 rounded-2xl bg-[#FFE89E]/50 text-xs sm:text-sm font-extrabold text-[#142033]">
-            تأكد من حفظ الصور في نفس مستودع GitHub بجوار index.html ثم أعد تحميل الصفحة.
-          </div>
-        `;
+        grid.innerHTML = '';
         return;
       }
-
-      badge.textContent = `تم العثور على ${validImages.length} صورة`;
+      badge.textContent = `${validImages.length} صورة متاحة`;
       grid.innerHTML = validImages.map((src, i) => `
-        <div onclick="openDirectPhoto('${src}', 'صورة العراب رقم ${i + 1}')" class="pop-card rounded-2xl overflow-hidden bg-white dark:bg-[#131C31] shadow border border-slate-100 dark:border-slate-800 cursor-pointer">
-          <div class="h-36 bg-[#FFE89E]"><img src="${src}" alt="صورة ${i + 1}" class="img-cover" /></div>
+        <div onclick="openDirectPhoto('${src}', 'صورة رقم ${i + 1}')" class="joy-card rounded-2xl overflow-hidden bg-white dark:bg-[#131C31] border border-slate-100 dark:border-slate-800 shadow cursor-pointer">
+          <div class="h-32 bg-[#FFE89E]"><img src="${src}" alt="صورة ${i + 1}" class="img-cover" /></div>
           <div class="p-2 text-[11px] font-black text-center truncate">${src}</div>
         </div>
       `).join('');
     }
 
-    function buildPickerRow() {
-      const row = document.getElementById('modalThumbRow');
-      const picker = document.getElementById('modalPicker');
-      if (!activeSlotKey || !validImages.length) {
-        picker.classList.add('hidden');
-        return;
-      }
-      picker.classList.remove('hidden');
-      row.innerHTML = validImages.map((src) => `
-        <button onclick="assignImageToActiveSlot('${src}')" class="w-16 h-16 rounded-xl overflow-hidden ring-2 ring-transparent hover:ring-[#FF7A00] shrink-0 bg-[#FFE89E]">
-          <img src="${src}" alt="اختيار صورة" class="img-cover" />
-        </button>
-      `).join('');
-    }
-
-    function assignImageToActiveSlot(src) {
-      if (!activeSlotKey) return;
-      localStorage.setItem('arrab_slot_' + activeSlotKey, src);
-      applyAllSlots();
-      document.getElementById('modalImg').src = src;
-    }
-
     function openSlotModal(slotKey, title) {
       activeSlotKey = slotKey;
-      document.getElementById('modalTitle').textContent = title;
-      document.getElementById('modalImg').src = getSlotImageSrc(slotKey);
-      buildPickerRow();
+      document.getElementById('photoModalTitle').textContent = title;
+      document.getElementById('photoModalImg').src = getSlotSrc(slotKey);
+      const picker = document.getElementById('photoModalPicker');
+      const thumbs = document.getElementById('photoModalThumbs');
+      if (!validImages.length) {
+        picker.classList.add('hidden');
+      } else {
+        picker.classList.remove('hidden');
+        thumbs.innerHTML = validImages.map((src) => `
+          <button onclick="setSlotImage('${src}')" class="w-16 h-16 rounded-xl overflow-hidden ring-2 ring-transparent hover:ring-[#FF7A00] shrink-0 bg-[#FFE89E]">
+            <img src="${src}" alt="اختيار" class="img-cover" />
+          </button>
+        `).join('');
+      }
       document.getElementById('photoModal').classList.remove('hidden');
     }
 
     function openDirectPhoto(src, title) {
       activeSlotKey = null;
-      document.getElementById('modalTitle').textContent = title;
-      document.getElementById('modalImg').src = src;
-      buildPickerRow();
+      document.getElementById('photoModalTitle').textContent = title;
+      document.getElementById('photoModalImg').src = src;
+      document.getElementById('photoModalPicker').classList.add('hidden');
       document.getElementById('photoModal').classList.remove('hidden');
     }
 
-    function closeModal() {
+    function setSlotImage(src) {
+      if (!activeSlotKey) return;
+      localStorage.setItem('arrab_v2_slot_' + activeSlotKey, src);
+      applyAllSlots();
+      filterLessons('all');
+      document.getElementById('photoModalImg').src = src;
+    }
+
+    function closePhotoModal() {
       document.getElementById('photoModal').classList.add('hidden');
     }
 
@@ -465,22 +621,24 @@
     }
 
     function toggleTheme() {
-      const html = document.documentElement;
-      const isDark = html.classList.toggle('dark');
+      const isDark = document.documentElement.classList.toggle('dark');
       document.getElementById('themeIcon').textContent = isDark ? '🌙' : '☀️';
       document.getElementById('themeLabel').textContent = isDark ? 'ليلي' : 'نهاري';
     }
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
-        closeModal();
+        closeLessonModal();
+        closePhotoModal();
         toggleDrawer(false);
       }
     });
 
+    renderQuiz();
     probeImages().then((found) => {
       validImages = found;
       applyAllSlots();
+      filterLessons('all');
       renderAlbum();
     });
   </script>
