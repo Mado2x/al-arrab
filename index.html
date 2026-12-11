@@ -705,48 +705,53 @@
     </div>
   </div>
 
-  <!-- AVATAR CROP & PAN MODAL -->
+  <!-- FREE RECTANGLE AVATAR CROP MODAL -->
   <div id="cropModal" class="fixed inset-0 z-50 bg-slate-950/90 hidden flex items-center justify-center p-4">
-    <div class="max-w-md w-full magic-glass rounded-3xl p-6 space-y-4">
+    <div class="max-w-xl w-full magic-glass rounded-3xl p-5 md:p-6 space-y-4">
       <div class="flex items-center justify-between">
-        <h4 class="font-bold text-white text-base"><i class="fa-solid fa-crop-simple text-sky-300 ml-2"></i>ضبط وقص الصورة الشخصية</h4>
+        <h4 class="font-bold text-white text-base"><i class="fa-solid fa-crop-simple text-sky-300 ml-2"></i>تحديد وقص الصورة الشخصية بحرية</h4>
         <button type="button" onclick="closeCropModal()" class="w-8 h-8 rounded-full bg-rose-500 text-white"><i class="fa-solid fa-xmark"></i></button>
       </div>
 
-      <p class="text-xs text-sky-200 text-center">اسحب الصورة بالماوس أو اللمس، أو استخدم الأسهم لتحريكها يمين/شمال/فوق/تحت</p>
+      <p class="text-xs text-sky-200 text-center">
+        اسحب المربع لتحريك منطقة القص، أو اسحب المقابض لتكبير/تصغير المربع على الجزء الذي تريده
+      </p>
 
-      <!-- Crop Stage (260x260) -->
-      <div class="flex justify-center">
-        <div id="cropStage" class="relative w-[260px] h-[260px] rounded-full overflow-hidden border-4 border-sky-300 bg-slate-950 cursor-grab active:cursor-grabbing touch-none">
-          <img id="cropImageEl" src="" alt="crop" class="absolute top-1/2 left-1/2 max-w-none select-none pointer-events-none" style="transform: translate(-50%, -50%) translate(0px, 0px) scale(1);">
+      <!-- Full Image Workspace -->
+      <div id="cropWorkspace" class="relative w-full h-[320px] md:h-[380px] rounded-2xl overflow-hidden bg-slate-950 border border-sky-300/30 flex items-center justify-center select-none touch-none">
+        <img id="cropImageEl" src="" alt="crop" class="max-w-full max-h-full object-contain pointer-events-none select-none">
+
+        <!-- Selection Box -->
+        <div id="cropBox" class="absolute border-2 border-sky-300 shadow-[0_0_0_9999px_rgba(2,6,23,0.65)] cursor-move" style="left: 20%; top: 15%; width: 60%; height: 70%;">
+          <div class="w-full h-full grid grid-cols-3 grid-rows-3 pointer-events-none">
+            <div class="border border-white/15"></div>
+            <div class="border border-white/15"></div>
+            <div class="border border-white/15"></div>
+            <div class="border border-white/15"></div>
+            <div class="border border-white/15"></div>
+            <div class="border border-white/15"></div>
+            <div class="border border-white/15"></div>
+            <div class="border border-white/15"></div>
+            <div class="border border-white/15"></div>
+          </div>
+
+          <span data-handle="nw" class="crop-handle absolute -top-2 -left-2 w-4 h-4 rounded-full bg-sky-400 border-2 border-white cursor-nwse-resize"></span>
+          <span data-handle="ne" class="crop-handle absolute -top-2 -right-2 w-4 h-4 rounded-full bg-sky-400 border-2 border-white cursor-nesw-resize"></span>
+          <span data-handle="sw" class="crop-handle absolute -bottom-2 -left-2 w-4 h-4 rounded-full bg-sky-400 border-2 border-white cursor-nesw-resize"></span>
+          <span data-handle="se" class="crop-handle absolute -bottom-2 -right-2 w-4 h-4 rounded-full bg-sky-400 border-2 border-white cursor-nwse-resize"></span>
         </div>
       </div>
 
-      <!-- Zoom -->
-      <div class="space-y-1">
-        <div class="flex justify-between text-xs text-sky-200">
-          <span>التكبير / التصغير</span>
-          <span id="cropZoomLabel">100%</span>
-        </div>
-        <input type="range" id="cropZoomRange" min="1" max="3" step="0.05" value="1" oninput="updateCropZoom(this.value)" class="w-full accent-sky-400">
-      </div>
-
-      <!-- Directional Arrows -->
-      <div class="grid grid-cols-3 gap-2 max-w-[180px] mx-auto text-xs font-bold">
-        <div></div>
-        <button type="button" onclick="nudgeCrop(0, -14)" class="p-2 rounded-xl bg-sky-500/25 border border-sky-300/30 text-white"><i class="fa-solid fa-arrow-up"></i></button>
-        <div></div>
-        <button type="button" onclick="nudgeCrop(14, 0)" class="p-2 rounded-xl bg-sky-500/25 border border-sky-300/30 text-white"><i class="fa-solid fa-arrow-right"></i></button>
-        <button type="button" onclick="resetCropTransform()" class="p-2 rounded-xl bg-slate-800 border border-sky-300/20 text-sky-200"><i class="fa-solid fa-rotate-left"></i></button>
-        <button type="button" onclick="nudgeCrop(-14, 0)" class="p-2 rounded-xl bg-sky-500/25 border border-sky-300/30 text-white"><i class="fa-solid fa-arrow-left"></i></button>
-        <div></div>
-        <button type="button" onclick="nudgeCrop(0, 14)" class="p-2 rounded-xl bg-sky-500/25 border border-sky-300/30 text-white"><i class="fa-solid fa-arrow-down"></i></button>
-        <div></div>
-      </div>
-
-      <div class="flex gap-2 pt-2">
-        <button type="button" onclick="applyCroppedAvatar()" class="magic-btn flex-1 py-2.5 rounded-xl font-bold text-sm text-white">حفظ الصورة المقصوصة</button>
-        <button type="button" onclick="closeCropModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 text-sky-200 text-sm font-bold">إلغاء</button>
+      <div class="flex flex-wrap gap-2 pt-1">
+        <button type="button" onclick="resetCropBox()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-200 text-xs font-bold">
+          <i class="fa-solid fa-rotate-left ml-1"></i>إعادة ضبط المربع
+        </button>
+        <button type="button" onclick="applyCroppedAvatar()" class="magic-btn flex-1 py-2.5 rounded-xl font-bold text-sm text-white">
+          <i class="fa-solid fa-check ml-1"></i>قص وحفظ الجزء المحدد
+        </button>
+        <button type="button" onclick="closeCropModal()" class="px-4 py-2.5 rounded-xl bg-rose-500/25 hover:bg-rose-500/40 text-rose-200 text-xs font-bold">
+          إلغاء
+        </button>
       </div>
     </div>
   </div>
@@ -801,7 +806,7 @@
     })();
 
     document.addEventListener('click', (e) => {
-      if (e.target.closest('#cropStage')) return;
+      if (e.target.closest('#cropWorkspace')) return;
       playMagicChime();
 
       const ripple = document.createElement('div');
@@ -1106,8 +1111,15 @@
       document.getElementById('videoModal').classList.add('hidden');
     }
 
-    // ==================== 5. AVATAR CROP & PAN ====================
-    let cropState = { src: '', x: 0, y: 0, scale: 1, dragging: false, startX: 0, startY: 0 };
+    // ==================== 5. FREE RECTANGLE AVATAR CROPPER ====================
+    let freeCrop = {
+      mode: null,
+      startX: 0,
+      startY: 0,
+      box: { left: 0, top: 0, width: 160, height: 160 },
+      initialBox: { left: 0, top: 0, width: 160, height: 160 },
+      imgRect: { left: 0, top: 0, width: 0, height: 0 }
+    };
 
     document.getElementById('avatarUploadInput').addEventListener('change', (e) => {
       const file = e.target.files && e.target.files[0];
@@ -1124,89 +1136,128 @@
     }
 
     function openCropModal(src) {
-      cropState = { src, x: 0, y: 0, scale: 1, dragging: false, startX: 0, startY: 0 };
       const img = document.getElementById('cropImageEl');
-      img.src = src;
-      document.getElementById('cropZoomRange').value = 1;
-      applyCropTransform();
       document.getElementById('cropModal').classList.remove('hidden');
+      img.onload = () => resetCropBox();
+      img.src = src;
+      if (img.complete) resetCropBox();
     }
 
     function closeCropModal() {
       document.getElementById('cropModal').classList.add('hidden');
     }
 
-    function applyCropTransform() {
+    function getWorkspaceAndImageBounds() {
+      const ws = document.getElementById('cropWorkspace').getBoundingClientRect();
       const img = document.getElementById('cropImageEl');
-      img.style.transform = `translate(-50%, -50%) translate(${cropState.x}px, ${cropState.y}px) scale(${cropState.scale})`;
-      document.getElementById('cropZoomLabel').textContent = Math.round(cropState.scale * 100) + '%';
+      const natW = img.naturalWidth || 1;
+      const natH = img.naturalHeight || 1;
+      const scale = Math.min(ws.width / natW, ws.height / natH);
+      const drawW = natW * scale;
+      const drawH = natH * scale;
+      const left = (ws.width - drawW) / 2;
+      const top = (ws.height - drawH) / 2;
+      return { ws, imgRect: { left, top, width: drawW, height: drawH } };
     }
 
-    function updateCropZoom(val) {
-      cropState.scale = parseFloat(val) || 1;
-      applyCropTransform();
+    function renderCropBox() {
+      const boxEl = document.getElementById('cropBox');
+      boxEl.style.left = freeCrop.box.left + 'px';
+      boxEl.style.top = freeCrop.box.top + 'px';
+      boxEl.style.width = freeCrop.box.width + 'px';
+      boxEl.style.height = freeCrop.box.height + 'px';
     }
 
-    function nudgeCrop(dx, dy) {
-      cropState.x += dx;
-      cropState.y += dy;
-      applyCropTransform();
+    function resetCropBox() {
+      const { imgRect } = getWorkspaceAndImageBounds();
+      freeCrop.imgRect = imgRect;
+      const w = imgRect.width * 0.7;
+      const h = imgRect.height * 0.7;
+      freeCrop.box = {
+        left: imgRect.left + (imgRect.width - w) / 2,
+        top: imgRect.top + (imgRect.height - h) / 2,
+        width: Math.max(60, w),
+        height: Math.max(60, h)
+      };
+      renderCropBox();
     }
 
-    function resetCropTransform() {
-      cropState.x = 0;
-      cropState.y = 0;
-      cropState.scale = 1;
-      document.getElementById('cropZoomRange').value = 1;
-      applyCropTransform();
-    }
-
-    const cropStage = document.getElementById('cropStage');
-    cropStage.addEventListener('pointerdown', (e) => {
-      cropState.dragging = true;
-      cropState.startX = e.clientX - cropState.x;
-      cropState.startY = e.clientY - cropState.y;
-      cropStage.setPointerCapture(e.pointerId);
+    const cropBoxEl = document.getElementById('cropBox');
+    cropBoxEl.addEventListener('pointerdown', (e) => {
+      e.stopPropagation();
+      const handle = e.target.dataset?.handle;
+      freeCrop.mode = handle || 'move';
+      freeCrop.startX = e.clientX;
+      freeCrop.startY = e.clientY;
+      freeCrop.initialBox = { ...freeCrop.box };
+      freeCrop.imgRect = getWorkspaceAndImageBounds().imgRect;
+      cropBoxEl.setPointerCapture(e.pointerId);
     });
-    cropStage.addEventListener('pointermove', (e) => {
-      if (!cropState.dragging) return;
-      cropState.x = e.clientX - cropState.startX;
-      cropState.y = e.clientY - cropState.startY;
-      applyCropTransform();
+
+    cropBoxEl.addEventListener('pointermove', (e) => {
+      if (!freeCrop.mode) return;
+      const dx = e.clientX - freeCrop.startX;
+      const dy = e.clientY - freeCrop.startY;
+      const r = freeCrop.imgRect;
+      const minSize = 50;
+      let { left, top, width, height } = freeCrop.initialBox;
+
+      if (freeCrop.mode === 'move') {
+        left = Math.min(Math.max(r.left, left + dx), r.left + r.width - width);
+        top = Math.min(Math.max(r.top, top + dy), r.top + r.height - height);
+      } else {
+        if (freeCrop.mode.includes('e')) {
+          width = Math.min(Math.max(minSize, width + dx), r.left + r.width - left);
+        }
+        if (freeCrop.mode.includes('s')) {
+          height = Math.min(Math.max(minSize, height + dy), r.top + r.height - top);
+        }
+        if (freeCrop.mode.includes('w')) {
+          const maxShift = width - minSize;
+          const shift = Math.min(Math.max(dx, left - r.left), maxShift);
+          left += shift;
+          width -= shift;
+        }
+        if (freeCrop.mode.includes('n')) {
+          const maxShift = height - minSize;
+          const shift = Math.min(Math.max(dy, top - r.top), maxShift);
+          top += shift;
+          height -= shift;
+        }
+      }
+
+      freeCrop.box = { left, top, width, height };
+      renderCropBox();
     });
-    cropStage.addEventListener('pointerup', () => { cropState.dragging = false; });
+
+    cropBoxEl.addEventListener('pointerup', () => {
+      freeCrop.mode = null;
+    });
 
     function applyCroppedAvatar() {
       const img = document.getElementById('cropImageEl');
+      const { imgRect } = getWorkspaceAndImageBounds();
+      const natW = img.naturalWidth || 1;
+      const natH = img.naturalHeight || 1;
+
+      const sx = ((freeCrop.box.left - imgRect.left) / imgRect.width) * natW;
+      const sy = ((freeCrop.box.top - imgRect.top) / imgRect.height) * natH;
+      const sw = (freeCrop.box.width / imgRect.width) * natW;
+      const sh = (freeCrop.box.height / imgRect.height) * natH;
+
       const canvas = document.createElement('canvas');
-      const size = 320;
-      canvas.width = size;
-      canvas.height = size;
+      canvas.width = Math.max(120, Math.round(sw));
+      canvas.height = Math.max(120, Math.round(sh));
       const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
 
-      const stageSize = 260;
-      const ratio = size / stageSize;
-      const natW = img.naturalWidth || 300;
-      const natH = img.naturalHeight || 300;
-      const baseScale = Math.max(stageSize / natW, stageSize / natH);
-      const drawW = natW * baseScale * cropState.scale * ratio;
-      const drawH = natH * baseScale * cropState.scale * ratio;
-
-      ctx.fillStyle = '#071936';
-      ctx.fillRect(0, 0, size, size);
-      ctx.save();
-      ctx.translate(size / 2 + cropState.x * ratio, size / 2 + cropState.y * ratio);
-      ctx.drawImage(img, -drawW / 2, -drawH / 2, drawW, drawH);
-      ctx.restore();
-
-      const croppedDataUrl = canvas.toDataURL('image/jpeg', 0.88);
-      currentUser.avatar = croppedDataUrl;
+      currentUser.avatar = canvas.toDataURL('image/jpeg', 0.9);
       const idx = appData.users.findIndex(u => u.id === currentUser.id);
       if (idx !== -1) appData.users[idx] = currentUser;
       saveData();
       refreshUserUI();
       closeCropModal();
-      showToast('تم حفظ الصورة الشخصية بعد القص والضبط!');
+      showToast('تم قص وحفظ الجزء المحدد من الصورة!');
     }
 
     // ==================== 6. OTHER SECTIONS ====================
