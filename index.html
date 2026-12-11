@@ -1,1123 +1,1750 @@
-```html
-<!-- ... existing code ... -->
-    <!-- Custom Toast / Notification Banner -->
-    <div id="toastContainer" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة العرّاب | لتعليم اللغة العربية</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --sky-deep: #071936;
+      --sky-mid: #103a73;
+      --sky-bright: #2575fc;
+      --cloud-blue: #a8d8ff;
+      --magic-glow: #60c5ff;
+    }
 
-    <!-- ========================================== -->
-    <!-- 1. LOGIN SCREEN (لوحة تسجيل الدخول السحرية) -->
-    <!-- ========================================== -->
-    <div id="loginScreen" class="relative z-10 min-h-screen flex flex-col items-center justify-center p-4 py-10">
-        <div class="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            
-            <!-- Right Column: Teacher Portrait & Login Card -->
-            <div class="lg:col-span-5 glass-card rounded-3xl p-7 md:p-9 relative overflow-hidden">
-                <!-- Decorative Glow -->
-                <div class="absolute -top-20 -right-20 w-48 h-48 bg-sky-400/25 rounded-full blur-3xl pointer-events-none"></div>
-                <div class="absolute -bottom-20 -left-20 w-48 h-48 bg-amber-300/20 rounded-full blur-3xl pointer-events-none"></div>
+    * {
+      box-sizing: border-box;
+      font-family: 'Cairo', sans-serif;
+    }
 
-                <!-- Teacher Hero Portrait on Login Face -->
-                <div class="text-center mb-6 relative">
-                    <div class="relative inline-block group">
-                        <div class="absolute -inset-1.5 bg-gradient-to-tr from-sky-400 via-amber-300 to-blue-600 rounded-full blur opacity-85 group-hover:opacity-100 transition duration-500 animate-pulse"></div>
-                        <img id="loginTeacherHeroImg" src="https://placehold.co/240x240/0284c7/ffffff?text=أ.+العرّاب" alt="صورة أستاذ العرّاب"
-                            class="relative w-32 h-32 md:w-36 md:h-36 rounded-full object-cover border-4 border-sky-200 shadow-2xl mx-auto">
-                        <span class="absolute -bottom-2 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-gradient-to-r from-amber-400 to-amber-300 text-sky-950 text-[11px] font-extrabold shadow-lg whitespace-nowrap">
-                            👑 عرّاب اللغة العربية
-                        </span>
-                    </div>
-                    <h1 id="loginHeroTitle" class="font-serif text-3xl md:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-white via-sky-200 to-amber-200 mt-4 mb-1">
-                        منصة العرّاب
-                    </h1>
-                    <p id="loginHeroSubtitle" class="text-sky-200 text-xs md:text-sm">سماء الإبداع في اللغة العربية • نحو • بلاغة • أدب</p>
-                </div>
+    .font-amiri {
+      font-family: 'Amiri', serif;
+    }
 
-                <form id="loginForm" class="space-y-4">
-                    <div>
-                        <label class="block text-sky-100 text-xs font-bold mb-1.5">
-                            <i class="fa-solid fa-user-astronaut ml-1 text-sky-300"></i> اسم المستخدم (المُستلم من العرّاب)
-                        </label>
-                        <input type="text" id="loginUsername" required placeholder="أدخل اسم المستخدم..."
-                            class="w-full px-4 py-3 rounded-xl bg-sky-950/60 border border-sky-400/30 text-white placeholder-sky-300/50 focus:outline-none focus:border-sky-300 focus:ring-2 focus:ring-sky-400/30 transition text-sm">
-                    </div>
+    body {
+      background: linear-gradient(135deg, #061329 0%, #0e3264 35%, #1c5ba8 70%, #3a8ee6 100%);
+      min-height: 100vh;
+      color: #f0f8ff;
+      overflow-x: hidden;
+      position: relative;
+      user-select: none;
+    }
 
-                    <div>
-                        <label class="block text-sky-100 text-xs font-bold mb-1.5">
-                            <i class="fa-solid fa-key ml-1 text-amber-300"></i> كلمة المرور
-                        </label>
-                        <div class="relative">
-                            <input type="password" id="loginPassword" required placeholder="••••••••"
-                                class="w-full px-4 py-3 rounded-xl bg-sky-950/60 border border-sky-400/30 text-white placeholder-sky-300/50 focus:outline-none focus:border-sky-300 focus:ring-2 focus:ring-sky-400/30 transition text-sm">
-                            <button type="button" onclick="togglePasswordVisibility('loginPassword')" class="absolute left-3 top-3.5 text-sky-300 hover:text-white">
-                                <i class="fa-solid fa-eye"></i>
-                            </button>
-                        </div>
-                    </div>
+    /* Animated Magical Blue Clouds Background */
+    .sky-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
 
-                    <button type="submit" class="w-full magic-btn py-3.5 rounded-xl font-bold text-base text-white flex items-center justify-center gap-2 cursor-pointer">
-                        <span>دخول إلى سماء العرّاب</span>
-                        <i class="fa-solid fa-wand-magic-sparkles"></i>
-                    </button>
-                </form>
+    .cloud {
+      position: absolute;
+      background: radial-gradient(circle at 30% 30%, rgba(224, 244, 255, 0.35), rgba(114, 188, 255, 0.12) 60%, transparent 75%);
+      border-radius: 50%;
+      filter: blur(28px);
+      animation: floatCloud linear infinite;
+    }
 
-                <!-- Quick Demo Accounts Box -->
-                <div class="mt-6 pt-5 border-t border-sky-400/20">
-                    <p class="text-[11px] text-sky-200 text-center mb-2.5 font-semibold">حسابات تجريبية سريعة للتجربة الفورية:</p>
-                    <div class="grid grid-cols-2 gap-2">
-                        <button type="button" onclick="quickLogin('admin', '1234')" class="p-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-300/40 text-right flex items-center gap-2 transition">
-                            <div class="w-7 h-7 rounded-lg bg-amber-400/30 flex items-center justify-center text-amber-200 shrink-0">
-                                <i class="fa-solid fa-crown text-xs"></i>
-                            </div>
-                            <div class="overflow-hidden">
-                                <div class="text-[11px] font-bold text-amber-200 truncate">لوحة المدرس</div>
-                                <div class="text-[10px] text-sky-200">admin / 1234</div>
-                            </div>
-                        </button>
+    .cloud-1 { width: 550px; height: 220px; top: 5%; right: -150px; animation-duration: 45s; }
+    .cloud-2 { width: 700px; height: 280px; top: 35%; left: -200px; animation-duration: 60s; animation-direction: reverse; }
+    .cloud-3 { width: 480px; height: 200px; bottom: 10%; right: 15%; animation-duration: 50s; }
+    .cloud-4 { width: 620px; height: 250px; top: 65%; right: -100px; animation-duration: 55s; }
 
-                        <button type="button" onclick="quickLogin('ahmed', '1234')" class="p-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-300/40 text-right flex items-center gap-2 transition">
-                            <div class="w-7 h-7 rounded-lg bg-sky-400/30 flex items-center justify-center text-sky-200 shrink-0">
-                                <i class="fa-solid fa-user-graduate text-xs"></i>
-                            </div>
-                            <div class="overflow-hidden">
-                                <div class="text-[11px] font-bold text-white truncate">حساب طالب</div>
-                                <div class="text-[10px] text-sky-200">ahmed / 1234</div>
-                            </div>
-                        </button>
-                    </div>
-                </div>
-            </div>
+    @keyframes floatCloud {
+      0% { transform: translateX(0) translateY(0) scale(1); }
+      50% { transform: translateX(-80px) translateY(-18px) scale(1.05); }
+      100% { transform: translateX(0) translateY(0) scale(1); }
+    }
 
-            <!-- Left Column: Available Packages Showcase on Login Screen -->
-            <div class="lg:col-span-7 space-y-4">
-                <div class="glass-card rounded-3xl p-6">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-                        <div>
-                            <span class="px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-bold">
-                                ✨ باقات التفوق المتاحة للطلاب
-                            </span>
-                            <h2 class="font-serif text-2xl md:text-3xl font-bold text-white mt-2">
-                                اختر باقتك الدراسية مع العرّاب
-                            </h2>
-                        </div>
-                        <p class="text-xs text-sky-200 max-w-xs">
-                            استعرض الباقات والمميزات المتاحة، وعند استلام حسابك من المدرس ستتمكن من الاستمتاع بكافة محتويات باقتك.
-                        </p>
-                    </div>
+    /* Ambient Twinkling Stars */
+    .star-bg {
+      position: absolute;
+      background: #ffffff;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #7dd3fc, 0 0 14px #38bdf8;
+      animation: twinkle ease-in-out infinite;
+    }
 
-                    <div id="loginPackagesGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-h-[540px] overflow-y-auto pl-1">
-                        <!-- Packages rendered dynamically here -->
-                    </div>
-                </div>
-            </div>
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.3); }
+    }
 
-        </div>
+    /* Glassmorphism Blue Cloud Cards */
+    .magic-glass {
+      background: rgba(13, 39, 80, 0.58);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(168, 216, 255, 0.28);
+      box-shadow: 0 10px 35px rgba(3, 12, 30, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.2);
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    .magic-glass:hover {
+      border-color: rgba(125, 211, 252, 0.6);
+      box-shadow: 0 14px 40px rgba(37, 117, 252, 0.32), inset 0 1px 2px rgba(255, 255, 255, 0.35);
+      transform: translateY(-2px);
+    }
+
+    .magic-btn {
+      background: linear-gradient(135deg, #2575fc 0%, #00b4db 100%);
+      box-shadow: 0 4px 18px rgba(0, 180, 219, 0.45);
+      transition: all 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .magic-btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 6px 25px rgba(56, 189, 248, 0.7);
+    }
+
+    .magic-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Magical Click Particle & Ripple Effects */
+    .magic-ripple {
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      border: 2px solid rgba(168, 216, 255, 0.9);
+      box-shadow: 0 0 18px #38bdf8, inset 0 0 12px #bae6fd;
+      transform: translate(-50%, -50%) scale(0);
+      animation: rippleAnim 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes rippleAnim {
+      0% { width: 0px; height: 0px; opacity: 1; }
+      100% { width: 120px; height: 120px; opacity: 0; }
+    }
+
+    .magic-spark {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      font-size: 14px;
+      color: #e0f2fe;
+      text-shadow: 0 0 10px #38bdf8, 0 0 20px #0284c7;
+      animation: sparkFly 0.85s ease-out forwards;
+    }
+
+    @keyframes sparkFly {
+      0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(0.2) rotate(180deg);
+      }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: rgba(7, 25, 54, 0.7); }
+    ::-webkit-scrollbar-thumb { background: rgba(96, 197, 255, 0.45); border-radius: 10px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(96, 197, 255, 0.8); }
+
+    .nav-item.active {
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.32), rgba(37, 117, 252, 0.15));
+      border-right: 4px solid #7dd3fc;
+      color: #ffffff;
+      box-shadow: 0 4px 15px rgba(56, 189, 248, 0.2);
+    }
+
+    .live-pulse {
+      animation: pulseRed 1.5s infinite;
+    }
+    @keyframes pulseRed {
+      0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+      70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sky & Magical Blue Clouds Background -->
+  <div class="sky-bg" id="skyBg">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+    <div class="cloud cloud-4"></div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-6 z-50 hidden transform transition-all duration-300">
+    <div class="magic-glass px-5 py-3.5 rounded-2xl flex items-center gap-3 border-sky-300/60 shadow-2xl">
+      <i class="fa-solid fa-wand-magic-sparkles text-sky-300 text-xl"></i>
+      <span id="toastMsg" class="font-bold text-sm text-white"></span>
     </div>
+  </div>
 
-    <!-- ========================================== -->
-    <!-- 2. MAIN APPLICATION PLATFORM               -->
-    <!-- ========================================== -->
-<!-- ... existing code ... -->
-    <script>
-        // ==========================================
-        // 1. MAGICAL CLOUDS & CLICK SPARKLE ENGINE
-        // ==========================================
-<!-- ... existing code ... -->
-        // ==========================================
-        // 2. DATA STORE & INITIAL SEED DATA
-        // ==========================================
-        const STORAGE_KEY = 'al_arrab_platform_v2';
+  <!-- ==================== LOGIN SCREEN ==================== -->
+  <div id="loginScreen" class="relative z-10 min-h-screen flex items-center justify-center p-4">
+    <div class="magic-glass w-full max-w-md rounded-3xl p-8 relative overflow-hidden">
+      <div class="absolute -top-12 -left-12 w-36 h-36 bg-sky-400/20 rounded-full blur-2xl"></div>
+      <div class="text-center mb-8">
+        <div class="w-20 h-20 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-sky-300 to-blue-600 flex items-center justify-center shadow-lg shadow-sky-400/40 border border-white/40">
+          <i class="fa-solid fa-feather-pointed text-4xl text-white"></i>
+        </div>
+        <h1 class="font-amiri text-4xl font-bold text-white tracking-wide drop-shadow">منصة العرّاب</h1>
+        <p class="text-sky-200 text-sm mt-1">سحر البيان وإتقان اللغة العربية</p>
+      </div>
 
-        const defaultData = {
-            platformSettings: {
-                heroTitle: 'منصة العرّاب',
-                heroSubtitle: 'سماء الإبداع في اللغة العربية • نحو • بلاغة • أدب',
-                teacherFaceImage: 'https://placehold.co/300x300/0284c7/ffffff?text=أ.+العرّاب'
-            },
-            packages: [
-                {
-                    id: 'pkg_gold',
-                    name: 'باقة التميز الشاملة (نحو + بلاغة + مراجعات)',
-                    price: '250 ج.م / شهرياً',
-                    image: 'https://placehold.co/600x320/0284c7/fde047?text=باقة+التميز+الشاملة+VIP',
-                    details: '• شرح كامل لجميع فروع اللغة العربية (نحو، بلاغة، أدب، نصوص).\n• حضور البث المباشر الأسبوعي والتفاعل الصوتي.\n• جميع السبورات والملخصات والاختبارات الإلكترونية.\n• متابعة دورية وتصحيح الواجبات.'
-                },
-                {
-                    id: 'pkg_monthly',
-                    name: 'الباقة الشهرية القياسية',
-                    price: '150 ج.م / شهرياً',
-                    image: 'https://placehold.co/600x320/0369a1/ffffff?text=الباقة+الشهرية+القياسية',
-                    details: '• مشاهدة جميع فيديوهات السلاسل التعليمية للشهر.\n• تحميل صور المحاضرات وسبورات الشرح.\n• حل الواجبات والاختبارات الأسبوعية.'
-                },
-                {
-                    id: 'pkg_revision',
-                    name: 'باقة المراجعة النهائية وليالي الامتحان',
-                    price: '300 ج.م / للترم',
-                    image: 'https://placehold.co/600x320/0c4a6e/38bdf8?text=باقة+المراجعة+النهائية',
-                    details: '• مكثف المراجعات الذهبية وليالي الامتحان.\n• حل أكثر من 500 سؤال بنظام الامتحان الحديث.\n• مراجعة شاملة على النحو والبلاغة في كبسولات مركزة.'
-                }
-            ],
-            users: [
-                {
-                    id: 'u_teacher',
-                    username: 'admin',
-                    password: '1234',
-                    role: 'teacher',
-                    name: 'أ. العرّاب (مُعلم اللغة العربية)',
-                    grade: 'جميع المراحل الدراسية',
-                    phone: '01000000000',
-                    birthDate: '1985-05-15',
-                    school: 'أكاديمية العرّاب التعليمية',
-                    bio: 'مؤسس منصة العرّاب للغة العربية - خبرة في تبسيط النحو والبلاغة بأسلوب سحري ممتع.',
-                    avatar: 'https://placehold.co/150x150/0284c7/ffffff?text=العرّاب',
-                    packageId: '',
-                    packageName: 'حساب الإدارة',
-                    packageStatus: 'نشط دائماً',
-                    packageExpiry: 'غير محدود'
-                },
-                {
-                    id: 'u_st1',
-                    username: 'ahmed',
-                    password: '1234',
-                    role: 'student',
-                    name: 'أحمد محمود السعيد',
-                    grade: 'الصف الثالث الثانوي',
-                    phone: '01012345678',
-                    birthDate: '2008-03-12',
-                    school: 'مدرسة المتفوقين الثانوية بنين',
-                    bio: 'طالب مجتهد أسعى للدرجة النهائية في اللغة العربية بإذن الله.',
-                    avatar: 'https://placehold.co/150x150/0ea5e9/ffffff?text=أحمد',
-                    packageId: 'pkg_gold',
-                    packageName: 'باقة التميز الشاملة (نحو + بلاغة + مراجعات)',
-                    packageStatus: 'نشط',
-                    packageExpiry: '2026-12-30',
-                    rating: 98,
-                    badge: 'فارس النحو الذهبي 🏆',
-                    teacherNote: 'مستوى رائع جداً في إعراب الجمل والمشتقات، استمر يا بطل!'
-                },
-                {
-                    id: 'u_st2',
-                    username: 'sara',
-                    password: '1234',
-                    role: 'student',
-                    name: 'سارة خالد إبراهيم',
-                    grade: 'الصف الثالث الثانوي',
-                    phone: '01122334455',
-                    birthDate: '2008-07-22',
-                    school: 'مدرسة النور الثانوية بنات',
-                    bio: 'عاشقة للأدب العربي والبلاغة.',
-                    avatar: 'https://placehold.co/150x150/38bdf8/0c4a6e?text=سارة',
-                    packageId: 'pkg_monthly',
-                    packageName: 'الباقة الشهرية القياسية',
-                    packageStatus: 'نشط',
-                    packageExpiry: '2026-12-25',
-                    rating: 95,
-                    badge: 'ملكة البلاغة ✨',
-                    teacherNote: 'تذوق بلاغي ممتاز وإجابات نموذجية في الواجبات.'
-                },
-                {
-                    id: 'u_st3',
-                    username: 'omar',
-                    password: '1234',
-                    role: 'student',
-                    name: 'عمر طارق حسن',
-                    grade: 'الصف الثاني الثانوي',
-                    phone: '01234567890',
-                    birthDate: '2009-11-04',
-                    school: 'مدرسة السعدية الثانوية',
-                    bio: 'أحب التحديات والاختبارات التفاعلية.',
-                    avatar: 'https://placehold.co/150x150/0369a1/ffffff?text=عمر',
-                    packageId: 'pkg_revision',
-                    packageName: 'باقة المراجعة النهائية وليالي الامتحان',
-                    packageStatus: 'نشط',
-                    packageExpiry: '2027-01-15',
-                    rating: 89,
-                    badge: 'نجم صاعد ⭐',
-                    teacherNote: 'تحسن ملحوظ في النصوص المتحررة، ركز أكثر في القراءة.'
-                }
-            ],
-            series: [
-<!-- ... existing code ... -->
-        let appData = loadData();
-        let currentUser = null;
-        let currentTab = 'dashboard';
-        let activeVideoId = null;
+      <form id="loginForm" class="space-y-5">
+        <div>
+          <label class="block text-sky-100 text-sm font-bold mb-2">اسم المستخدم (الكود)</label>
+          <div class="relative">
+            <i class="fa-solid fa-user-astronaut absolute right-4 top-3.5 text-sky-300"></i>
+            <input type="text" id="loginUsername" required placeholder="أدخل اسم المستخدم..."
+              class="w-full bg-slate-900/50 border border-sky-300/30 rounded-xl py-3 pr-11 pl-4 text-white placeholder-sky-300/50 focus:outline-none focus:border-sky-300">
+          </div>
+        </div>
 
-        function loadData() {
-            const saved = localStorage.getItem(STORAGE_KEY);
-            if (saved) {
-                try {
-                    const parsed = JSON.parse(saved);
-                    if (!parsed.platformSettings) parsed.platformSettings = defaultData.platformSettings;
-                    if (!parsed.packages) parsed.packages = defaultData.packages;
-                    return parsed;
-                } catch (e) {
-                    return JSON.parse(JSON.stringify(defaultData));
-                }
-            }
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(defaultData));
-            return JSON.parse(JSON.stringify(defaultData));
-        }
+        <div>
+          <label class="block text-sky-100 text-sm font-bold mb-2">كلمة المرور</label>
+          <div class="relative">
+            <i class="fa-solid fa-key absolute right-4 top-3.5 text-sky-300"></i>
+            <input type="password" id="loginPassword" required placeholder="••••••••"
+              class="w-full bg-slate-900/50 border border-sky-300/30 rounded-xl py-3 pr-11 pl-4 text-white placeholder-sky-300/50 focus:outline-none focus:border-sky-300">
+          </div>
+        </div>
 
-        function saveData() {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
-            renderLoginScreenShowcase();
-        }
+        <p id="loginError" class="text-rose-300 text-xs font-bold hidden text-center bg-rose-950/50 py-2 rounded-lg border border-rose-400/30">
+          بيانات الدخول غير صحيحة! تأكد من اسم المستخدم وكلمة المرور.
+        </p>
 
-        // Render Teacher Image & Packages on Login Screen
-        function renderLoginScreenShowcase() {
-            const settings = appData.platformSettings || defaultData.platformSettings;
-            const heroImg = document.getElementById('loginTeacherHeroImg');
-            const heroTitle = document.getElementById('loginHeroTitle');
-            const heroSub = document.getElementById('loginHeroSubtitle');
+        <button type="submit" class="magic-btn w-full py-3.5 rounded-xl font-extrabold text-white text-lg flex items-center justify-center gap-2">
+          <span>دخول إلى عالم العرّاب</span>
+          <i class="fa-solid fa-sparkles"></i>
+        </button>
+      </form>
 
-            if (heroImg) heroImg.src = settings.teacherFaceImage;
-            if (heroTitle) heroTitle.textContent = settings.heroTitle;
-            if (heroSub) heroSub.textContent = settings.heroSubtitle;
+      <!-- Quick Demo Credentials Helper -->
+      <div class="mt-6 pt-5 border-t border-sky-300/20 text-xs text-sky-200 space-y-2">
+        <p class="font-bold text-center text-sky-100">بيانات تجريبية سريعة (اضغط للتعبئة):</p>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="fillDemo('admin', '1234')" class="bg-sky-950/60 hover:bg-sky-800/60 border border-sky-400/30 rounded-xl p-2.5 text-right transition">
+            <div class="font-bold text-amber-300"><i class="fa-solid fa-crown ml-1"></i>المدرس (العرّاب)</div>
+            <div class="text-[11px] opacity-80">User: admin | Pass: 1234</div>
+          </button>
+          <button type="button" onclick="fillDemo('ahmed', '1234')" class="bg-sky-950/60 hover:bg-sky-800/60 border border-sky-400/30 rounded-xl p-2.5 text-right transition">
+            <div class="font-bold text-sky-300"><i class="fa-solid fa-graduation-cap ml-1"></i>حساب طالب</div>
+            <div class="text-[11px] opacity-80">User: ahmed | Pass: 1234</div>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
 
-            const grid = document.getElementById('loginPackagesGrid');
-            if (!grid) return;
+  <!-- ==================== MAIN PLATFORM APP ==================== -->
+  <div id="mainApp" class="relative z-10 hidden min-h-screen flex flex-col lg:flex-row">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="w-full lg:w-72 magic-glass lg:min-h-screen flex flex-col justify-between border-b lg:border-b-0 lg:border-l border-sky-300/25 z-20">
+      <div>
+        <!-- Brand Header -->
+        <div class="p-5 flex items-center justify-between border-b border-sky-300/20">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-sky-300 to-blue-600 flex items-center justify-center shadow-md shadow-sky-400/30">
+              <i class="fa-solid fa-feather-pointed text-xl text-white"></i>
+            </div>
+            <div>
+              <h2 class="font-amiri text-2xl font-bold text-white leading-none">العرّاب</h2>
+              <span class="text-[11px] text-sky-200">أكاديمية اللغة العربية</span>
+            </div>
+          </div>
+          <button id="mobileMenuBtn" class="lg:hidden text-sky-200 text-2xl p-1">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
 
-            grid.innerHTML = appData.packages.map(pkg => `
-                <div class="rounded-2xl bg-sky-950/65 border border-sky-400/25 overflow-hidden flex flex-col justify-between hover:border-amber-300/60 transition group">
-                    <div>
-                        <div class="relative h-36 overflow-hidden">
-                            <img src="${pkg.image}" alt="${pkg.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
-                            <span class="absolute top-2.5 left-2.5 px-3 py-1 rounded-full bg-amber-400 text-sky-950 text-xs font-extrabold shadow-md">
-                                ${pkg.price}
-                            </span>
-                        </div>
-                        <div class="p-4">
-                            <h3 class="font-bold text-sm md:text-base text-white mb-2">${pkg.name}</h3>
-                            <p class="text-xs text-sky-200 whitespace-pre-line leading-relaxed">${pkg.details}</p>
-                        </div>
-                    </div>
-                    <div class="px-4 pb-4">
-                        <button type="button" onclick="selectPackageOnLogin('${pkg.name}')"
-                            class="w-full py-2 rounded-xl bg-sky-500/25 hover:bg-amber-400 hover:text-sky-950 border border-sky-300/30 text-sky-100 text-xs font-bold transition">
-                            <i class="fa-solid fa-gem ml-1"></i> اختيار هذه الباقة
-                        </button>
-                    </div>
+        <!-- User Mini Card -->
+        <div class="p-4 mx-3 mt-4 rounded-2xl bg-sky-950/50 border border-sky-300/20 flex items-center gap-3">
+          <img id="sidebarAvatar" src="" alt="avatar" class="w-12 h-12 rounded-full object-cover border-2 border-sky-300">
+          <div class="overflow-hidden">
+            <h3 id="sidebarName" class="font-bold text-sm text-white truncate"></h3>
+            <span id="sidebarRoleBadge" class="inline-block text-[11px] px-2 py-0.5 rounded-full bg-sky-400/20 text-sky-200 border border-sky-300/30 mt-0.5"></span>
+          </div>
+        </div>
+
+        <!-- Navigation Links -->
+        <nav id="navLinks" class="p-3 space-y-1.5 hidden lg:block">
+          <button onclick="switchSection('dashboard')" data-sec="dashboard" class="nav-item active w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sky-100 hover:bg-sky-400/15 font-bold text-sm transition">
+            <i class="fa-solid fa-cloud-sun w-5 text-sky-300"></i>
+            <span>الرئيسية وساحة العرّاب</span>
+          </button>
+
+          <button onclick="switchSection('videos')" data-sec="videos" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sky-100 hover:bg-sky-400/15 font-bold text-sm transition">
+            <i class="fa-solid fa-circle-play w-5 text-sky-300"></i>
+            <span>الفيديوهات والدروس</span>
+          </button>
+
+          <button onclick="switchSection('images')" data-sec="images" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sky-100 hover:bg-sky-400/15 font-bold text-sm transition">
+            <i class="fa-solid fa-images w-5 text-sky-300"></i>
+            <span>صور المحاضرات والسبورات</span>
+          </button>
+
+          <button onclick="switchSection('revisions')" data-sec="revisions" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sky-100 hover:bg-sky-400/15 font-bold text-sm transition">
+            <i class="fa-solid fa-book-open-reader w-5 text-sky-300"></i>
+            <span>المراجعات والملخصات</span>
+          </button>
+
+          <button onclick="switchSection('exams')" data-sec="exams" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sky-100 hover:bg-sky-400/15 font-bold text-sm transition">
+            <i class="fa-solid fa-file-signature w-5 text-sky-300"></i>
+            <span>الاختبارات التفاعلية</span>
+          </button>
+
+          <button onclick="switchSection('homework')" data-sec="homework" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sky-100 hover:bg-sky-400/15 font-bold text-sm transition">
+            <i class="fa-solid fa-pen-to-square w-5 text-sky-300"></i>
+            <span>الفروض والواجبات</span>
+          </button>
+
+          <button onclick="switchSection('ratings')" data-sec="ratings" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sky-100 hover:bg-sky-400/15 font-bold text-sm transition">
+            <i class="fa-solid fa-star w-5 text-amber-300"></i>
+            <span>تقييمات الطلبة ولوحة الشرف</span>
+          </button>
+
+          <button onclick="switchSection('live')" data-sec="live" class="nav-item w-full flex items-center justify-between px-4 py-3 rounded-xl text-sky-100 hover:bg-sky-400/15 font-bold text-sm transition">
+            <div class="flex items-center gap-3">
+              <i class="fa-solid fa-tower-broadcast w-5 text-rose-400"></i>
+              <span>البث المباشر</span>
+            </div>
+            <span id="liveBadgeNav" class="px-2 py-0.5 text-[10px] rounded-full bg-rose-500 text-white live-pulse">مباشر</span>
+          </button>
+
+          <!-- Teacher Only: Students & Packages Management -->
+          <button id="navManageStudents" onclick="switchSection('studentsAdmin')" data-sec="studentsAdmin" class="nav-item hidden w-full flex items-center gap-3 px-4 py-3 rounded-xl text-amber-200 hover:bg-amber-400/15 font-bold text-sm transition border border-amber-400/25 mt-2">
+            <i class="fa-solid fa-users-gear w-5 text-amber-300"></i>
+            <span>إدارة الطلاب والباقات</span>
+          </button>
+
+          <button onclick="switchSection('profile')" data-sec="profile" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sky-100 hover:bg-sky-400/15 font-bold text-sm transition">
+            <i class="fa-solid fa-id-card w-5 text-sky-300"></i>
+            <span>الصفحة الشخصية وكلمة المرور</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Sound & Logout Footer -->
+      <div class="p-4 border-t border-sky-300/20 space-y-2 hidden lg:block" id="sidebarFooter">
+        <button onclick="toggleMagicSound()" id="soundToggleBtn" class="w-full py-2 px-3 rounded-xl bg-sky-900/50 hover:bg-sky-800/60 border border-sky-300/25 text-xs font-bold text-sky-200 flex items-center justify-center gap-2">
+          <i class="fa-solid fa-volume-high text-sky-300"></i>
+          <span>صوت السحر: مفعّل</span>
+        </button>
+        <button onclick="logout()" class="w-full py-2.5 px-3 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/40 text-xs font-bold text-rose-200 flex items-center justify-center gap-2 transition">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span>تسجيل الخروج</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 p-4 md:p-8 overflow-y-auto max-h-screen">
+      
+      <!-- Top Bar -->
+      <header class="magic-glass rounded-2xl p-4 mb-6 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 id="pageTitle" class="text-xl md:text-2xl font-extrabold text-white">مرحباً بك في سماء العرّاب</h1>
+          <p id="pageSubtitle" class="text-xs md:text-sm text-sky-200">حيث تحلّق قواعد اللغة العربية وبلاغتها فوق الغيوم</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <div id="studentPackageHeader" class="hidden md:flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-sky-400/15 border border-sky-300/30 text-xs font-bold text-sky-100">
+            <i class="fa-solid fa-gem text-sky-300"></i>
+            <span id="headerPackageText">الباقة: الذهبية</span>
+          </div>
+          <button onclick="switchSection('profile')" class="px-3.5 py-2 rounded-xl bg-sky-500/25 hover:bg-sky-500/40 border border-sky-300/30 text-xs font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-user-pen"></i>
+            <span>ملفي الشخصي</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- ==================== 1. DASHBOARD SECTION ==================== -->
+      <section id="sec-dashboard" class="app-section space-y-6">
+        <!-- Hero Banner -->
+        <div class="magic-glass rounded-3xl p-6 md:p-8 relative overflow-hidden">
+          <div class="absolute -left-10 -bottom-10 text-sky-300/10 text-9xl pointer-events-none">
+            <i class="fa-solid fa-feather-pointed"></i>
+          </div>
+          <div class="max-w-2xl">
+            <span class="px-3 py-1 rounded-full bg-sky-400/20 border border-sky-300/40 text-sky-200 text-xs font-bold">
+              <i class="fa-solid fa-sparkles ml-1"></i> العام الدراسي 2026 - 2027
+            </span>
+            <h2 class="font-amiri text-3xl md:text-4xl font-bold text-white mt-3 leading-snug">
+              «إِنَّ مَعَ الْعُسْرِ يُسْرًا» — نحو القمة مع العرّاب في اللغة العربية
+            </h2>
+            <p class="text-sky-100/90 text-sm md:text-base mt-3 leading-relaxed">
+              تصفح دروس النحو، البلاغة، الأدب، والنصوص، وحلّ الاختبارات الإلكترونية والواجبات الأسبوعية، وتابع البث المباشر مع أستاذك خطوة بخطوة.
+            </p>
+            <div class="flex flex-wrap gap-3 mt-5">
+              <button onclick="switchSection('videos')" class="magic-btn px-5 py-2.5 rounded-xl font-bold text-sm text-white flex items-center gap-2">
+                <i class="fa-solid fa-play"></i> ابدأ مشاهدة الدروس
+              </button>
+              <button onclick="switchSection('live')" class="px-5 py-2.5 rounded-xl font-bold text-sm bg-rose-500/30 hover:bg-rose-500/45 border border-rose-400/50 text-white flex items-center gap-2">
+                <i class="fa-solid fa-tower-broadcast"></i> غرفة البث المباشر
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div onclick="switchSection('videos')" class="magic-glass p-5 rounded-2xl cursor-pointer">
+            <div class="w-11 h-11 rounded-xl bg-sky-400/20 text-sky-300 flex items-center justify-center text-xl mb-3">
+              <i class="fa-solid fa-video"></i>
+            </div>
+            <div id="statVideos" class="text-2xl font-black text-white">0</div>
+            <div class="text-xs text-sky-200 mt-1">فيديوهات ودروس مشروحة</div>
+          </div>
+          <div onclick="switchSection('images')" class="magic-glass p-5 rounded-2xl cursor-pointer">
+            <div class="w-11 h-11 rounded-xl bg-indigo-400/20 text-indigo-300 flex items-center justify-center text-xl mb-3">
+              <i class="fa-solid fa-chalkboard-user"></i>
+            </div>
+            <div id="statImages" class="text-2xl font-black text-white">0</div>
+            <div class="text-xs text-sky-200 mt-1">صور سبورات وشرح</div>
+          </div>
+          <div onclick="switchSection('exams')" class="magic-glass p-5 rounded-2xl cursor-pointer">
+            <div class="w-11 h-11 rounded-xl bg-emerald-400/20 text-emerald-300 flex items-center justify-center text-xl mb-3">
+              <i class="fa-solid fa-award"></i>
+            </div>
+            <div id="statExams" class="text-2xl font-black text-white">0</div>
+            <div class="text-xs text-sky-200 mt-1">اختبارات ومراجعات</div>
+          </div>
+          <div onclick="switchSection('ratings')" class="magic-glass p-5 rounded-2xl cursor-pointer">
+            <div class="w-11 h-11 rounded-xl bg-amber-400/20 text-amber-300 flex items-center justify-center text-xl mb-3">
+              <i class="fa-solid fa-trophy"></i>
+            </div>
+            <div id="statStudents" class="text-2xl font-black text-white">0</div>
+            <div class="text-xs text-sky-200 mt-1">طلاب متفوقون بالمنصة</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 2. VIDEOS & LESSONS SECTION ==================== -->
+      <section id="sec-videos" class="app-section hidden space-y-6">
+        <!-- Teacher Add Video Panel -->
+        <div id="teacherVideoFormBox" class="magic-glass p-6 rounded-2xl hidden border-amber-300/40">
+          <h3 class="font-bold text-lg text-amber-300 mb-4 flex items-center gap-2">
+            <i class="fa-solid fa-cloud-arrow-up"></i> إضافة فيديو جديد (عام أو ضمن سلسلة دروس)
+          </h3>
+          <form id="addVideoForm" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-sky-200 mb-1">عنوان الفيديو / الدرس</label>
+              <input type="text" id="vidTitle" required placeholder="مثال: شرح أسلوب الاستثناء كاملاً" class="w-full bg-slate-900/50 border border-sky-300/30 rounded-xl p-2.5 text-sm text-white">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-sky-200 mb-1">نوع النشر</label>
+              <select id="vidType" onchange="toggleSeriesInput()" class="w-full bg-slate-900/80 border border-sky-300/30 rounded-xl p-2.5 text-sm text-white">
+                <option value="series">ضمن سلسلة دروس (مقسمة)</option>
+                <option value="general">فيديو عام (تأسيس / نصائح / محاضرة عامة)</option>
+              </select>
+            </div>
+            <div id="seriesSelectGroup">
+              <label class="block text-xs font-bold text-sky-200 mb-1">اختر السلسلة أو اكتب اسم سلسلة جديدة</label>
+              <input type="text" id="vidSeries" list="seriesSuggestions" placeholder="مثال: سلسلة النحو الشامل - الوحدة الأولى" class="w-full bg-slate-900/50 border border-sky-300/30 rounded-xl p-2.5 text-sm text-white">
+              <datalist id="seriesSuggestions">
+                <option value="سلسلة النحو الشامل">
+                <option value="سلسلة أسرار البلاغة">
+                <option value="سلسلة الأدب والنصوص المتحررة">
+              </datalist>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-sky-200 mb-1">رابط الفيديو (YouTube أو رابط مباشر) أو اتركه للمحاكاة</label>
+              <input type="text" id="vidUrl" placeholder="https://www.youtube.com/embed/..." class="w-full bg-slate-900/50 border border-sky-300/30 rounded-xl p-2.5 text-sm text-white">
+            </div>
+            <div class="md:col-span-2">
+              <label class="block text-xs font-bold text-sky-200 mb-1">وصف مختصر للدرس</label>
+              <input type="text" id="vidDesc" required placeholder="اكتب محاور الدرس وأهم النقاط..." class="w-full bg-slate-900/50 border border-sky-300/30 rounded-xl p-2.5 text-sm text-white">
+            </div>
+            <div class="md:col-span-2 flex justify-end">
+              <button type="submit" class="magic-btn px-6 py-2.5 rounded-xl font-bold text-sm text-white">
+                <i class="fa-solid fa-plus ml-1"></i> نشر الفيديو الآن
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-2">
+            <button onclick="filterVideos('all')" class="vid-filter-btn active px-4 py-2 rounded-xl text-xs font-bold bg-sky-500 text-white">الكل</button>
+            <button onclick="filterVideos('series')" class="vid-filter-btn px-4 py-2 rounded-xl text-xs font-bold magic-glass text-sky-100">سلاسل الدروس المقسمة</button>
+            <button onclick="filterVideos('general')" class="vid-filter-btn px-4 py-2 rounded-xl text-xs font-bold magic-glass text-sky-100">فيديوهات عامة</button>
+          </div>
+          <select id="seriesFilterDropdown" onchange="renderVideos()" class="bg-slate-900/70 border border-sky-300/30 rounded-xl px-3 py-2 text-xs text-sky-100">
+            <option value="all">جميع السلاسل الدراسية</option>
+          </select>
+        </div>
+
+        <!-- Videos Container -->
+        <div id="videosContainer" class="space-y-8"></div>
+      </section>
+
+      <!-- ==================== 3. LECTURE IMAGES & BOARDS SECTION ==================== -->
+      <section id="sec-images" class="app-section hidden space-y-6">
+        <!-- Teacher Upload Image -->
+        <div id="teacherImageFormBox" class="magic-glass p-6 rounded-2xl hidden border-amber-300/40">
+          <h3 class="font-bold text-lg text-amber-300 mb-4 flex items-center gap-2">
+            <i class="fa-solid fa-image"></i> نشر صورة سبورة أو ملخص مصور
+          </h3>
+          <form id="addImageForm" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-sky-200 mb-1">عنوان الصورة / المحاضرة</label>
+              <input type="text" id="imgTitle" required placeholder="مثال: خريطة ذهنية لكان وأخواتها" class="w-full bg-slate-900/50 border border-sky-300/30 rounded-xl p-2.5 text-sm text-white">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-sky-200 mb-1">الفرع</label>
+              <select id="imgBranch" class="w-full bg-slate-900/80 border border-sky-300/30 rounded-xl p-2.5 text-sm text-white">
+                <option value="النحو">النحو</option>
+                <option value="البلاغة">البلاغة</option>
+                <option value="الأدب">الأدب</option>
+                <option value="النصوص">النصوص</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-sky-200 mb-1">اختر صورة من جهازك</label>
+              <input type="file" id="imgFileInput" accept="image/*" class="w-full bg-slate-900/50 border border-sky-300/30 rounded-xl p-2 text-xs text-sky-200">
+            </div>
+            <div class="md:col-span-3 flex justify-end">
+              <button type="submit" class="magic-btn px-6 py-2.5 rounded-xl font-bold text-sm text-white">
+                <i class="fa-solid fa-cloud-arrow-up ml-1"></i> نشر الصورة للطلاب
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div id="imagesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </section>
+
+      <!-- ==================== 4. REVISIONS SECTION ==================== -->
+      <section id="sec-revisions" class="app-section hidden space-y-6">
+        <div id="teacherRevisionFormBox" class="magic-glass p-6 rounded-2xl hidden border-amber-300/40">
+          <h3 class="font-bold text-lg text-amber-300 mb-4 flex items-center gap-2">
+            <i class="fa-solid fa-book-sparkles"></i> إضافة مراجعة نهائية أو كبسولة لغوية
+          </h3>
+          <form id="addRevisionForm" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <input type="text" id="revTitle" required placeholder="عنوان المراجعة (مثال: مراجعة ليلة الامتحان في البلاغة)" class="bg-slate-900/50 border border-sky-300/30 rounded-xl p-2.5 text-sm text-white">
+            <input type="text" id="revTag" required placeholder="التصنيف (مثال: الصف الثالث الثانوي)" class="bg-slate-900/50 border border-sky-300/30 rounded-xl p-2.5 text-sm text-white">
+            <textarea id="revContent" required rows="3" placeholder="اكتب ملخص المراجعة أو القواعد الذهبية هنا..." class="md:col-span-2 bg-slate-900/50 border border-sky-300/30 rounded-xl p-3 text-sm text-white"></textarea>
+            <div class="md:col-span-2 flex justify-end">
+              <button type="submit" class="magic-btn px-6 py-2.5 rounded-xl font-bold text-sm text-white">نشر المراجعة</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="revisionsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+      </section>
+
+      <!-- ==================== 5. EXAMS SECTION ==================== -->
+      <section id="sec-exams" class="app-section hidden space-y-6">
+        <div id="teacherExamFormBox" class="magic-glass p-6 rounded-2xl hidden border-amber-300/40">
+          <h3 class="font-bold text-lg text-amber-300 mb-4 flex items-center gap-2">
+            <i class="fa-solid fa-file-circle-plus"></i> إنشاء اختبار إلكتروني جديد
+          </h3>
+          <form id="addExamForm" class="space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <input type="text" id="examTitle" required placeholder="عنوان الاختبار (مثال: اختبار النحو الأسبوعي)" class="bg-slate-900/50 border border-sky-300/30 rounded-xl p-2.5 text-sm text-white">
+              <input type="text" id="examQuestion" required placeholder="السؤال الأول (اختيار من متعدد)" class="bg-slate-900/50 border border-sky-300/30 rounded-xl p-2.5 text-sm text-white">
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <input type="text" id="examOpt1" required placeholder="الاختيار الأول" class="bg-slate-900/50 border border-sky-300/30 rounded-xl p-2.5 text-sm text-white">
+              <input type="text" id="examOpt2" required placeholder="الاختيار الثاني" class="bg-slate-900/50 border border-sky-300/30 rounded-xl p-2.5 text-sm text-white">
+              <input type="text" id="examOpt3" required placeholder="الاختيار الثالث" class="bg-slate-900/50 border border-sky-300/30 rounded-xl p-2.5 text-sm text-white">
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <div class="flex items-center gap-2">
+                <label class="text-xs font-bold text-sky-200">الإجابة الصحيحة:</label>
+                <select id="examCorrect" class="bg-slate-900/80 border border-sky-300/30 rounded-xl px-3 py-2 text-xs text-white">
+                  <option value="0">الاختيار الأول</option>
+                  <option value="1">الاختيار الثاني</option>
+                  <option value="2">الاختيار الثالث</option>
+                </select>
+              </div>
+              <button type="submit" class="magic-btn px-6 py-2.5 rounded-xl font-bold text-sm text-white">نشر الاختبار</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="examsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+      </section>
+
+      <!-- ==================== 6. HOMEWORK SECTION ==================== -->
+      <section id="sec-homework" class="app-section hidden space-y-6">
+        <div id="teacherHwFormBox" class="magic-glass p-6 rounded-2xl hidden border-amber-300/40">
+          <h3 class="font-bold text-lg text-amber-300 mb-4 flex items-center gap-2">
+            <i class="fa-solid fa-pen-ruler"></i> إضافة واجب منزلي جديد للطلاب
+          </h3>
+          <form id="addHwForm" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <input type="text" id="hwTitle" required placeholder="عنوان الواجب" class="bg-slate-900/50 border border-sky-300/30 rounded-xl p-2.5 text-sm text-white">
+            <input type="date" id="hwDue" required class="bg-slate-900/50 border border-sky-300/30 rounded-xl p-2.5 text-sm text-white">
+            <button type="submit" class="magic-btn px-5 py-2.5 rounded-xl font-bold text-sm text-white">إرسال الواجب</button>
+            <textarea id="hwDesc" required rows="2" placeholder="تفاصيل المطلوب في الواجب (إعراب، استخراج، تعبير...)" class="md:col-span-3 bg-slate-900/50 border border-sky-300/30 rounded-xl p-2.5 text-sm text-white"></textarea>
+          </form>
+        </div>
+
+        <div id="homeworkList" class="space-y-4"></div>
+      </section>
+
+      <!-- ==================== 7. STUDENT RATINGS SECTION ==================== -->
+      <section id="sec-ratings" class="app-section hidden space-y-6">
+        <div id="teacherRatingFormBox" class="magic-glass p-6 rounded-2xl hidden border-amber-300/40">
+          <h3 class="font-bold text-lg text-amber-300 mb-4 flex items-center gap-2">
+            <i class="fa-solid fa-medal"></i> إضافة تقييم لطالب في لوحة الشرف
+          </h3>
+          <form id="addRatingForm" class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <select id="ratingStudentSelect" class="bg-slate-900/80 border border-sky-300/30 rounded-xl p-2.5 text-sm text-white"></select>
+            <input type="number" id="ratingScore" min="1" max="100" required placeholder="الدرجة من 100" class="bg-slate-900/50 border border-sky-300/30 rounded-xl p-2.5 text-sm text-white">
+            <input type="text" id="ratingNote" required placeholder="ملاحظة العرّاب (مثال: عبقري النحو)" class="bg-slate-900/50 border border-sky-300/30 rounded-xl p-2.5 text-sm text-white">
+            <button type="submit" class="magic-btn px-5 py-2.5 rounded-xl font-bold text-sm text-white">رصد التقييم</button>
+          </form>
+        </div>
+
+        <div id="ratingsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </section>
+
+      <!-- ==================== 8. LIVE STREAM SECTION ==================== -->
+      <section id="sec-live" class="app-section hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Live Video Stage -->
+          <div class="lg:col-span-2 magic-glass rounded-3xl overflow-hidden flex flex-col">
+            <div class="bg-slate-950/80 aspect-video relative flex flex-col items-center justify-center p-6 text-center border-b border-sky-300/20">
+              <div class="absolute top-4 right-4 flex items-center gap-2 bg-rose-600/90 px-3 py-1 rounded-full text-xs font-bold text-white live-pulse">
+                <span class="w-2 h-2 rounded-full bg-white"></span> بث مباشر الآن
+              </div>
+              <div class="absolute top-4 left-4 bg-slate-900/80 px-3 py-1 rounded-full text-xs text-sky-200 border border-sky-300/30">
+                <i class="fa-solid fa-eye ml-1 text-sky-400"></i> 148 طالب يشاهدون الآن
+              </div>
+
+              <div class="w-24 h-24 rounded-full bg-gradient-to-tr from-sky-400 to-blue-600 flex items-center justify-center shadow-2xl shadow-sky-400/50 mb-4 border-2 border-white/50">
+                <i class="fa-solid fa-microphone-lines text-4xl text-white"></i>
+              </div>
+              <h3 id="liveStreamTitle" class="font-amiri text-2xl md:text-3xl font-bold text-white">
+                المراجعة السحرية المباشرة: أسرار البلاغة والنحو للثانوية
+              </h3>
+              <p class="text-sky-200 text-sm mt-2 max-w-md">
+                أهلاً بكم أبنائي الطلاب في البث المباشر مع أستاذكم العرّاب. اكتبوا أسئلتكم في الدردشة الجانبية!
+              </p>
+
+              <!-- Teacher Live Controls -->
+              <div id="teacherLiveControls" class="hidden mt-5 flex flex-wrap justify-center gap-3">
+                <button onclick="updateLiveTitle()" class="px-4 py-2 rounded-xl bg-amber-500/25 hover:bg-amber-500/40 border border-amber-300/40 text-xs font-bold text-amber-200">
+                  <i class="fa-solid fa-pen ml-1"></i> تغيير عنوان البث
+                </button>
+                <button onclick="showToast('تم إرسال تنبيه سحري لجميع الطلاب بدخول البث!')" class="magic-btn px-4 py-2 rounded-xl text-xs font-bold text-white">
+                  <i class="fa-solid fa-bell ml-1"></i> إرسال تنبيه للطلاب
+                </button>
+              </div>
+            </div>
+
+            <div class="p-4 flex flex-wrap items-center justify-between gap-3 bg-sky-950/40">
+              <div class="flex items-center gap-3">
+                <span class="text-xs text-sky-200"><i class="fa-solid fa-signal text-emerald-400 ml-1"></i> جودة البث: 1080p HD</span>
+              </div>
+              <button onclick="raiseHand()" class="px-4 py-2 rounded-xl bg-sky-400/20 hover:bg-sky-400/35 border border-sky-300/40 text-xs font-bold text-white flex items-center gap-2">
+                <i class="fa-solid fa-hand text-amber-300"></i> رفع اليد للمداخلة الصوتية
+              </button>
+            </div>
+          </div>
+
+          <!-- Live Chat -->
+          <div class="magic-glass rounded-3xl flex flex-col h-[480px]">
+            <div class="p-4 border-b border-sky-300/20 font-bold text-sm text-white flex items-center justify-between">
+              <span><i class="fa-solid fa-comments text-sky-300 ml-2"></i>المحادثة المباشرة</span>
+              <span class="text-[11px] text-sky-300">تفاعل فوري</span>
+            </div>
+            <div id="liveChatMessages" class="flex-1 p-4 overflow-y-auto space-y-3 text-sm"></div>
+            <form id="liveChatForm" class="p-3 border-t border-sky-300/20 flex gap-2">
+              <input type="text" id="liveChatInput" required placeholder="اكتب سؤالك للعرّاب..." class="flex-1 bg-slate-900/60 border border-sky-300/30 rounded-xl px-3 py-2 text-xs text-white focus:outline-none">
+              <button type="submit" class="magic-btn px-4 py-2 rounded-xl text-white text-xs font-bold">
+                <i class="fa-solid fa-paper-plane"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 9. TEACHER: STUDENTS & PACKAGES ADMIN ==================== -->
+      <section id="sec-studentsAdmin" class="app-section hidden space-y-6">
+        <div class="magic-glass p-6 rounded-2xl border-amber-300/40">
+          <h3 class="font-bold text-lg text-amber-300 mb-4 flex items-center gap-2">
+            <i class="fa-solid fa-user-plus"></i> إنشاء حساب طالب جديد وتحديد الباقة
+          </h3>
+          <form id="createStudentForm" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-sky-200 mb-1">اسم الطالب بالكامل</label>
+              <input type="text" id="newStuName" required placeholder="مثال: محمود خالد" class="w-full bg-slate-900/50 border border-sky-300/30 rounded-xl p-2.5 text-sm text-white">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-sky-200 mb-1">اسم المستخدم (للدخول)</label>
+              <input type="text" id="newStuUser" required placeholder="مثال: mahmoud26" class="w-full bg-slate-900/50 border border-sky-300/30 rounded-xl p-2.5 text-sm text-white">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-sky-200 mb-1">كلمة المرور المبدئية</label>
+              <input type="text" id="newStuPass" required value="arab2026" class="w-full bg-slate-900/50 border border-sky-300/30 rounded-xl p-2.5 text-sm text-white">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-sky-200 mb-1">الباقة الدراسية</label>
+              <select id="newStuPackage" class="w-full bg-slate-900/80 border border-sky-300/30 rounded-xl p-2.5 text-sm text-white">
+                <option value="الباقة الفضية (الشهرية)">الباقة الفضية (الشهرية)</option>
+                <option value="الباقة الذهبية (الترم الكامل)">الباقة الذهبية (الترم الكامل)</option>
+                <option value="باقة العرّاب الماسية (العام كامل + مراجعات)">باقة العرّاب الماسية (العام كامل)</option>
+              </select>
+            </div>
+            <div class="flex items-end">
+              <button type="submit" class="magic-btn w-full py-2.5 rounded-xl font-bold text-sm text-white">
+                <i class="fa-solid fa-check ml-1"></i> إنشاء الحساب
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Students List Table -->
+        <div class="magic-glass rounded-2xl overflow-hidden">
+          <div class="p-4 border-b border-sky-300/20 flex items-center justify-between">
+            <h3 class="font-bold text-white">قائمة الطلاب المسجلين وباقاتهم</h3>
+            <span class="text-xs text-sky-200">يمكنك تعديل باقة أي طالب مباشرة</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-right text-sm">
+              <thead class="bg-sky-950/60 text-sky-200 text-xs">
+                <tr>
+                  <th class="p-4">الطالب</th>
+                  <th class="p-4">اسم المستخدم</th>
+                  <th class="p-4">كلمة المرور الحالية</th>
+                  <th class="p-4">الباقة المفعّلة</th>
+                  <th class="p-4">تغيير الباقة / نسخ البيانات</th>
+                </tr>
+              </thead>
+              <tbody id="studentsTableBody" class="divide-y divide-sky-300/15"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 10. PROFILE & PASSWORD SECTION ==================== -->
+      <section id="sec-profile" class="app-section hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Personal Profile Card -->
+          <div class="magic-glass p-6 rounded-3xl text-center space-y-4">
+            <div class="relative w-28 h-28 mx-auto">
+              <img id="profileAvatarImg" src="" class="w-28 h-28 rounded-full object-cover border-4 border-sky-300 shadow-xl">
+              <label for="avatarUploadInput" class="absolute bottom-0 right-0 w-9 h-9 rounded-full bg-sky-500 hover:bg-sky-400 text-white flex items-center justify-center cursor-pointer shadow-lg border border-white">
+                <i class="fa-solid fa-camera text-xs"></i>
+              </label>
+              <input type="file" id="avatarUploadInput" accept="image/*" class="hidden">
+            </div>
+            <div>
+              <h3 id="profileDisplayName" class="text-xl font-extrabold text-white"></h3>
+              <p id="profileUsernameTag" class="text-xs text-sky-300 mt-0.5"></p>
+            </div>
+            <div id="profilePackageBadge" class="inline-block px-4 py-1.5 rounded-full bg-gradient-to-r from-sky-500/30 to-blue-600/30 border border-sky-300/40 text-xs font-bold text-amber-200"></div>
+            <p id="profileBioText" class="text-xs text-sky-100/80 bg-sky-950/40 p-3 rounded-xl border border-sky-300/15"></p>
+          </div>
+
+          <!-- Edit Profile & Change Password -->
+          <div class="lg:col-span-2 space-y-6">
+            <!-- Edit Profile Info -->
+            <div class="magic-glass p-6 rounded-3xl">
+              <h3 class="font-bold text-lg text-white mb-4 flex items-center gap-2">
+                <i class="fa-solid fa-id-badge text-sky-300"></i> تعديل بيانات الصفحة الشخصية
+              </h3>
+              <form id="updateProfileForm" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-sky-200 mb-1">الاسم الظاهر في المنصة</label>
+                  <input type="text" id="editProfileName" required class="w-full bg-slate-900/50 border border-sky-300/30 rounded-xl p-2.5 text-sm text-white">
                 </div>
-            `).join('');
-        }
-
-        function selectPackageOnLogin(pkgName) {
-            showToast(`اخترت (${pkgName}) ✨ سجل دخولك بحسابك أو تواصل مع أستاذ العرّاب لتفعيلها فوراً!`, 'info');
-            document.getElementById('loginUsername').focus();
-        }
-
-        // ==========================================
-        // 3. AUTHENTICATION & NAVIGATION
-        // ==========================================
-<!-- ... existing code ... -->
-            const navItems = [
-                { id: 'dashboard', label: 'الرئيسية السحرية', icon: 'fa-house-chimney' },
-                { id: 'videos', label: 'الفيديوهات والدروس', icon: 'fa-circle-play' },
-                { id: 'boards', label: 'صور المحاضرات والشرح', icon: 'fa-images' },
-                { id: 'reviews', label: 'قسم المراجعات', icon: 'fa-star-half-stroke' },
-                { id: 'exams', label: 'الاختبارات الإلكترونية', icon: 'fa-file-signature' },
-                { id: 'homework', label: 'الفروض والواجبات', icon: 'fa-book-open-reader' },
-                { id: 'ratings', label: 'تقييمات الطلاب ولوحة الشرف', icon: 'fa-trophy' },
-                { id: 'live', label: 'البث المباشر التفاعلي', icon: 'fa-tower-broadcast', badge: appData.liveStream.isLive ? 'مباشر' : '' },
-                { id: 'packages_store', label: 'الباقات الدراسية المتاحة', icon: 'fa-gem' },
-                { id: 'profile', label: 'الصفحة الشخصية وكلمة المرور', icon: 'fa-id-card' },
-            ];
-
-            if (currentUser.role === 'teacher') {
-                navItems.splice(1, 0, { id: 'teacher_admin', label: 'لوحة تحكم العرّاب الشاملة', icon: 'fa-sliders', highlight: true });
-            }
-
-            const navMenu = document.getElementById('navMenu');
-<!-- ... existing code ... -->
-            const container = document.getElementById('viewContainer');
-            switch (tabId) {
-                case 'dashboard': renderDashboard(container); break;
-                case 'teacher_admin': renderTeacherAdmin(container); break;
-                case 'packages_store': renderPackagesStore(container); break;
-                case 'videos': renderVideos(container); break;
-                case 'boards': renderBoards(container); break;
-                case 'reviews': renderReviews(container); break;
-                case 'exams': renderExams(container); break;
-                case 'homework': renderHomework(container); break;
-                case 'ratings': renderRatings(container); break;
-                case 'live': renderLiveStream(container); break;
-                case 'profile': renderProfile(container); break;
-            }
-        }
-<!-- ... existing code ... -->
-        // --- B. COMPREHENSIVE TEACHER CONTROL PANEL (لوحة تحكم العرّاب الشاملة في كل شيء) ---
-        let adminSubTab = 'students'; // 'students', 'packages', 'identity', 'content'
-        let studentSearchQuery = '';
-        let studentGradeFilter = 'all';
-
-        function renderTeacherAdmin(container) {
-            if (currentUser.role !== 'teacher') {
-                container.innerHTML = `<div class="glass-card p-8 rounded-3xl text-center">هذه الصفحة مخصصة للمدرس العرّاب فقط.</div>`;
-                return;
-            }
-
-            container.innerHTML = `
-                <div class="space-y-6">
-                    <!-- Control Panel Header -->
-                    <div class="glass-card rounded-3xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
-                        <div>
-                            <span class="px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-bold">
-                                👑 مركز القيادة والتحكم الكامل
-                            </span>
-                            <h2 class="text-2xl font-bold text-white mt-2 flex items-center gap-2">
-                                لوحة تحكم أستاذ العرّاب الشاملة
-                            </h2>
-                            <p class="text-xs text-sky-200 mt-1">تحكم في بيانات الطلاب، الباقات وصورها وتفاصيلها، صورة واجهة المنصة، وجميع المحتويات التعليمية</p>
-                        </div>
-                        <div class="flex flex-wrap gap-2">
-                            <button onclick="openCreateStudentModal()" class="magic-btn px-4 py-2.5 rounded-xl font-bold text-xs flex items-center gap-2">
-                                <i class="fa-solid fa-user-plus"></i> تسجيل طالب جديد
-                            </button>
-                            <button onclick="openPackageEditorModal()" class="px-4 py-2.5 rounded-xl bg-amber-500/25 hover:bg-amber-500/40 border border-amber-300/40 text-amber-200 font-bold text-xs flex items-center gap-2 transition">
-                                <i class="fa-solid fa-gem"></i> إضافة باقة جديدة
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Admin Navigation Sub-Tabs -->
-                    <div class="flex items-center gap-2 overflow-x-auto pb-1">
-                        <button onclick="adminSubTab='students'; renderTeacherAdmin(document.getElementById('viewContainer'))"
-                            class="px-4 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap transition flex items-center gap-2 ${adminSubTab === 'students' ? 'magic-btn text-white' : 'glass-card text-sky-200'}">
-                            <i class="fa-solid fa-user-graduate"></i> إدارة الطلاب وبياناتهم (${appData.users.filter(u => u.role === 'student').length})
-                        </button>
-                        <button onclick="adminSubTab='packages'; renderTeacherAdmin(document.getElementById('viewContainer'))"
-                            class="px-4 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap transition flex items-center gap-2 ${adminSubTab === 'packages' ? 'magic-btn text-white' : 'glass-card text-sky-200'}">
-                            <i class="fa-solid fa-gem text-amber-300"></i> إدارة الباقات وصورها (${appData.packages.length})
-                        </button>
-                        <button onclick="adminSubTab='identity'; renderTeacherAdmin(document.getElementById('viewContainer'))"
-                            class="px-4 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap transition flex items-center gap-2 ${adminSubTab === 'identity' ? 'magic-btn text-white' : 'glass-card text-sky-200'}">
-                            <i class="fa-solid fa-image-portrait text-sky-300"></i> صورة العرّاب وواجهة الدخول
-                        </button>
-                        <button onclick="adminSubTab='content'; renderTeacherAdmin(document.getElementById('viewContainer'))"
-                            class="px-4 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap transition flex items-center gap-2 ${adminSubTab === 'content' ? 'magic-btn text-white' : 'glass-card text-sky-200'}">
-                            <i class="fa-solid fa-layer-group text-emerald-300"></i> إدارة المحتوى والمنصة
-                        </button>
-                    </div>
-
-                    <!-- Dynamic Admin Sub-View -->
-                    <div id="adminSubContent"></div>
+                <div>
+                  <label class="block text-xs font-bold text-sky-200 mb-1">الصف الدراسي / التخصص</label>
+                  <input type="text" id="editProfileGrade" placeholder="مثال: الصف الثالث الثانوي" class="w-full bg-slate-900/50 border border-sky-300/30 rounded-xl p-2.5 text-sm text-white">
                 </div>
-            `;
-
-            const subContainer = document.getElementById('adminSubContent');
-            if (adminSubTab === 'students') renderAdminStudentsSubTab(subContainer);
-            else if (adminSubTab === 'packages') renderAdminPackagesSubTab(subContainer);
-            else if (adminSubTab === 'identity') renderAdminIdentitySubTab(subContainer);
-            else if (adminSubTab === 'content') renderAdminContentSubTab(subContainer);
-        }
-
-        // Sub-Tab 1: Students Management (Full Student Details)
-        function renderAdminStudentsSubTab(container) {
-            let students = appData.users.filter(u => u.role === 'student');
-            if (studentSearchQuery) {
-                const q = studentSearchQuery.toLowerCase();
-                students = students.filter(s =>
-                    s.name.toLowerCase().includes(q) ||
-                    (s.phone && s.phone.includes(q)) ||
-                    (s.school && s.school.toLowerCase().includes(q)) ||
-                    s.username.toLowerCase().includes(q)
-                );
-            }
-            if (studentGradeFilter !== 'all') {
-                students = students.filter(s => s.grade === studentGradeFilter);
-            }
-
-            container.innerHTML = `
-                <div class="space-y-4">
-                    <!-- Search & Grade Filter Bar -->
-                    <div class="glass-card rounded-2xl p-4 flex flex-col sm:flex-row gap-3">
-                        <div class="flex-1 relative">
-                            <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-3 text-sky-300 text-xs"></i>
-                            <input type="text" value="${studentSearchQuery}" oninput="studentSearchQuery=this.value; renderAdminStudentsSubTab(document.getElementById('adminSubContent'))"
-                                placeholder="ابحث بالاسم، رقم التليفون، اسم المدرسة، أو اسم المستخدم..."
-                                class="w-full pr-9 pl-3 py-2 rounded-xl bg-sky-950/70 border border-sky-400/30 text-white text-xs">
-                        </div>
-                        <select onchange="studentGradeFilter=this.value; renderAdminStudentsSubTab(document.getElementById('adminSubContent'))"
-                            class="px-3.5 py-2 rounded-xl bg-sky-950/70 border border-sky-400/30 text-white text-xs">
-                            <option value="all" ${studentGradeFilter === 'all' ? 'selected' : ''}>جميع الصفوف الدراسية</option>
-                            <option value="الصف الأول الإعدادي" ${studentGradeFilter === 'الصف الأول الإعدادي' ? 'selected' : ''}>الصف الأول الإعدادي</option>
-                            <option value="الصف الثاني الإعدادي" ${studentGradeFilter === 'الصف الثاني الإعدادي' ? 'selected' : ''}>الصف الثاني الإعدادي</option>
-                            <option value="الصف الثالث الإعدادي" ${studentGradeFilter === 'الصف الثالث الإعدادي' ? 'selected' : ''}>الصف الثالث الإعدادي</option>
-                            <option value="الصف الأول الثانوي" ${studentGradeFilter === 'الصف الأول الثانوي' ? 'selected' : ''}>الصف الأول الثانوي</option>
-                            <option value="الصف الثاني الثانوي" ${studentGradeFilter === 'الصف الثاني الثانوي' ? 'selected' : ''}>الصف الثاني الثانوي</option>
-                            <option value="الصف الثالث الثانوي" ${studentGradeFilter === 'الصف الثالث الثانوي' ? 'selected' : ''}>الصف الثالث الثانوي</option>
-                        </select>
-                    </div>
-
-                    <!-- Students Cards Grid -->
-                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                        ${students.length ? students.map(st => `
-                            <div class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-4">
-                                <div class="flex items-start justify-between gap-3">
-                                    <div class="flex items-center gap-3.5">
-                                        <img src="${st.avatar}" class="w-14 h-14 rounded-2xl border border-sky-300/40 object-cover shrink-0">
-                                        <div>
-                                            <h3 class="font-bold text-base text-white">${st.name}</h3>
-                                            <span class="inline-block px-2.5 py-0.5 rounded-lg bg-sky-500/25 text-sky-200 text-[11px] font-bold mt-0.5">
-                                                ${st.grade}
-                                            </span>
-                                            <div class="mt-1.5 inline-flex items-center gap-2 px-2.5 py-0.5 rounded-lg bg-sky-950/80 border border-sky-400/30 text-[11px] font-mono text-amber-200">
-                                                <span>المستخدم: <strong>${st.username}</strong></span> |
-                                                <span>الباسورد: <strong>${st.password}</strong></span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="flex items-center gap-1.5">
-                                        <button onclick="copyCredentials('${st.username}', '${st.password}')" title="نسخ بيانات الدخول" class="p-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/40 text-sky-200 text-xs">
-                                            <i class="fa-solid fa-copy"></i>
-                                        </button>
-                                        <button onclick="openEditStudentModal('${st.id}')" title="تعديل بيانات الطالب" class="p-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/40 text-amber-200 text-xs">
-                                            <i class="fa-solid fa-user-pen"></i>
-                                        </button>
-                                        <button onclick="deleteStudent('${st.id}')" title="حذف الطالب" class="p-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/40 text-rose-200 text-xs">
-                                            <i class="fa-solid fa-trash"></i>
-                                        </button>
-                                    </div>
-                                </div>
-
-                                <!-- Detailed Student Bio Info -->
-                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 p-3 rounded-xl bg-sky-950/50 border border-sky-400/20 text-xs">
-                                    <div>
-                                        <span class="text-sky-400 block text-[10px]">رقم التليفون:</span>
-                                        <strong class="text-white font-mono">${st.phone || 'غير مسجل'}</strong>
-                                    </div>
-                                    <div>
-                                        <span class="text-sky-400 block text-[10px]">تاريخ الميلاد:</span>
-                                        <strong class="text-white font-mono">${st.birthDate || 'غير مسجل'}</strong>
-                                    </div>
-                                    <div>
-                                        <span class="text-sky-400 block text-[10px]">اسم المدرسة:</span>
-                                        <strong class="text-white">${st.school || 'غير مسجل'}</strong>
-                                    </div>
-                                </div>
-
-                                <!-- Active Package Box -->
-                                <div class="p-3.5 rounded-xl bg-gradient-to-r from-sky-900/60 to-blue-900/40 border border-sky-400/25 flex items-center justify-between gap-2">
-                                    <div>
-                                        <div class="text-[11px] text-sky-300">الباقة المفعّلة:</div>
-                                        <div class="font-bold text-sm text-amber-300">${st.packageName}</div>
-                                        <div class="text-[11px] text-sky-200">الحالة: ${st.packageStatus} • الانتهاء: ${st.packageExpiry}</div>
-                                    </div>
-                                    <button onclick="openEditStudentModal('${st.id}')" class="px-3 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 border border-amber-300/40 text-amber-200 text-xs font-bold shrink-0 transition">
-                                        <i class="fa-solid fa-pen-to-square ml-1"></i> تعديل
-                                    </button>
-                                </div>
-                            </div>
-                        `).join('') : `<div class="col-span-2 glass-card rounded-2xl p-8 text-center text-sky-200 text-sm">لا يوجد طلاب مطابقون لبحثك.</div>`}
-                    </div>
+                <div class="md:col-span-2">
+                  <label class="block text-xs font-bold text-sky-200 mb-1">نبذة شخصية / هدفي في اللغة العربية</label>
+                  <input type="text" id="editProfileBio" placeholder="اكتب هدفك أو حكمة تحبها..." class="w-full bg-slate-900/50 border border-sky-300/30 rounded-xl p-2.5 text-sm text-white">
                 </div>
-            `;
-        }
-
-        // Sub-Tab 2: Full Packages Management (Add / Edit / Delete Packages with Images & Details)
-        function renderAdminPackagesSubTab(container) {
-            container.innerHTML = `
-                <div class="space-y-4">
-                    <div class="flex items-center justify-between">
-                        <p class="text-xs text-sky-200">الباقات المضافة هنا تظهر مباشرة للطلاب في واجهة تسجيل الدخول وداخل المنصة لاختيارها.</p>
-                        <button onclick="openPackageEditorModal()" class="magic-btn px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2">
-                            <i class="fa-solid fa-plus"></i> إضافة باقة جديدة
-                        </button>
-                    </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                        ${appData.packages.map(pkg => `
-                            <div class="glass-card rounded-3xl overflow-hidden flex flex-col justify-between">
-                                <div>
-                                    <div class="relative h-44">
-                                        <img src="${pkg.image}" alt="${pkg.name}" class="w-full h-full object-cover">
-                                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-amber-400 text-sky-950 text-xs font-extrabold shadow">
-                                            ${pkg.price}
-                                        </span>
-                                    </div>
-                                    <div class="p-5">
-                                        <h3 class="font-bold text-base text-white mb-2">${pkg.name}</h3>
-                                        <p class="text-xs text-sky-200 whitespace-pre-line leading-relaxed">${pkg.details}</p>
-                                    </div>
-                                </div>
-                                <div class="p-4 pt-0 flex gap-2">
-                                    <button onclick="openPackageEditorModal('${pkg.id}')" class="flex-1 py-2.5 rounded-xl bg-sky-500/25 hover:bg-sky-500/40 border border-sky-300/30 text-white text-xs font-bold transition">
-                                        <i class="fa-solid fa-pen ml-1"></i> تعديل الباقة والصورة
-                                    </button>
-                                    <button onclick="deletePackage('${pkg.id}')" class="px-3.5 py-2.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/40 border border-rose-400/30 text-rose-200 text-xs font-bold transition">
-                                        <i class="fa-solid fa-trash"></i>
-                                    </button>
-                                </div>
-                            </div>
-                        `).join('')}
-                    </div>
+                <div class="md:col-span-2 flex justify-end">
+                  <button type="submit" class="magic-btn px-6 py-2.5 rounded-xl font-bold text-sm text-white">حفظ التعديلات</button>
                 </div>
-            `;
-        }
+              </form>
+            </div>
 
-        function openPackageEditorModal(pkgId = null) {
-            const pkg = pkgId ? appData.packages.find(p => p.id === pkgId) : null;
-            const modal = document.getElementById('actionModal');
-            document.getElementById('actionModalTitle').innerHTML = `<i class="fa-solid fa-gem text-amber-300"></i> ${pkg ? 'تعديل بيانات وصورة الباقة' : 'إضافة باقة دراسية جديدة'}`;
-            document.getElementById('actionModalBody').innerHTML = `
-                <form onsubmit="handleSavePackage(event, '${pkg ? pkg.id : ''}')" class="space-y-4">
-                    <div>
-                        <label class="block text-xs font-bold text-sky-200 mb-1">اسم الباقة</label>
-                        <input type="text" id="pkgFormName" required value="${pkg ? pkg.name : ''}" placeholder="مثال: باقة التفوق الذهبية" class="w-full px-3.5 py-2.5 rounded-xl bg-sky-950/70 border border-sky-400/30 text-white text-sm">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-sky-200 mb-1">سعر الباقة / المدة</label>
-                        <input type="text" id="pkgFormPrice" required value="${pkg ? pkg.price : '200 ج.م / شهرياً'}" placeholder="مثال: 200 ج.م / شهرياً" class="w-full px-3.5 py-2.5 rounded-xl bg-sky-950/70 border border-sky-400/30 text-white text-sm">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-sky-200 mb-1">صورة الباقة (ارفع صورة من جهازك)</label>
-                        <input type="file" id="pkgFormFile" accept="image/*" class="w-full text-xs text-sky-200 file:ml-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:bg-sky-500/30 file:text-white">
-                        ${pkg ? `<img src="${pkg.image}" class="mt-2 h-24 w-full object-cover rounded-xl border border-sky-400/30">` : ''}
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-sky-200 mb-1">تفاصيل ومميزات الباقة (ستظهر للطلاب)</label>
-                        <textarea id="pkgFormDetails" rows="4" required placeholder="اكتب مميزات الباقة في سطور واضحة..." class="w-full px-3.5 py-2.5 rounded-xl bg-sky-950/70 border border-sky-400/30 text-white text-sm">${pkg ? pkg.details : '• شرح جميع الدروس بالفيديو عالي الجودة.\n• متابعة الواجبات والاختبارات الدورية.\n• حضور البث المباشر مع أستاذ العرّاب.'}</textarea>
-                    </div>
-                    <button type="submit" class="w-full magic-btn py-3 rounded-xl font-bold text-sm">حفظ الباقة ونشرها للطلاب ✨</button>
-                </form>
-            `;
-            modal.classList.remove('hidden');
-        }
-
-        function handleSavePackage(e, pkgId) {
-            e.preventDefault();
-            const name = document.getElementById('pkgFormName').value.trim();
-            const price = document.getElementById('pkgFormPrice').value.trim();
-            const details = document.getElementById('pkgFormDetails').value.trim();
-            const fileInput = document.getElementById('pkgFormFile');
-
-            const finalizeSave = (imgUrl) => {
-                if (pkgId) {
-                    const existing = appData.packages.find(p => p.id === pkgId);
-                    if (existing) {
-                        existing.name = name;
-                        existing.price = price;
-                        existing.details = details;
-                        if (imgUrl) existing.image = imgUrl;
-                    }
-                } else {
-                    appData.packages.push({
-                        id: 'pkg_' + Date.now(),
-                        name,
-                        price,
-                        details,
-                        image: imgUrl || `https://placehold.co/600x320/0284c7/fde047?text=${encodeURIComponent(name.slice(0, 22))}`
-                    });
-                }
-                saveData();
-                closeModal('actionModal');
-                renderTeacherAdmin(document.getElementById('viewContainer'));
-                showToast('تم حفظ الباقة بنجاح وستظهر للطلاب فوراً!', 'success');
-            };
-
-            if (fileInput.files && fileInput.files[0]) {
-                const reader = new FileReader();
-                reader.onload = (ev) => finalizeSave(ev.target.result);
-                reader.readAsDataURL(fileInput.files[0]);
-            } else {
-                finalizeSave(null);
-            }
-        }
-
-        function deletePackage(pkgId) {
-            if (appData.packages.length <= 1) {
-                showToast('يجب الإبقاء على باقة واحدة على الأقل!', 'error');
-                return;
-            }
-            appData.packages = appData.packages.filter(p => p.id !== pkgId);
-            saveData();
-            renderTeacherAdmin(document.getElementById('viewContainer'));
-            showToast('تم حذف الباقة.', 'info');
-        }
-
-        // Sub-Tab 3: Teacher Face & Login Identity Settings
-        function renderAdminIdentitySubTab(container) {
-            const settings = appData.platformSettings;
-            container.innerHTML = `
-                <div class="glass-card rounded-3xl p-6 md:p-8 max-w-2xl">
-                    <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
-                        <i class="fa-solid fa-image-portrait text-amber-300"></i> تخصيص صورة العرّاب وواجهة تسجيل الدخول
-                    </h3>
-                    <form onsubmit="handleSaveIdentity(event)" class="space-y-4">
-                        <div class="flex flex-col sm:flex-row items-center gap-5 p-4 rounded-2xl bg-sky-950/60 border border-sky-400/25">
-                            <img id="identityPreviewImg" src="${settings.teacherFaceImage}" class="w-28 h-28 rounded-full object-cover border-4 border-sky-300 shadow-lg">
-                            <div class="space-y-2 text-center sm:text-right">
-                                <div class="text-sm font-bold text-white">صورة المدرس على واجهة الدخول</div>
-                                <p class="text-xs text-sky-200">ارفع صورتك الشخصية لتظهر داخل الإطار السحري في صفحة تسجيل الدخول.</p>
-                                <input type="file" id="identityFaceFile" accept="image/*" onchange="previewIdentityImg(this)"
-                                    class="text-xs text-sky-200 file:ml-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:bg-sky-500/30 file:text-white">
-                            </div>
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-bold text-sky-200 mb-1">اسم المنصة الرئيسي</label>
-                            <input type="text" id="identityTitle" required value="${settings.heroTitle}" class="w-full px-3.5 py-2.5 rounded-xl bg-sky-950/70 border border-sky-400/30 text-white text-sm">
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-bold text-sky-200 mb-1">العبارة الترحيبية أسفل الاسم</label>
-                            <input type="text" id="identitySubtitle" required value="${settings.heroSubtitle}" class="w-full px-3.5 py-2.5 rounded-xl bg-sky-950/70 border border-sky-400/30 text-white text-sm">
-                        </div>
-
-                        <button type="submit" class="w-full magic-btn py-3 rounded-xl font-bold text-sm">حفظ وتحديث واجهة الدخول فوراً ✨</button>
-                    </form>
+            <!-- Change Password Box -->
+            <div class="magic-glass p-6 rounded-3xl border-sky-300/40">
+              <h3 class="font-bold text-lg text-white mb-2 flex items-center gap-2">
+                <i class="fa-solid fa-shield-halved text-emerald-300"></i> تغيير كلمة المرور الخاصة بك
+              </h3>
+              <p class="text-xs text-sky-200 mb-4">يمكنك تغيير كلمة المرور التي استلمتها من أستاذ العرّاب بكلمة مرور خاصة بك.</p>
+              <form id="changePasswordForm" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-sky-200 mb-1">كلمة المرور الحالية</label>
+                  <input type="password" id="oldPassInput" required class="w-full bg-slate-900/50 border border-sky-300/30 rounded-xl p-2.5 text-sm text-white">
                 </div>
-            `;
-        }
-
-        function previewIdentityImg(input) {
-            if (input.files && input.files[0]) {
-                const reader = new FileReader();
-                reader.onload = (e) => {
-                    document.getElementById('identityPreviewImg').src = e.target.result;
-                };
-                reader.readAsDataURL(input.files[0]);
-            }
-        }
-
-        function handleSaveIdentity(e) {
-            e.preventDefault();
-            appData.platformSettings.heroTitle = document.getElementById('identityTitle').value.trim();
-            appData.platformSettings.heroSubtitle = document.getElementById('identitySubtitle').value.trim();
-
-            const fileInput = document.getElementById('identityFaceFile');
-            const finish = () => {
-                saveData();
-                showToast('تم تحديث صورة العرّاب وواجهة تسجيل الدخول بنجاح!', 'success');
-            };
-
-            if (fileInput.files && fileInput.files[0]) {
-                const reader = new FileReader();
-                reader.onload = (ev) => {
-                    appData.platformSettings.teacherFaceImage = ev.target.result;
-                    currentUser.avatar = ev.target.result;
-                    setupUserHeaderAndSidebar();
-                    finish();
-                };
-                reader.readAsDataURL(fileInput.files[0]);
-            } else {
-                finish();
-            }
-        }
-
-        // Sub-Tab 4: Quick Content Control Center
-        function renderAdminContentSubTab(container) {
-            container.innerHTML = `
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                    <div class="glass-card rounded-2xl p-5 space-y-3">
-                        <div class="w-10 h-10 rounded-xl bg-sky-500/30 flex items-center justify-center text-sky-200"><i class="fa-solid fa-video"></i></div>
-                        <h4 class="font-bold text-base text-white">الفيديوهات والسلاسل (${appData.videos.length})</h4>
-                        <p class="text-xs text-sky-200">رفع فيديو عام أو ضمن سلسلة دروس أو إنشاء سلسلة جديدة.</p>
-                        <div class="flex gap-2">
-                            <button onclick="openAddVideoModal()" class="flex-1 magic-btn py-2 rounded-xl text-xs font-bold">+ رفع فيديو</button>
-                            <button onclick="switchTab('videos')" class="px-3 py-2 rounded-xl bg-sky-500/20 text-xs">إدارة</button>
-                        </div>
-                    </div>
-
-                    <div class="glass-card rounded-2xl p-5 space-y-3">
-                        <div class="w-10 h-10 rounded-xl bg-indigo-500/30 flex items-center justify-center text-indigo-200"><i class="fa-solid fa-images"></i></div>
-                        <h4 class="font-bold text-base text-white">صور السبورات والشرح (${appData.boardImages.length})</h4>
-                        <p class="text-xs text-sky-200">نشر صور المحاضرات والخرائط الذهنية للطلاب.</p>
-                        <div class="flex gap-2">
-                            <button onclick="openAddBoardModal()" class="flex-1 magic-btn py-2 rounded-xl text-xs font-bold">+ نشر سبورة</button>
-                            <button onclick="switchTab('boards')" class="px-3 py-2 rounded-xl bg-sky-500/20 text-xs">إدارة</button>
-                        </div>
-                    </div>
-
-                    <div class="glass-card rounded-2xl p-5 space-y-3">
-                        <div class="w-10 h-10 rounded-xl bg-amber-500/30 flex items-center justify-center text-amber-200"><i class="fa-solid fa-star"></i></div>
-                        <h4 class="font-bold text-base text-white">المراجعات وليالي الامتحان (${appData.reviews.length})</h4>
-                        <p class="text-xs text-sky-200">إضافة مراجعات شهرية ونهائية مكثفة.</p>
-                        <div class="flex gap-2">
-                            <button onclick="openAddReviewModal()" class="flex-1 magic-btn py-2 rounded-xl text-xs font-bold">+ إضافة مراجعة</button>
-                            <button onclick="switchTab('reviews')" class="px-3 py-2 rounded-xl bg-sky-500/20 text-xs">إدارة</button>
-                        </div>
-                    </div>
-
-                    <div class="glass-card rounded-2xl p-5 space-y-3">
-                        <div class="w-10 h-10 rounded-xl bg-emerald-500/30 flex items-center justify-center text-emerald-200"><i class="fa-solid fa-file-signature"></i></div>
-                        <h4 class="font-bold text-base text-white">الاختبارات الإلكترونية (${appData.exams.length})</h4>
-                        <p class="text-xs text-sky-200">إضافة أسئلة جديدة ومتابعة درجات الطلاب.</p>
-                        <div class="flex gap-2">
-                            <button onclick="openCreateExamModal()" class="flex-1 magic-btn py-2 rounded-xl text-xs font-bold">+ إضافة سؤال</button>
-                            <button onclick="switchTab('exams')" class="px-3 py-2 rounded-xl bg-sky-500/20 text-xs">إدارة</button>
-                        </div>
-                    </div>
-
-                    <div class="glass-card rounded-2xl p-5 space-y-3">
-                        <div class="w-10 h-10 rounded-xl bg-purple-500/30 flex items-center justify-center text-purple-200"><i class="fa-solid fa-book-open-reader"></i></div>
-                        <h4 class="font-bold text-base text-white">الفروض والواجبات (${appData.homeworks.length})</h4>
-                        <p class="text-xs text-sky-200">إضافة واجبات منزلية وتصحيح إجابات الطلاب.</p>
-                        <div class="flex gap-2">
-                            <button onclick="openAddHomeworkModal()" class="flex-1 magic-btn py-2 rounded-xl text-xs font-bold">+ إضافة واجب</button>
-                            <button onclick="switchTab('homework')" class="px-3 py-2 rounded-xl bg-sky-500/20 text-xs">إدارة</button>
-                        </div>
-                    </div>
-
-                    <div class="glass-card rounded-2xl p-5 space-y-3">
-                        <div class="w-10 h-10 rounded-xl bg-rose-500/30 flex items-center justify-center text-rose-200"><i class="fa-solid fa-tower-broadcast"></i></div>
-                        <h4 class="font-bold text-base text-white">البث المباشر التفاعلي</h4>
-                        <p class="text-xs text-sky-200">تشغيل أو إيقاف البث المباشر والتفاعل مع الطلاب.</p>
-                        <button onclick="switchTab('live')" class="w-full magic-btn py-2 rounded-xl text-xs font-bold">الذهاب لغرفة البث</button>
-                    </div>
+                <div>
+                  <label class="block text-xs font-bold text-sky-200 mb-1">كلمة المرور الجديدة</label>
+                  <input type="password" id="newPassInput" required class="w-full bg-slate-900/50 border border-sky-300/30 rounded-xl p-2.5 text-sm text-white">
                 </div>
-            `;
-        }
-
-        // Student Packages Store View (Inside App for Students)
-        function renderPackagesStore(container) {
-            const isStudent = currentUser.role === 'student';
-            container.innerHTML = `
-                <div class="space-y-6">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                        <div>
-                            <h2 class="text-2xl font-bold flex items-center gap-2">
-                                <i class="fa-solid fa-gem text-amber-300"></i> الباقات الدراسية المتاحة في منصة العرّاب
-                            </h2>
-                            <p class="text-xs text-sky-200 mt-1">اختر الباقة المناسبة لمستواك الدراسي أو اطلب الترقية إليها</p>
-                        </div>
-                        ${!isStudent ? `
-                            <button onclick="adminSubTab='packages'; switchTab('teacher_admin')" class="magic-btn px-4 py-2.5 rounded-xl text-xs font-bold">
-                                <i class="fa-solid fa-pen-to-square ml-1"></i> تعديل وإضافة الباقات
-                            </button>
-                        ` : ''}
-                    </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                        ${appData.packages.map(pkg => {
-                            const isCurrent = isStudent && currentUser.packageName === pkg.name;
-                            return `
-                                <div class="glass-card rounded-3xl overflow-hidden flex flex-col justify-between ${isCurrent ? 'ring-2 ring-amber-400' : ''}">
-                                    <div>
-                                        <div class="relative h-48">
-                                            <img src="${pkg.image}" alt="${pkg.name}" class="w-full h-full object-cover">
-                                            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-amber-400 text-sky-950 text-xs font-extrabold shadow">
-                                                ${pkg.price}
-                                            </span>
-                                            ${isCurrent ? `<span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-emerald-500 text-white text-xs font-bold shadow">باقتك الحالية ✅</span>` : ''}
-                                        </div>
-                                        <div class="p-5">
-                                            <h3 class="font-bold text-lg text-white mb-3">${pkg.name}</h3>
-                                            <p class="text-xs text-sky-100 whitespace-pre-line leading-relaxed">${pkg.details}</p>
-                                        </div>
-                                    </div>
-                                    <div class="p-5 pt-0">
-                                        ${isStudent ? `
-                                            <button onclick="requestStudentPackage('${pkg.id}')" ${isCurrent ? 'disabled' : ''}
-                                                class="w-full py-3 rounded-xl text-xs font-bold transition ${isCurrent ? 'bg-emerald-500/25 text-emerald-200 cursor-default' : 'magic-btn text-white'}">
-                                                ${isCurrent ? 'أنت مشترك في هذه الباقة حالياً' : 'اختيار / طلب الاشتراك في الباقة ✨'}
-                                            </button>
-                                        ` : ''}
-                                    </div>
-                                </div>
-                            `;
-                        }).join('')}
-                    </div>
+                <div class="flex items-end">
+                  <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 font-bold text-sm text-slate-950 transition shadow-lg shadow-emerald-500/30">
+                    تحديث كلمة المرور
+                  </button>
                 </div>
-            `;
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Image Preview Modal -->
+  <div id="imageModal" onclick="this.classList.add('hidden')" class="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md hidden flex items-center justify-center p-4">
+    <div class="max-w-4xl w-full magic-glass rounded-3xl p-4 relative" onclick="event.stopPropagation()">
+      <button onclick="document.getElementById('imageModal').classList.add('hidden')" class="absolute top-4 left-4 w-9 h-9 rounded-full bg-rose-500 text-white flex items-center justify-center">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <img id="modalImgSrc" src="" class="w-full max-h-[75vh] object-contain rounded-2xl">
+      <h4 id="modalImgTitle" class="text-center font-bold text-white mt-3 text-lg"></h4>
+    </div>
+  </div>
+
+  <script>
+    // ==================== 1. MAGICAL EFFECTS & SOUND ====================
+    let magicSoundEnabled = true;
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+    function playMagicChime() {
+      if (!magicSoundEnabled) return;
+      try {
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        const freqs = [587.33, 659.25, 783.99, 987.77, 1174.66];
+        const freq = freqs[Math.floor(Math.random() * freqs.length)];
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(freq * 1.5, audioCtx.currentTime + 0.18);
+        gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.22);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.23);
+      } catch (e) {}
+    }
+
+    function toggleMagicSound() {
+      magicSoundEnabled = !magicSoundEnabled;
+      const btn = document.getElementById('soundToggleBtn');
+      btn.innerHTML = magicSoundEnabled
+        ? '<i class="fa-solid fa-volume-high text-sky-300"></i><span>صوت السحر: مفعّل</span>'
+        : '<i class="fa-solid fa-volume-xmark text-slate-400"></i><span>صوت السحر: صامت</span>';
+    }
+
+    // Generate Twinkling Stars in Sky
+    (function initStars() {
+      const sky = document.getElementById('skyBg');
+      for (let i = 0; i < 45; i++) {
+        const star = document.createElement('div');
+        star.className = 'star-bg';
+        const size = Math.random() * 3 + 1.5;
+        star.style.width = size + 'px';
+        star.style.height = size + 'px';
+        star.style.top = Math.random() * 100 + '%';
+        star.style.left = Math.random() * 100 + '%';
+        star.style.animationDuration = (Math.random() * 3 + 2) + 's';
+        star.style.animationDelay = (Math.random() * 3) + 's';
+        sky.appendChild(star);
+      }
+    })();
+
+    // Magical Click Ripple & Sparkles anywhere on the platform
+    document.addEventListener('click', (e) => {
+      playMagicChime();
+
+      // Ripple circle
+      const ripple = document.createElement('div');
+      ripple.className = 'magic-ripple';
+      ripple.style.left = e.clientX + 'px';
+      ripple.style.top = e.clientY + 'px';
+      document.body.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 750);
+
+      // Flying Sparkle Icons
+      const icons = ['✦', '✧', '★', '✨', '❋'];
+      for (let i = 0; i < 7; i++) {
+        const spark = document.createElement('span');
+        spark.className = 'magic-spark';
+        spark.textContent = icons[Math.floor(Math.random() * icons.length)];
+        spark.style.left = e.clientX + 'px';
+        spark.style.top = e.clientY + 'px';
+        const angle = (Math.PI * 2 * i) / 7 + Math.random() * 0.5;
+        const dist = 35 + Math.random() * 45;
+        spark.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+        spark.style.setProperty('--ty', Math.sin(angle) * dist + 'px');
+        document.body.appendChild(spark);
+        setTimeout(() => spark.remove(), 850);
+      }
+    });
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 3200);
+    }
+
+    // ==================== 2. PLATFORM DATA STORE ====================
+    const defaultData = {
+      users: [
+        {
+          id: 1,
+          username: 'admin',
+          password: '1234',
+          role: 'teacher',
+          name: 'أ. العرّاب (معلم اللغة العربية)',
+          grade: 'مؤسس المنصة',
+          bio: 'معلم خبير اللغة العربية والبلاغة — نصنع من الكلمة سحراً ومن القاعدة إبداعاً.',
+          package: 'حساب المعلم الإداري',
+          avatar: 'https://images.unsplash.com/photo-1568602471122-7832951cc4c5?w=300&q=80'
+        },
+        {
+          id: 2,
+          username: 'ahmed',
+          password: '1234',
+          role: 'student',
+          name: 'أحمد طارق السعيد',
+          grade: 'الصف الثالث الثانوي',
+          bio: 'طامح للدرجة النهائية في اللغة العربية بإذن الله.',
+          package: 'باقة العرّاب الماسية (العام كامل)',
+          avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300&q=80'
+        },
+        {
+          id: 3,
+          username: 'sara',
+          password: '1234',
+          role: 'student',
+          name: 'سارة محمود حسن',
+          grade: 'الصف الثالث الثانوي',
+          bio: 'أعشق البلاغة والشعر العربي.',
+          package: 'الباقة الذهبية (الترم الكامل)',
+          avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=300&q=80'
         }
-
-        function requestStudentPackage(pkgId) {
-            const pkg = appData.packages.find(p => p.id === pkgId);
-            if (!pkg) return;
-            const user = appData.users.find(u => u.id === currentUser.id);
-            user.packageId = pkg.id;
-            user.packageName = pkg.name;
-            user.packageStatus = 'بانتظار تأكيد العرّاب ⏳';
-            currentUser = user;
-            saveData();
-            setupUserHeaderAndSidebar();
-            renderPackagesStore(document.getElementById('viewContainer'));
-            showToast(`تم تسجيل اختيارك لـ (${pkg.name}) بنجاح! سيقوم أستاذ العرّاب بتأكيد التفعيل.`, 'success');
+      ],
+      videos: [
+        {
+          id: 101,
+          title: 'الدرس الأول: أسلوب الاستثناء وإعراب المستثنى بإلا',
+          type: 'series',
+          series: 'سلسلة النحو الشامل',
+          desc: 'شرح تفصيلي لأنواع أسلوب الاستثناء التام المثبت والمنفي والناقص المنفي مع تدريبات شاملة.',
+          duration: '42:15',
+          url: ''
+        },
+        {
+          id: 102,
+          title: 'الدرس الثاني: المستثنى بغير وسوى وخلا وعدا وحاشا',
+          type: 'series',
+          series: 'سلسلة النحو الشامل',
+          desc: 'تطبيقات إعرابية متقدمة على أدوات الاستثناء وأفكار امتحانات الثانوية.',
+          duration: '36:50',
+          url: ''
+        },
+        {
+          id: 103,
+          title: 'الدرس الأول: التشبيه بأنواعه وسر جماله',
+          type: 'series',
+          series: 'سلسلة أسرار البلاغة',
+          desc: 'كيف تفرق بسهولة بين التشبيه المفصل والمجمل والبليغ والتمثيلي والضمني.',
+          duration: '29:10',
+          url: ''
+        },
+        {
+          id: 104,
+          title: 'محاضرة تأسيسية عامة: كيف تعرب أي كلمة في اللغة العربية بسهولة؟',
+          type: 'general',
+          series: '',
+          desc: 'مفاتيح الإعراب الذهبية لجميع المراحل الدراسية من الصفر حتى الاحتراف.',
+          duration: '55:00',
+          url: ''
         }
-
-        function copyCredentials(user, pass) {
-            const text = `أهلاً بك في منصة العرّاب للغة العربية ✨\nاسم المستخدم: ${user}\nكلمة المرور: ${pass}\nيمكنك تغيير كلمة المرور من صفحتك الشخصية بعد الدخول.`;
-            const el = document.createElement('textarea');
-            el.value = text;
-            document.body.appendChild(el);
-            el.select();
-            document.execCommand('copy');
-            document.body.removeChild(el);
-            showToast('تم نسخ بيانات دخول الطالب لإرسالها له!', 'success');
+      ],
+      images: [
+        {
+          id: 201,
+          title: 'خريطة ذهنية: ملخص المشتقات العاملة',
+          branch: 'النحو',
+          date: '2026-12-08',
+          src: 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800&q=80'
+        },
+        {
+          id: 202,
+          title: 'سبورة المحاضرة: المحسنات البديعية اللفظية والمعنوية',
+          branch: 'البلاغة',
+          date: '2026-12-10',
+          src: 'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=800&q=80'
         }
-
-        function openCreateStudentModal() {
-            const gradesList = [
-                'الصف الأول الإعدادي',
-                'الصف الثاني الإعدادي',
-                'الصف الثالث الإعدادي',
-                'الصف الأول الثانوي',
-                'الصف الثاني الثانوي',
-                'الصف الثالث الثانوي'
-            ];
-
-            const modal = document.getElementById('actionModal');
-            document.getElementById('actionModalTitle').innerHTML = `<i class="fa-solid fa-user-plus text-sky-300"></i> إنشاء حساب طالب بالبيانات الكاملة`;
-            document.getElementById('actionModalBody').innerHTML = `
-                <form onsubmit="handleCreateStudent(event)" class="space-y-3.5">
-                    <div>
-                        <label class="block text-xs font-bold text-sky-200 mb-1">1. اسم الطالب بالكامل</label>
-                        <input type="text" id="newStName" required placeholder="مثال: يوسف محمد علي حسن" class="w-full px-3.5 py-2.5 rounded-xl bg-sky-950/70 border border-sky-400/30 text-white text-sm">
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <div>
-                            <label class="block text-xs font-bold text-sky-200 mb-1">2. رقم التليفون</label>
-                            <input type="tel" id="newStPhone" required placeholder="010xxxxxxxx" class="w-full px-3.5 py-2.5 rounded-xl bg-sky-950/70 border border-sky-400/30 text-white text-sm font-mono">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-sky-200 mb-1">3. تاريخ الميلاد</label>
-                            <input type="date" id="newStBirthDate" required value="2008-01-01" class="w-full px-3.5 py-2.5 rounded-xl bg-sky-950/70 border border-sky-400/30 text-white text-sm">
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <div>
-                            <label class="block text-xs font-bold text-sky-200 mb-1">4. اختيار الصف الدراسي</label>
-                            <select id="newStGrade" required class="w-full px-3.5 py-2.5 rounded-xl bg-sky-950/70 border border-sky-400/30 text-white text-sm">
-                                ${gradesList.map(g => `<option value="${g}" ${g === 'الصف الثالث الثانوي' ? 'selected' : ''}>${g}</option>`).join('')}
-                            </select>
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-sky-200 mb-1">5. اسم المدرسة</label>
-                            <input type="text" id="newStSchool" required placeholder="مثال: مدرسة النيل الثانوية" class="w-full px-3.5 py-2.5 rounded-xl bg-sky-950/70 border border-sky-400/30 text-white text-sm">
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                        <div>
-                            <label class="block text-xs font-bold text-sky-200 mb-1">اسم المستخدم (للدخول)</label>
-                            <input type="text" id="newStUser" required placeholder="مثال: youssef2026" class="w-full px-3.5 py-2.5 rounded-xl bg-sky-950/70 border border-sky-400/30 text-white text-sm font-mono">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-sky-200 mb-1">كلمة المرور المبدئية</label>
-                            <input type="text" id="newStPass" required value="arrab123" class="w-full px-3.5 py-2.5 rounded-xl bg-sky-950/70 border border-sky-400/30 text-white text-sm font-mono">
-                        </div>
-                    </div>
-
-                    <div class="p-4 rounded-2xl bg-sky-900/40 border border-sky-400/30 space-y-3">
-                        <div class="text-xs font-bold text-amber-300"><i class="fa-solid fa-gem ml-1"></i> اختيار الباقة الدراسية للطالب:</div>
-                        <div>
-                            <select id="newStPkgSelect" class="w-full px-3.5 py-2.5 rounded-xl bg-sky-950/80 border border-sky-400/30 text-white text-sm">
-                                ${appData.packages.map(p => `<option value="${p.id}">${p.name} (${p.price})</option>`).join('')}
-                            </select>
-                        </div>
-                        <div>
-                            <label class="block text-xs text-sky-200 mb-1">تاريخ انتهاء الباقة</label>
-                            <input type="date" id="newStExpiry" required value="2027-01-30" class="w-full px-3.5 py-2.5 rounded-xl bg-sky-950/80 border border-sky-400/30 text-white text-sm">
-                        </div>
-                    </div>
-                    <button type="submit" class="w-full magic-btn py-3 rounded-xl font-bold text-sm">إنشاء حساب الطالب وتفعيل الباقة ✨</button>
-                </form>
-            `;
-            modal.classList.remove('hidden');
+      ],
+      revisions: [
+        {
+          id: 301,
+          title: 'كبسولة العرّاب في الوحدة الأولى نحو (الهمزات)',
+          tag: 'مراجعة نهائية',
+          content: 'القاعدة الذهبية للهمزة المتوسطة: ننظر لحركة الهمزة وحركة ما قبلها ونكتبها على الحرف الذي يناسب أقوى الحركتين (الكسرة > الضمة > الفتحة > السكون).'
+        },
+        {
+          id: 302,
+          title: 'مراجعة مدارس الشعر الحديث (الإحياء والبعث والرومانتيكية)',
+          tag: 'الأدب',
+          content: 'أهم سمات مدرسة الإحياء والبعث: التزام الوزن والقافية، استلهام النماذج البيانية القديمة، ومعالجة مشكلات المجتمع.'
         }
-
-        function handleCreateStudent(e) {
-            e.preventDefault();
-            const username = document.getElementById('newStUser').value.trim();
-            if (appData.users.some(u => u.username.toLowerCase() === username.toLowerCase())) {
-                showToast('اسم المستخدم موجود بالفعل! اختر اسماً آخر.', 'error');
-                return;
-            }
-            const name = document.getElementById('newStName').value.trim();
-            const pkgId = document.getElementById('newStPkgSelect').value;
-            const pkgObj = appData.packages.find(p => p.id === pkgId);
-
-            const newStudent = {
-                id: 'u_' + Date.now(),
-                username,
-                password: document.getElementById('newStPass').value.trim(),
-                role: 'student',
-                name,
-                phone: document.getElementById('newStPhone').value.trim(),
-                birthDate: document.getElementById('newStBirthDate').value,
-                grade: document.getElementById('newStGrade').value,
-                school: document.getElementById('newStSchool').value.trim(),
-                bio: 'طالب في منصة العرّاب للغة العربية.',
-                avatar: `https://placehold.co/150x150/0284c7/ffffff?text=${encodeURIComponent(name.split(' ')[0])}`,
-                packageId: pkgObj ? pkgObj.id : '',
-                packageName: pkgObj ? pkgObj.name : 'باقة مخصصة',
-                packageStatus: 'نشط',
-                packageExpiry: document.getElementById('newStExpiry').value,
-                rating: 90,
-                badge: 'عضو جديد في سماء العرّاب 🌟',
-                teacherNote: 'مرحباً بك في منصتنا، نتمنى لك التفوق الدائم!'
-            };
-            appData.users.push(newStudent);
-            saveData();
-            closeModal('actionModal');
-            renderTeacherAdmin(document.getElementById('viewContainer'));
-            showToast(`تم تسجيل الطالب (${name}) بكامل بياناته بنجاح!`, 'success');
+      ],
+      exams: [
+        {
+          id: 401,
+          title: 'اختبار النحو السريع: أسلوب الاستثناء',
+          question: 'ما إعراب كلمة (طالبًا) في جملة: «حضر الطلابُ إلا طالبًا»؟',
+          options: ['مستثنى منصوب وعلامة نصبه الفتحة', 'بدل مرفوع وعلامة رفعه الضمة', 'مفعول به منصوب'],
+          correct: 0
+        },
+        {
+          id: 402,
+          title: 'اختبار البلاغة: الصور البيانية',
+          question: 'في قول الشاعر: «العلمُ نورٌ يهدي الحائرين» نوع الصورة البيانية:',
+          options: ['تشبيه مجمل', 'تشبيه بليغ', 'استعارة مكنية'],
+          correct: 1
         }
-
-        function openEditStudentModal(studentId) {
-            const st = appData.users.find(u => u.id === studentId);
-            if (!st) return;
-            const gradesList = [
-                'الصف الأول الإعدادي',
-                'الصف الثاني الإعدادي',
-                'الصف الثالث الإعدادي',
-                'الصف الأول الثانوي',
-                'الصف الثاني الثانوي',
-                'الصف الثالث الثانوي'
-            ];
-
-            const modal = document.getElementById('actionModal');
-            document.getElementById('actionModalTitle').innerHTML = `<i class="fa-solid fa-user-pen text-amber-300"></i> تعديل بيانات الطالب: ${st.name}`;
-            document.getElementById('actionModalBody').innerHTML = `
-                <form onsubmit="handleUpdateStudentFull(event, '${st.id}')" class="space-y-3.5">
-                    <div>
-                        <label class="block text-xs font-bold text-sky-200 mb-1">الاسم بالكامل</label>
-                        <input type="text" id="editStName" required value="${st.name}" class="w-full px-3.5 py-2.5 rounded-xl bg-sky-950/80 border border-sky-400/30 text-white text-sm">
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <div>
-                            <label class="block text-xs font-bold text-sky-200 mb-1">رقم التليفون</label>
-                            <input type="tel" id="editStPhone" required value="${st.phone || ''}" class="w-full px-3.5 py-2.5 rounded-xl bg-sky-950/80 border border-sky-400/30 text-white text-sm font-mono">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-sky-200 mb-1">تاريخ الميلاد</label>
-                            <input type="date" id="editStBirth" required value="${st.birthDate || '2008-01-01'}" class="w-full px-3.5 py-2.5 rounded-xl bg-sky-950/80 border border-sky-400/30 text-white text-sm">
-                        </div>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <div>
-                            <label class="block text-xs font-bold text-sky-200 mb-1">الصف الدراسي</label>
-                            <select id="editStGrade" class="w-full px-3.5 py-2.5 rounded-xl bg-sky-950/80 border border-sky-400/30 text-white text-sm">
-                                ${gradesList.map(g => `<option value="${g}" ${st.grade === g ? 'selected' : ''}>${g}</option>`).join('')}
-                            </select>
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-sky-200 mb-1">اسم المدرسة</label>
-                            <input type="text" id="editStSchool" required value="${st.school || ''}" class="w-full px-3.5 py-2.5 rounded-xl bg-sky-950/80 border border-sky-400/30 text-white text-sm">
-                        </div>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <div>
-                            <label class="block text-xs font-bold text-sky-200 mb-1">كلمة المرور</label>
-                            <input type="text" id="editStPass" required value="${st.password}" class="w-full px-3.5 py-2.5 rounded-xl bg-sky-950/80 border border-sky-400/30 text-white text-sm font-mono">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-sky-200 mb-1">حالة الاشتراك</label>
-                            <select id="editPkgStatus" class="w-full px-3.5 py-2.5 rounded-xl bg-sky-950/80 border border-sky-400/30 text-white text-sm">
-                                <option value="نشط" ${st.packageStatus === 'نشط' ? 'selected' : ''}>نشط ✅</option>
-                                <option value="معلق / بانتظار التجديد" ${st.packageStatus !== 'نشط' ? 'selected' : ''}>معلق / بانتظار التجديد ⏳</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <div>
-                            <label class="block text-xs font-bold text-sky-200 mb-1">الباقة الدراسية</label>
-                            <select id="editPkgSelect" class="w-full px-3.5 py-2.5 rounded-xl bg-sky-950/80 border border-sky-400/30 text-white text-sm">
-                                ${appData.packages.map(p => `<option value="${p.id}" ${st.packageName === p.name ? 'selected' : ''}>${p.name}</option>`).join('')}
-                            </select>
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-sky-200 mb-1">تاريخ الانتهاء</label>
-                            <input type="date" id="editPkgExpiry" required value="${st.packageExpiry}" class="w-full px-3.5 py-2.5 rounded-xl bg-sky-950/80 border border-sky-400/30 text-white text-sm">
-                        </div>
-                    </div>
-                    <button type="submit" class="w-full magic-btn py-3 rounded-xl font-bold text-sm">حفظ جميع التعديلات</button>
-                </form>
-            `;
-            modal.classList.remove('hidden');
+      ],
+      homeworks: [
+        {
+          id: 501,
+          title: 'واجب المحاضرة الثالثة: تدريبات النصوص المتحررة',
+          due: '2026-12-18',
+          desc: 'حل التدريبات من صفحة 45 إلى 48 في مذكرة العرّاب مع إعراب الأبيات الثلاثة الأولى كاملة.',
+          submissions: ['أحمد طارق السعيد']
         }
-
-        function handleUpdateStudentFull(e, studentId) {
-            e.preventDefault();
-            const st = appData.users.find(u => u.id === studentId);
-            if (st) {
-                st.name = document.getElementById('editStName').value.trim();
-                st.phone = document.getElementById('editStPhone').value.trim();
-                st.birthDate = document.getElementById('editStBirth').value;
-                st.grade = document.getElementById('editStGrade').value;
-                st.school = document.getElementById('editStSchool').value.trim();
-                st.password = document.getElementById('editStPass').value.trim();
-                const pkgObj = appData.packages.find(p => p.id === document.getElementById('editPkgSelect').value);
-                if (pkgObj) {
-                    st.packageId = pkgObj.id;
-                    st.packageName = pkgObj.name;
-                }
-                st.packageStatus = document.getElementById('editPkgStatus').value;
-                st.packageExpiry = document.getElementById('editPkgExpiry').value;
-                saveData();
-                closeModal('actionModal');
-                renderTeacherAdmin(document.getElementById('viewContainer'));
-                showToast('تم تحديث بيانات الطالب والباقة بنجاح!', 'success');
-            }
+      ],
+      ratings: [
+        {
+          id: 601,
+          studentName: 'أحمد طارق السعيد',
+          score: 99,
+          note: 'أداء استثنائي في النحو والالتزام الكامل بالواجبات — فارس الأسبوع!'
+        },
+        {
+          id: 602,
+          studentName: 'سارة محمود حسن',
+          score: 97,
+          note: 'إجابات نموذجية في البلاغة والنصوص المتحررة.'
         }
+      ],
+      liveTitle: 'المراجعة السحرية المباشرة: أسرار البلاغة والنحو للثانوية',
+      liveChat: [
+        { sender: 'أ. العرّاب', role: 'teacher', text: 'أهلاً بكم يا أبطال، جاهزون لبدء الشرح؟' },
+        { sender: 'أحمد طارق السعيد', role: 'student', text: 'جاهزون يا أستاذنا، صوت حضرتك واضح جداً!' }
+      ]
+    };
 
-        function deleteStudent(studentId) {
-            appData.users = appData.users.filter(u => u.id !== studentId);
-            saveData();
-            renderTeacherAdmin(document.getElementById('viewContainer'));
-            showToast('تم حذف حساب الطالب.', 'info');
+    let appData = JSON.parse(localStorage.getItem('arrabPlatformData')) || defaultData;
+    let currentUser = null;
+    let currentVideoFilter = 'all';
+
+    function saveData() {
+      localStorage.setItem('arrabPlatformData', JSON.stringify(appData));
+    }
+
+    // ==================== 3. AUTHENTICATION ====================
+    function fillDemo(u, p) {
+      document.getElementById('loginUsername').value = u;
+      document.getElementById('loginPassword').value = p;
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const u = document.getElementById('loginUsername').value.trim();
+      const p = document.getElementById('loginPassword').value.trim();
+      const found = appData.users.find(x => x.username === u && x.password === p);
+
+      if (!found) {
+        document.getElementById('loginError').classList.remove('hidden');
+        return;
+      }
+
+      document.getElementById('loginError').classList.add('hidden');
+      currentUser = found;
+      enterPlatform();
+    });
+
+    function enterPlatform() {
+      document.getElementById('loginScreen').classList.add('hidden');
+      document.getElementById('mainApp').classList.remove('hidden');
+
+      const isTeacher = currentUser.role === 'teacher';
+
+      // Toggle Teacher Controls
+      document.getElementById('navManageStudents').classList.toggle('hidden', !isTeacher);
+      document.getElementById('teacherVideoFormBox').classList.toggle('hidden', !isTeacher);
+      document.getElementById('teacherImageFormBox').classList.toggle('hidden', !isTeacher);
+      document.getElementById('teacherRevisionFormBox').classList.toggle('hidden', !isTeacher);
+      document.getElementById('teacherExamFormBox').classList.toggle('hidden', !isTeacher);
+      document.getElementById('teacherHwFormBox').classList.toggle('hidden', !isTeacher);
+      document.getElementById('teacherRatingFormBox').classList.toggle('hidden', !isTeacher);
+      document.getElementById('teacherLiveControls').classList.toggle('hidden', !isTeacher);
+
+      refreshUserUI();
+      renderAll();
+      showToast(`أهلاً بك يا ${currentUser.name} في سماء العرّاب!`);
+    }
+
+    function logout() {
+      currentUser = null;
+      document.getElementById('mainApp').classList.add('hidden');
+      document.getElementById('loginScreen').classList.remove('hidden');
+      document.getElementById('loginPassword').value = '';
+    }
+
+    function refreshUserUI() {
+      document.getElementById('sidebarName').textContent = currentUser.name;
+      document.getElementById('sidebarAvatar').src = currentUser.avatar;
+      document.getElementById('sidebarRoleBadge').textContent = currentUser.role === 'teacher' ? 'المدرس (العرّاب)' : currentUser.grade;
+      document.getElementById('headerPackageText').textContent = currentUser.package;
+
+      // Profile page fields
+      document.getElementById('profileAvatarImg').src = currentUser.avatar;
+      document.getElementById('profileDisplayName').textContent = currentUser.name;
+      document.getElementById('profileUsernameTag').textContent = `@${currentUser.username}`;
+      document.getElementById('profilePackageBadge').innerHTML = `<i class="fa-solid fa-gem ml-1"></i> ${currentUser.package}`;
+      document.getElementById('profileBioText').textContent = currentUser.bio || 'لا توجد نبذة شخصية بعد.';
+
+      document.getElementById('editProfileName').value = currentUser.name;
+      document.getElementById('editProfileGrade').value = currentUser.grade || '';
+      document.getElementById('editProfileBio').value = currentUser.bio || '';
+    }
+
+    // Mobile Nav Toggle
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('navLinks').classList.toggle('hidden');
+      document.getElementById('sidebarFooter').classList.toggle('hidden');
+    });
+
+    function switchSection(secId) {
+      document.querySelectorAll('.app-section').forEach(s => s.classList.add('hidden'));
+      document.getElementById('sec-' + secId).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.sec === secId);
+      });
+
+      const titles = {
+        dashboard: ['الرئيسية وساحة العرّاب', 'حيث تحلّق قواعد اللغة العربية وبلاغتها فوق الغيوم'],
+        videos: ['الفيديوهات والدروس المقسمة', 'تصفح المحاضرات العامة أو سلاسل الدروس المرتبة'],
+        images: ['صور المحاضرات والسبورات', 'ملخصات بصرية وخرائط ذهنية عالية الدقة'],
+        revisions: ['المراجعات والملخصات', 'كبسولات مركّزة لإتقان فروع اللغة العربية'],
+        exams: ['الاختبارات التفاعلية', 'اختبر مستواك واحصل على التصحيح الفوري'],
+        homework: ['الفروض والواجبات', 'تابع واجباتك الأسبوعية وسجّل إتمامك لها'],
+        ratings: ['تقييمات الطلبة ولوحة الشرف', 'نجوم منصة العرّاب المتفوقون'],
+        live: ['البث المباشر التفاعلي', 'تواصل مباشر مع أستاذك العرّاب'],
+        studentsAdmin: ['إدارة الطلاب والباقات', 'إنشاء حسابات الطلاب وتفعيل باقاتهم الدراسية'],
+        profile: ['الصفحة الشخصية وكلمة المرور', 'تحديث بياناتك الشخصية وتأمين حسابك']
+      };
+      document.getElementById('pageTitle').textContent = titles[secId][0];
+      document.getElementById('pageSubtitle').textContent = titles[secId][1];
+    }
+
+    // ==================== 4. VIDEOS & LESSONS LOGIC ====================
+    function toggleSeriesInput() {
+      const type = document.getElementById('vidType').value;
+      document.getElementById('seriesSelectGroup').style.display = type === 'series' ? 'block' : 'none';
+    }
+
+    document.getElementById('addVideoForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const type = document.getElementById('vidType').value;
+      const series = type === 'series' ? (document.getElementById('vidSeries').value.trim() || 'سلسلة دروس عامة') : '';
+      appData.videos.unshift({
+        id: Date.now(),
+        title: document.getElementById('vidTitle').value.trim(),
+        type,
+        series,
+        desc: document.getElementById('vidDesc').value.trim(),
+        duration: '38:20',
+        url: document.getElementById('vidUrl').value.trim()
+      });
+      saveData();
+      e.target.reset();
+      toggleSeriesInput();
+      renderVideos();
+      updateStats();
+      showToast('تم نشر الفيديو بنجاح في المنصة!');
+    });
+
+    function filterVideos(type) {
+      currentVideoFilter = type;
+      document.querySelectorAll('.vid-filter-btn').forEach(b => {
+        b.classList.remove('bg-sky-500', 'text-white');
+        b.classList.add('magic-glass', 'text-sky-100');
+      });
+      event.target.classList.add('bg-sky-500', 'text-white');
+      event.target.classList.remove('magic-glass');
+      renderVideos();
+    }
+
+    function renderVideos() {
+      const container = document.getElementById('videosContainer');
+      const dropdown = document.getElementById('seriesFilterDropdown');
+
+      // Populate series dropdown
+      const seriesList = [...new Set(appData.videos.filter(v => v.type === 'series').map(v => v.series))];
+      const prevVal = dropdown.value;
+      dropdown.innerHTML = '<option value="all">جميع السلاسل الدراسية</option>' +
+        seriesList.map(s => `<option value="${s}">${s}</option>`).join('');
+      if (seriesList.includes(prevVal)) dropdown.value = prevVal;
+
+      let filtered = appData.videos;
+      if (currentVideoFilter !== 'all') {
+        filtered = filtered.filter(v => v.type === currentVideoFilter);
+      }
+      if (dropdown.value !== 'all') {
+        filtered = filtered.filter(v => v.series === dropdown.value);
+      }
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="magic-glass p-8 rounded-2xl text-center text-sky-200">لا توجد فيديوهات مطابقة لهذا التصنيف حالياً.</div>`;
+        return;
+      }
+
+      // Group series vs general
+      const seriesGroups = {};
+      const generalVideos = [];
+
+      filtered.forEach(v => {
+        if (v.type === 'series') {
+          if (!seriesGroups[v.series]) seriesGroups[v.series] = [];
+          seriesGroups[v.series].push(v);
+        } else {
+          generalVideos.push(v);
         }
+      });
 
-        // --- C. VIDEOS & SERIES (الفيديوهات ونظام السلاسل) ---
-<!-- ... existing code ... -->
-        // --- J. STUDENT/USER PROFILE & PASSWORD CHANGE (الصفحة الشخصية وتغيير الباسورد) ---
-        function renderProfile(container) {
-            const isStudent = currentUser.role === 'student';
+      let html = '';
 
-            container.innerHTML = `
-                <div class="max-w-4xl mx-auto space-y-6">
-                    <!-- Profile Header Card -->
-                    <div class="glass-card rounded-3xl p-6 md:p-8 flex flex-col sm:flex-row items-center gap-6">
-                        <div class="relative">
-                            <img src="${currentUser.avatar}" class="w-24 h-24 md:w-28 md:h-28 rounded-3xl border-2 border-sky-300 object-cover shadow-xl">
-                            <span class="absolute -bottom-2 -right-2 w-8 h-8 rounded-xl bg-sky-500 flex items-center justify-center text-white text-xs shadow">
-                                <i class="fa-solid ${isStudent ? 'fa-user-graduate' : 'fa-crown'}"></i>
-                            </span>
-                        </div>
-                        <div class="text-center sm:text-right flex-1 space-y-2">
-                            <h2 class="text-2xl font-bold text-white">${currentUser.name}</h2>
-                            <p class="text-xs text-sky-300">اسم المستخدم: <strong class="font-mono text-amber-200">${currentUser.username}</strong> • ${currentUser.grade}</p>
-                            <p class="text-sm text-sky-100">${currentUser.bio || ''}</p>
-                            ${isStudent ? `
-                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-2 text-xs">
-                                    <div class="px-3 py-2 rounded-xl bg-sky-950/60 border border-sky-400/20">
-                                        <span class="text-sky-400 block text-[10px]">رقم التليفون:</span>
-                                        <strong class="text-white font-mono">${currentUser.phone || 'غير مسجل'}</strong>
-                                    </div>
-                                    <div class="px-3 py-2 rounded-xl bg-sky-950/60 border border-sky-400/20">
-                                        <span class="text-sky-400 block text-[10px]">تاريخ الميلاد:</span>
-                                        <strong class="text-white font-mono">${currentUser.birthDate || 'غير مسجل'}</strong>
-                                    </div>
-                                    <div class="px-3 py-2 rounded-xl bg-sky-950/60 border border-sky-400/20">
-                                        <span class="text-sky-400 block text-[10px]">المدرسة:</span>
-                                        <strong class="text-white">${currentUser.school || 'غير مسجل'}</strong>
-                                    </div>
-                                </div>
-                                <div class="pt-2 flex flex-wrap justify-center sm:justify-start gap-2">
-                                    <span class="px-3 py-1 rounded-xl bg-amber-500/20 border border-amber-300/40 text-amber-200 text-xs font-bold">
-                                        <i class="fa-solid fa-gem ml-1"></i> ${currentUser.packageName}
-                                    </span>
-                                    <span class="px-3 py-1 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-xs font-bold">
-                                        الحالة: ${currentUser.packageStatus}
-                                    </span>
-                                    <button onclick="switchTab('packages_store')" class="px-3 py-1 rounded-xl bg-sky-500/30 hover:bg-sky-500/50 text-white text-xs font-bold transition">
-                                        تغيير / استعراض الباقات ←
-                                    </button>
-                                </div>
-                            ` : ''}
-                        </div>
-                    </div>
+      // Render Series Groups
+      for (const [seriesName, vids] of Object.entries(seriesGroups)) {
+        html += `
+          <div class="space-y-4">
+            <div class="flex items-center gap-3 border-b border-sky-300/25 pb-2">
+              <span class="w-9 h-9 rounded-xl bg-sky-400/25 text-sky-300 flex items-center justify-center"><i class="fa-solid fa-layer-group"></i></span>
+              <h3 class="text-lg font-extrabold text-white">${seriesName}</h3>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-sky-500/30 text-sky-200">${vids.length} دروس</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              ${vids.map(v => videoCardHTML(v)).join('')}
+            </div>
+          </div>
+        `;
+      }
 
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-<!-- ... existing code ... -->
-        // Initialize Magical Background & Login Screen Showcase on Load
-        window.addEventListener('DOMContentLoaded', () => {
-            initCloudsAndStars();
-            renderLoginScreenShowcase();
+      // Render General Videos
+      if (generalVideos.length > 0) {
+        html += `
+          <div class="space-y-4">
+            <div class="flex items-center gap-3 border-b border-sky-300/25 pb-2">
+              <span class="w-9 h-9 rounded-xl bg-amber-400/25 text-amber-300 flex items-center justify-center"><i class="fa-solid fa-globe"></i></span>
+              <h3 class="text-lg font-extrabold text-white">محاضرات وفيديوهات عامة</h3>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              ${generalVideos.map(v => videoCardHTML(v)).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+    }
+
+    function videoCardHTML(v) {
+      return `
+        <div class="magic-glass rounded-2xl overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="aspect-video bg-gradient-to-br from-sky-900 to-blue-950 relative flex items-center justify-center group cursor-pointer" onclick="playVideoModal('${v.title}', '${v.url}')">
+              <i class="fa-solid fa-circle-play text-5xl text-sky-300/90 group-hover:scale-110 group-hover:text-white transition"></i>
+              <span class="absolute bottom-2 left-2 bg-slate-950/80 px-2 py-0.5 rounded text-[11px] text-sky-200">${v.duration}</span>
+              <span class="absolute top-2 right-2 px-2.5 py-0.5 rounded-full text-[10px] font-bold ${v.type === 'series' ? 'bg-sky-500/80 text-white' : 'bg-amber-500/80 text-slate-950'}">
+                ${v.type === 'series' ? 'ضمن سلسلة' : 'فيديو عام'}
+              </span>
+            </div>
+            <div class="p-4">
+              <h4 class="font-bold text-white text-base leading-snug">${v.title}</h4>
+              <p class="text-xs text-sky-200/85 mt-2 leading-relaxed">${v.desc}</p>
+            </div>
+          </div>
+          <div class="px-4 pb-4 pt-2 flex items-center justify-between border-t border-sky-300/15">
+            <button onclick="playVideoModal('${v.title}', '${v.url}')" class="text-xs font-bold text-sky-300 hover:text-white flex items-center gap-1">
+              <i class="fa-solid fa-play"></i> مشاهدة الآن
+            </button>
+            ${currentUser.role === 'teacher' ? `<button onclick="deleteItem('videos', ${v.id})" class="text-rose-400 hover:text-rose-300 text-xs"><i class="fa-solid fa-trash"></i></button>` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function playVideoModal(title, url) {
+      showToast(`جاري تشغيل: ${title}`);
+    }
+
+    // ==================== 5. IMAGES & BOARDS LOGIC ====================
+    document.getElementById('addImageForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = document.getElementById('imgTitle').value.trim();
+      const branch = document.getElementById('imgBranch').value;
+      const fileInput = document.getElementById('imgFileInput');
+
+      const saveImg = (src) => {
+        appData.images.unshift({
+          id: Date.now(),
+          title,
+          branch,
+          date: new Date().toISOString().split('T')[0],
+          src
         });
-    </script>
+        saveData();
+        e.target.reset();
+        renderImages();
+        updateStats();
+        showToast('تم رفع صورة السبورة بنجاح!');
+      };
+
+      if (fileInput.files && fileInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = (ev) => saveImg(ev.target.result);
+        reader.readAsDataURL(fileInput.files[0]);
+      } else {
+        saveImg('https://images.unsplash.com/photo-1516979187457-637abb4f9353?w=800&q=80');
+      }
+    });
+
+    function renderImages() {
+      const grid = document.getElementById('imagesGrid');
+      grid.innerHTML = appData.images.map(img => `
+        <div class="magic-glass rounded-2xl overflow-hidden flex flex-col">
+          <div class="h-52 overflow-hidden relative cursor-pointer group" onclick="openImageModal('${img.src}', '${img.title}')">
+            <img src="${img.src}" alt="${img.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+            <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-sky-600/90 text-xs font-bold text-white">${img.branch}</span>
+          </div>
+          <div class="p-4 flex items-center justify-between">
+            <div>
+              <h4 class="font-bold text-white text-sm">${img.title}</h4>
+              <span class="text-[11px] text-sky-300">${img.date}</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="openImageModal('${img.src}', '${img.title}')" class="p-2 rounded-lg bg-sky-400/20 text-sky-200 hover:text-white text-xs">
+                <i class="fa-solid fa-expand"></i>
+              </button>
+              ${currentUser.role === 'teacher' ? `<button onclick="deleteItem('images', ${img.id})" class="p-2 rounded-lg bg-rose-500/20 text-rose-300 text-xs"><i class="fa-solid fa-trash"></i></button>` : ''}
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openImageModal(src, title) {
+      document.getElementById('modalImgSrc').src = src;
+      document.getElementById('modalImgTitle').textContent = title;
+      document.getElementById('imageModal').classList.remove('hidden');
+    }
+
+    // ==================== 6. REVISIONS LOGIC ====================
+    document.getElementById('addRevisionForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      appData.revisions.unshift({
+        id: Date.now(),
+        title: document.getElementById('revTitle').value.trim(),
+        tag: document.getElementById('revTag').value.trim(),
+        content: document.getElementById('revContent').value.trim()
+      });
+      saveData();
+      e.target.reset();
+      renderRevisions();
+      updateStats();
+      showToast('تمت إضافة المراجعة بنجاح!');
+    });
+
+    function renderRevisions() {
+      document.getElementById('revisionsGrid').innerHTML = appData.revisions.map(r => `
+        <div class="magic-glass p-6 rounded-2xl space-y-3 relative">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-full bg-sky-400/20 border border-sky-300/30 text-xs font-bold text-sky-200">${r.tag}</span>
+            ${currentUser.role === 'teacher' ? `<button onclick="deleteItem('revisions', ${r.id})" class="text-rose-400 text-xs"><i class="fa-solid fa-trash"></i></button>` : ''}
+          </div>
+          <h4 class="font-bold text-lg text-white">${r.title}</h4>
+          <p class="text-sm text-sky-100/90 leading-relaxed bg-slate-950/35 p-4 rounded-xl border border-sky-300/15">${r.content}</p>
+        </div>
+      `).join('');
+    }
+
+    // ==================== 7. EXAMS LOGIC ====================
+    document.getElementById('addExamForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      appData.exams.unshift({
+        id: Date.now(),
+        title: document.getElementById('examTitle').value.trim(),
+        question: document.getElementById('examQuestion').value.trim(),
+        options: [
+          document.getElementById('examOpt1').value.trim(),
+          document.getElementById('examOpt2').value.trim(),
+          document.getElementById('examOpt3').value.trim()
+        ],
+        correct: parseInt(document.getElementById('examCorrect').value)
+      });
+      saveData();
+      e.target.reset();
+      renderExams();
+      updateStats();
+      showToast('تم نشر الاختبار التفاعلي للطلاب!');
+    });
+
+    function renderExams() {
+      document.getElementById('examsGrid').innerHTML = appData.exams.map(ex => `
+        <div class="magic-glass p-6 rounded-2xl space-y-4">
+          <div class="flex items-center justify-between">
+            <h4 class="font-bold text-base text-amber-300"><i class="fa-solid fa-file-pen ml-2"></i>${ex.title}</h4>
+            ${currentUser.role === 'teacher' ? `<button onclick="deleteItem('exams', ${ex.id})" class="text-rose-400 text-xs"><i class="fa-solid fa-trash"></i></button>` : ''}
+          </div>
+          <p class="font-bold text-white text-sm">${ex.question}</p>
+          <div class="space-y-2">
+            ${ex.options.map((opt, idx) => `
+              <button onclick="checkExamAnswer(${ex.id}, ${idx}, ${ex.correct}, this)" class="w-full text-right p-3 rounded-xl bg-slate-900/50 hover:bg-sky-500/25 border border-sky-300/25 text-xs font-bold text-sky-100 transition">
+                ${idx + 1}. ${opt}
+              </button>
+            `).join('')}
+          </div>
+          <div id="examResult-${ex.id}" class="text-xs font-bold hidden"></div>
+        </div>
+      `).join('');
+    }
+
+    function checkExamAnswer(examId, chosen, correct, btnEl) {
+      const resBox = document.getElementById(`examResult-${examId}`);
+      resBox.classList.remove('hidden');
+      if (chosen === correct) {
+        resBox.className = 'text-xs font-bold text-emerald-300 bg-emerald-950/60 p-2.5 rounded-xl border border-emerald-400/40';
+        resBox.innerHTML = '<i class="fa-solid fa-circle-check ml-1"></i> أحسنت! إجابة صحيحة وممتازة.';
+      } else {
+        resBox.className = 'text-xs font-bold text-rose-300 bg-rose-950/60 p-2.5 rounded-xl border border-rose-400/40';
+        resBox.innerHTML = '<i class="fa-solid fa-circle-xmark ml-1"></i> إجابة غير دقيقة، حاول مرة أخرى!';
+      }
+    }
+
+    // ==================== 8. HOMEWORK LOGIC ====================
+    document.getElementById('addHwForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      appData.homeworks.unshift({
+        id: Date.now(),
+        title: document.getElementById('hwTitle').value.trim(),
+        due: document.getElementById('hwDue').value,
+        desc: document.getElementById('hwDesc').value.trim(),
+        submissions: []
+      });
+      saveData();
+      e.target.reset();
+      renderHomework();
+      showToast('تم إرسال الواجب للطلاب!');
+    });
+
+    function renderHomework() {
+      document.getElementById('homeworkList').innerHTML = appData.homeworks.map(hw => {
+        const isDone = hw.submissions.includes(currentUser.name);
+        return `
+          <div class="magic-glass p-5 rounded-2xl flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <h4 class="font-bold text-white text-base">${hw.title}</h4>
+                <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/30">آخر موعد: ${hw.due}</span>
+              </div>
+              <p class="text-xs text-sky-100/85">${hw.desc}</p>
+              <p class="text-[11px] text-sky-300 pt-1">عدد الطلاب الذين سلموا الواجب: ${hw.submissions.length}</p>
+            </div>
+            <div class="flex items-center gap-2">
+              ${currentUser.role === 'student' ? `
+                <button onclick="submitHomework(${hw.id})" class="px-4 py-2 rounded-xl text-xs font-bold ${isDone ? 'bg-emerald-500/30 text-emerald-200 border border-emerald-400/40' : 'magic-btn text-white'}">
+                  ${isDone ? '<i class="fa-solid fa-check ml-1"></i> تم تسليم الواجب' : '<i class="fa-solid fa-upload ml-1"></i> تسليم الواجب الآن'}
+                </button>
+              ` : `
+                <button onclick="deleteItem('homeworks', ${hw.id})" class="px-3 py-2 rounded-xl bg-rose-500/20 text-rose-300 text-xs font-bold">حذف</button>
+              `}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function submitHomework(hwId) {
+      const hw = appData.homeworks.find(h => h.id === hwId);
+      if (!hw.submissions.includes(currentUser.name)) {
+        hw.submissions.push(currentUser.name);
+        saveData();
+        renderHomework();
+        showToast('تم تسجيل تسليم واجبك بنجاح لدى أستاذ العرّاب!');
+      }
+    }
+
+    // ==================== 9. RATINGS LOGIC ====================
+    document.getElementById('addRatingForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      appData.ratings.unshift({
+        id: Date.now(),
+        studentName: document.getElementById('ratingStudentSelect').value,
+        score: document.getElementById('ratingScore').value,
+        note: document.getElementById('ratingNote').value.trim()
+      });
+      saveData();
+      e.target.reset();
+      renderRatings();
+      showToast('تم رصد تقييم الطالب في لوحة الشرف!');
+    });
+
+    function renderRatings() {
+      const students = appData.users.filter(u => u.role === 'student');
+      document.getElementById('ratingStudentSelect').innerHTML = students.map(s => `<option value="${s.name}">${s.name}</option>`).join('');
+
+      document.getElementById('ratingsGrid').innerHTML = appData.ratings.map(r => `
+        <div class="magic-glass p-5 rounded-2xl border-amber-300/30 relative">
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-2.5">
+              <div class="w-10 h-10 rounded-full bg-amber-400/20 text-amber-300 flex items-center justify-center font-bold">
+                <i class="fa-solid fa-crown"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-white text-sm">${r.studentName}</h4>
+                <span class="text-[11px] text-amber-300 font-bold">التقييم: ${r.score} / 100</span>
+              </div>
+            </div>
+            ${currentUser.role === 'teacher' ? `<button onclick="deleteItem('ratings', ${r.id})" class="text-rose-400 text-xs"><i class="fa-solid fa-trash"></i></button>` : ''}
+          </div>
+          <p class="text-xs text-sky-100 bg-sky-950/40 p-3 rounded-xl border border-sky-300/15">«${r.note}»</p>
+        </div>
+      `).join('');
+    }
+
+    // ==================== 10. LIVE STREAM & CHAT ====================
+    function renderLive() {
+      document.getElementById('liveStreamTitle').textContent = appData.liveTitle;
+      const chatBox = document.getElementById('liveChatMessages');
+      chatBox.innerHTML = appData.liveChat.map(m => `
+        <div class="p-2.5 rounded-xl ${m.role === 'teacher' ? 'bg-amber-500/20 border border-amber-300/40' : 'bg-sky-950/60 border border-sky-300/20'}">
+          <div class="text-[11px] font-bold ${m.role === 'teacher' ? 'text-amber-300' : 'text-sky-300'} mb-0.5">
+            ${m.role === 'teacher' ? '<i class="fa-solid fa-crown ml-1"></i>' : ''}${m.sender}
+          </div>
+          <div class="text-xs text-white">${m.text}</div>
+        </div>
+      `).join('');
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    document.getElementById('liveChatForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('liveChatInput');
+      if (!input.value.trim()) return;
+      appData.liveChat.push({
+        sender: currentUser.name,
+        role: currentUser.role,
+        text: input.value.trim()
+      });
+      input.value = '';
+      saveData();
+      renderLive();
+    });
+
+    function updateLiveTitle() {
+      const newT = prompt('أدخل عنوان البث المباشر الجديد:', appData.liveTitle);
+      if (newT && newT.trim()) {
+        appData.liveTitle = newT.trim();
+        saveData();
+        renderLive();
+        showToast('تم تحديث عنوان البث المباشر!');
+      }
+    }
+
+    function raiseHand() {
+      appData.liveChat.push({
+        sender: currentUser.name,
+        role: currentUser.role,
+        text: '✋ يرفع يده لطلب مداخلة صوتية!'
+      });
+      saveData();
+      renderLive();
+      showToast('تم إرسال طلب رفع اليد لأستاذ العرّاب!');
+    }
+
+    // ==================== 11. TEACHER: STUDENTS & PACKAGES ====================
+    document.getElementById('createStudentForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('newStuName').value.trim();
+      const username = document.getElementById('newStuUser').value.trim();
+      const password = document.getElementById('newStuPass').value.trim();
+      const pkg = document.getElementById('newStuPackage').value;
+
+      if (appData.users.some(u => u.username === username)) {
+        showToast('اسم المستخدم موجود بالفعل! اختر اسماً آخر.');
+        return;
+      }
+
+      appData.users.push({
+        id: Date.now(),
+        username,
+        password,
+        role: 'student',
+        name,
+        grade: 'طالب بمنصة العرّاب',
+        bio: 'طالب مجتهد في أكاديمية العرّاب للغة العربية.',
+        package: pkg,
+        avatar: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=300&q=80'
+      });
+
+      saveData();
+      e.target.reset();
+      renderStudentsAdmin();
+      renderRatings();
+      updateStats();
+      showToast(`تم إنشاء حساب الطالب (${name}) وتفعيل ${pkg}!`);
+    });
+
+    function renderStudentsAdmin() {
+      const tbody = document.getElementById('studentsTableBody');
+      const students = appData.users.filter(u => u.role === 'student');
+      tbody.innerHTML = students.map(s => `
+        <tr class="hover:bg-sky-400/10 transition">
+          <td class="p-4 font-bold text-white flex items-center gap-2.5">
+            <img src="${s.avatar}" class="w-8 h-8 rounded-full object-cover">
+            <span>${s.name}</span>
+          </td>
+          <td class="p-4 text-sky-200 font-mono">${s.username}</td>
+          <td class="p-4 text-amber-200 font-mono">${s.password}</td>
+          <td class="p-4">
+            <span class="px-2.5 py-1 rounded-full bg-sky-500/25 border border-sky-300/30 text-xs text-sky-100">${s.package}</span>
+          </td>
+          <td class="p-4 flex flex-wrap items-center gap-2">
+            <select onchange="changeStudentPackage(${s.id}, this.value)" class="bg-slate-900/80 border border-sky-300/30 rounded-lg px-2 py-1 text-xs text-white">
+              <option value="">تغيير الباقة...</option>
+              <option value="الباقة الفضية (الشهرية)">الباقة الفضية</option>
+              <option value="الباقة الذهبية (الترم الكامل)">الباقة الذهبية</option>
+              <option value="باقة العرّاب الماسية (العام كامل)">الباقة الماسية</option>
+            </select>
+            <button onclick="copyCredentials('${s.name}', '${s.username}', '${s.password}', '${s.package}')" class="px-2.5 py-1 rounded-lg bg-emerald-500/25 text-emerald-200 border border-emerald-400/30 text-xs font-bold">
+              <i class="fa-solid fa-copy ml-1"></i> نسخ البيانات للطالب
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function changeStudentPackage(userId, newPkg) {
+      if (!newPkg) return;
+      const stu = appData.users.find(u => u.id === userId);
+      if (stu) {
+        stu.package = newPkg;
+        saveData();
+        renderStudentsAdmin();
+        showToast(`تم تحديث باقة الطالب ${stu.name} إلى ${newPkg}`);
+      }
+    }
+
+    function copyCredentials(name, u, p, pkg) {
+      const text = `أهلاً بك يا ${name} في منصة العرّاب للغة العربية 🌟\nاسم المستخدم: ${u}\nكلمة المرور: ${p}\nالباقة المفعّلة: ${pkg}\n(يمكنك تغيير كلمة المرور من صفحتك الشخصية بعد الدخول)`;
+      navigator.clipboard?.writeText(text);
+      showToast('تم نسخ بيانات الدخول والباقة لإرسالها للطالب!');
+    }
+
+    // ==================== 12. PROFILE & PASSWORD UPDATE ====================
+    document.getElementById('updateProfileForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      currentUser.name = document.getElementById('editProfileName').value.trim();
+      currentUser.grade = document.getElementById('editProfileGrade').value.trim();
+      currentUser.bio = document.getElementById('editProfileBio').value.trim();
+
+      const idx = appData.users.findIndex(u => u.id === currentUser.id);
+      if (idx !== -1) appData.users[idx] = currentUser;
+      saveData();
+      refreshUserUI();
+      showToast('تم تحديث بيانات صفحتك الشخصية بنجاح!');
+    });
+
+    document.getElementById('avatarUploadInput').addEventListener('change', (e) => {
+      if (e.target.files && e.target.files[0]) {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          currentUser.avatar = ev.target.result;
+          const idx = appData.users.findIndex(u => u.id === currentUser.id);
+          if (idx !== -1) appData.users[idx] = currentUser;
+          saveData();
+          refreshUserUI();
+          showToast('تم تغيير صورتك الشخصية بنجاح!');
+        };
+        reader.readAsDataURL(e.target.files[0]);
+      }
+    });
+
+    document.getElementById('changePasswordForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const oldP = document.getElementById('oldPassInput').value;
+      const newP = document.getElementById('newPassInput').value.trim();
+
+      if (oldP !== currentUser.password) {
+        showToast('كلمة المرور الحالية غير صحيحة!');
+        return;
+      }
+      if (newP.length < 4) {
+        showToast('يجب أن تكون كلمة المرور الجديدة 4 أحرف على الأقل.');
+        return;
+      }
+
+      currentUser.password = newP;
+      const idx = appData.users.findIndex(u => u.id === currentUser.id);
+      if (idx !== -1) appData.users[idx] = currentUser;
+      saveData();
+      e.target.reset();
+      showToast('تم تغيير كلمة المرور الخاصة بك بنجاح!');
+    });
+
+    // ==================== 13. HELPERS & RENDER ALL ====================
+    function deleteItem(collection, id) {
+      appData[collection] = appData[collection].filter(item => item.id !== id);
+      saveData();
+      renderAll();
+      showToast('تم الحذف بنجاح.');
+    }
+
+    function updateStats() {
+      document.getElementById('statVideos').textContent = appData.videos.length;
+      document.getElementById('statImages').textContent = appData.images.length;
+      document.getElementById('statExams').textContent = appData.exams.length + appData.revisions.length;
+      document.getElementById('statStudents').textContent = appData.users.filter(u => u.role === 'student').length;
+    }
+
+    function renderAll() {
+      updateStats();
+      renderVideos();
+      renderImages();
+      renderRevisions();
+      renderExams();
+      renderHomework();
+      renderRatings();
+      renderLive();
+      if (currentUser.role === 'teacher') {
+        renderStudentsAdmin();
+      }
+    }
+  </script>
 </body>
 </html>
-```
