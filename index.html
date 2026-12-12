@@ -653,7 +653,7 @@
 
     const QUIZ_REWARD_PTS = 10;
     const QUIZ_PENALTY_PTS = 5;
-    const DAILY_QUIZ_LIMIT = 20;
+    const HOURLY_QUIZ_LIMIT = 20;
     const QUESTION_SECONDS = 15;
 
     let soundPreset = localStorage.getItem('arrabSoundPreset') || 'chime';
@@ -729,9 +729,9 @@
         { id: 3, name: 'باقة العرّاب الماسية (العام كامل)', price: '750 ج / عام', desc: 'وصول كامل + بث مباشر + متابعة خاصة' }
       ],
       users: [
-        { id: 1, username: 'admin', password: '1234', role: 'teacher', name: 'أ. العرّاب (معلم اللغة العربية)', grade: 'جميع الصفوف', bio: 'معلم خبير اللغة العربية والبلاغة.', package: 'حساب المعلم الإداري', challengePoints: 0, streak: 0, quizCorrect: 0, quizTotal: 0, dailyQuizDate: '', dailyQuizCount: 0, avatar: 'https://images.unsplash.com/photo-1568602471122-7832951cc4c5?w=300&q=80' },
-        { id: 2, username: 'ahmed', password: '1234', role: 'student', name: 'أحمد طارق السعيد', grade: 'الصف الثالث الثانوي', bio: 'طامح للدرجة النهائية في اللغة العربية.', package: 'باقة العرّاب الماسية (العام كامل)', challengePoints: 120, streak: 3, quizCorrect: 12, quizTotal: 12, dailyQuizDate: '', dailyQuizCount: 0, avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300&q=80' },
-        { id: 3, username: 'sara', password: '1234', role: 'student', name: 'سارة محمود حسن', grade: 'الصف الثاني الثانوي', bio: 'أعشق البلاغة والشعر العربي.', package: 'الباقة الذهبية (الترم الكامل)', challengePoints: 95, streak: 2, quizCorrect: 10, quizTotal: 12, dailyQuizDate: '', dailyQuizCount: 0, avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=300&q=80' }
+        { id: 1, username: 'admin', password: '1234', role: 'teacher', name: 'أ. العرّاب (معلم اللغة العربية)', grade: 'جميع الصفوف', bio: 'معلم خبير اللغة العربية والبلاغة.', package: 'حساب المعلم الإداري', challengePoints: 0, streak: 0, quizCorrect: 0, quizTotal: 0, hourlyQuizSlot: '', hourlyQuizCount: 0, avatar: 'https://images.unsplash.com/photo-1568602471122-7832951cc4c5?w=300&q=80' },
+        { id: 2, username: 'ahmed', password: '1234', role: 'student', name: 'أحمد طارق السعيد', grade: 'الصف الثالث الثانوي', bio: 'طامح للدرجة النهائية في اللغة العربية.', package: 'باقة العرّاب الماسية (العام كامل)', challengePoints: 120, streak: 3, quizCorrect: 12, quizTotal: 12, hourlyQuizSlot: '', hourlyQuizCount: 0, avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300&q=80' },
+        { id: 3, username: 'sara', password: '1234', role: 'student', name: 'سارة محمود حسن', grade: 'الصف الثاني الثانوي', bio: 'أعشق البلاغة والشعر العربي.', package: 'الباقة الذهبية (الترم الكامل)', challengePoints: 95, streak: 2, quizCorrect: 10, quizTotal: 12, hourlyQuizSlot: '', hourlyQuizCount: 0, avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=300&q=80' }
       ],
       videos: [
         { id: 101, title: 'الدرس الأول: أسلوب الاستثناء', type: 'series', series: 'سلسلة النحو الشامل', grade: 'الصف الثالث الثانوي', desc: 'شرح تفصيلي لأنواع الاستثناء.', url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', sourceType: 'youtube' },
@@ -754,7 +754,7 @@
       liveChat: [{ sender: 'أ. العرّاب', role: 'teacher', text: 'أهلاً بكم يا أبطال، جاهزون لبدء الشرح؟' }]
     };
 
-    let appData = JSON.parse(localStorage.getItem('arrabPlatformData_v6')) || defaultData;
+    let appData = JSON.parse(localStorage.getItem('arrabPlatformData_v7')) || defaultData;
     let currentUser = null, currentVideoFilter = 'all', currentImageIndex = 0, visibleImagesList = [];
     let homeLessonsExpanded = false, quickQuizIndex = 0, quickQuizFeedback = '';
     let quizLocked = false, quizRemainingSec = QUESTION_SECONDS, quizInterval = null;
@@ -765,12 +765,14 @@
       return `${d.toISOString().split('T')[0]}-${String(d.getHours()).padStart(2, '0')}`;
     }
 
-    function todayKey() { return new Date().toISOString().split('T')[0]; }
-    function saveData() { try { localStorage.setItem('arrabPlatformData_v6', JSON.stringify(appData)); } catch (e) { showToast('تنبيه: حجم البيانات تجاوز مساحة المتصفح.'); } }
+    function saveData() { try { localStorage.setItem('arrabPlatformData_v7', JSON.stringify(appData)); } catch (e) { showToast('تنبيه: حجم البيانات تجاوز مساحة المتصفح.'); } }
 
-    function ensureDailyQuizCounter(user) {
-      const today = todayKey();
-      if (user.dailyQuizDate !== today) { user.dailyQuizDate = today; user.dailyQuizCount = 0; }
+    function ensureHourlyQuizCounter(user) {
+      const slot = getCurrentHourSlot();
+      if (user.hourlyQuizSlot !== slot) {
+        user.hourlyQuizSlot = slot;
+        user.hourlyQuizCount = 0;
+      }
     }
 
     function computeAccuracy(user) {
@@ -792,7 +794,7 @@
       e.preventDefault();
       const found = appData.users.find(x => x.username === loginUsername.value.trim() && x.password === loginPassword.value.trim());
       if (!found) { loginError.classList.remove('hidden'); return; }
-      loginError.classList.add('hidden'); currentUser = found; ensureDailyQuizCounter(currentUser); enterPlatform();
+      loginError.classList.add('hidden'); currentUser = found; ensureHourlyQuizCounter(currentUser); enterPlatform();
     });
 
     function enterPlatform() {
@@ -807,7 +809,7 @@
     function logout() { clearInterval(quizInterval); currentUser = null; mainApp.classList.add('hidden'); loginScreen.classList.remove('hidden'); loginPassword.value = ''; }
 
     function refreshUserUI() {
-      ensureDailyQuizCounter(currentUser);
+      ensureHourlyQuizCounter(currentUser);
       const acc = computeAccuracy(currentUser);
       sidebarName.textContent = currentUser.name; sidebarAvatar.src = currentUser.avatar;
       sidebarRoleBadge.textContent = currentUser.role === 'teacher' ? 'المدرس (العرّاب)' : currentUser.grade;
@@ -864,6 +866,7 @@
         const newSlot = getCurrentHourSlot();
         if (newSlot !== currentHourSlot) {
           currentHourSlot = newSlot;
+          ensureHourlyQuizCounter(currentUser);
           quickQuizIndex = 0;
           quizLocked = false;
           quickQuizFeedback = 'تم تجديد مجموعة الأسئلة الـ 20 لهذه الساعة!';
@@ -872,8 +875,8 @@
         }
 
         if (quizLocked) return;
-        ensureDailyQuizCounter(currentUser);
-        if (currentUser.role === 'student' && (currentUser.dailyQuizCount || 0) >= DAILY_QUIZ_LIMIT) return;
+        ensureHourlyQuizCounter(currentUser);
+        if (currentUser.role === 'student' && (currentUser.hourlyQuizCount || 0) >= HOURLY_QUIZ_LIMIT) return;
         quizRemainingSec--;
         quickQuizTimer.textContent = Math.max(0, quizRemainingSec);
         if (quizRemainingSec <= 0) {
@@ -885,10 +888,10 @@
     }
 
     function renderQuickQuiz() {
-      ensureDailyQuizCounter(currentUser);
-      const remainingDaily = Math.max(0, DAILY_QUIZ_LIMIT - (currentUser.dailyQuizCount || 0));
-      if (currentUser.role === 'student' && remainingDaily <= 0) {
-        quickQuizBox.innerHTML = `<div class="text-center py-4 space-y-2"><div class="text-amber-300 font-extrabold text-sm">أنهيت حد التحدي اليومي (${DAILY_QUIZ_LIMIT}/${DAILY_QUIZ_LIMIT}) لمنع الغش!</div><div class="text-xs text-sky-200">عد غداً لمواصلة رفع تقييمك بدقة.</div></div>`;
+      ensureHourlyQuizCounter(currentUser);
+      const remainingHourly = Math.max(0, HOURLY_QUIZ_LIMIT - (currentUser.hourlyQuizCount || 0));
+      if (currentUser.role === 'student' && remainingHourly <= 0) {
+        quickQuizBox.innerHTML = `<div class="text-center py-4 space-y-2"><div class="text-amber-300 font-extrabold text-sm">انتهت نقاط التحدي الآن، عد بعد ساعة لتكملة التحدي</div><div class="text-xs text-sky-200">الأسئلة والرصيد يتجددان تلقائياً مع بداية الساعة الجديدة.</div></div>`;
         return;
       }
       const pool = getHourlyQuizPool();
@@ -896,7 +899,7 @@
       const item = pool[quickQuizIndex % pool.length];
       quickQuizBox.innerHTML = `
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-sky-300">
-          <span>سؤال ${qNum} من ${pool.length} • المتبقي اليوم: ${currentUser.role === 'teacher' ? 'غير محدود' : remainingDaily}</span>
+          <span>سؤال ${qNum} من ${pool.length} • المتبقي هذه الساعة: ${currentUser.role === 'teacher' ? 'غير محدود' : remainingHourly}</span>
           <span class="text-amber-300 font-bold">+${QUIZ_REWARD_PTS} نقطة / -${QUIZ_PENALTY_PTS} عند الخطأ</span>
         </div>
         <h3 class="text-base md:text-lg font-extrabold text-white">${item.q}</h3>
@@ -909,8 +912,8 @@
 
     function answerQuickQuiz(chosen) {
       if (quizLocked) return;
-      ensureDailyQuizCounter(currentUser);
-      if (currentUser.role === 'student' && (currentUser.dailyQuizCount || 0) >= DAILY_QUIZ_LIMIT) { renderQuickQuiz(); return; }
+      ensureHourlyQuizCounter(currentUser);
+      if (currentUser.role === 'student' && (currentUser.hourlyQuizCount || 0) >= HOURLY_QUIZ_LIMIT) { renderQuickQuiz(); return; }
       const pool = getHourlyQuizPool();
       const item = pool[quickQuizIndex % pool.length];
       finalizeQuizAttempt(chosen === item.ans, item, false);
@@ -919,8 +922,9 @@
     function finalizeQuizAttempt(isCorrect, item, timedOut) {
       quizLocked = true;
       clearInterval(quizInterval);
+      ensureHourlyQuizCounter(currentUser);
       currentUser.quizTotal = (currentUser.quizTotal || 0) + 1;
-      currentUser.dailyQuizCount = (currentUser.dailyQuizCount || 0) + 1;
+      currentUser.hourlyQuizCount = (currentUser.hourlyQuizCount || 0) + 1;
 
       if (isCorrect) {
         currentUser.quizCorrect = (currentUser.quizCorrect || 0) + 1;
@@ -1052,7 +1056,7 @@
     function renderPackages() { packagesList.innerHTML = appData.packages.map(p => `<div class="bg-sky-950/60 border border-sky-300/25 rounded-2xl p-4 space-y-2"><div class="font-bold text-white text-sm">${p.name}</div><div class="text-xs text-amber-300 font-bold">${p.price}</div><div class="text-xs text-sky-200">${p.desc}</div><div class="flex gap-2 pt-2"><button type="button" onclick="editPackage(${p.id})" class="px-3 py-1 rounded-lg bg-sky-500/25 text-sky-200 text-xs font-bold">تعديل</button><button type="button" onclick="deletePackage(${p.id})" class="px-3 py-1 rounded-lg bg-rose-500/20 text-rose-300 text-xs font-bold">حذف</button></div></div>`).join(''); }
     function populatePackageSelects() { document.querySelectorAll('.package-select').forEach(sel => sel.innerHTML = appData.packages.map(p => `<option value="${p.name}">${p.name}</option>`).join('')); }
 
-    createStudentForm.addEventListener('submit', (e) => { e.preventDefault(); if (appData.users.some(u => u.username === newStuUser.value.trim())) { showToast('اسم المستخدم موجود بالفعل!'); return; } appData.users.push({ id: Date.now(), username: newStuUser.value.trim(), password: newStuPass.value.trim(), role: 'student', name: newStuName.value.trim(), grade: newStuGrade.value, bio: 'طالب مجتهد.', package: newStuPackage.value, challengePoints: 0, streak: 0, quizCorrect: 0, quizTotal: 0, dailyQuizDate: '', dailyQuizCount: 0, avatar: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=300&q=80' }); saveData(); e.target.reset(); renderStudentsAdmin(); renderRatings(); renderHomeLeaderboard(); showToast('تم إنشاء الحساب!'); });
+    createStudentForm.addEventListener('submit', (e) => { e.preventDefault(); if (appData.users.some(u => u.username === newStuUser.value.trim())) { showToast('اسم المستخدم موجود بالفعل!'); return; } appData.users.push({ id: Date.now(), username: newStuUser.value.trim(), password: newStuPass.value.trim(), role: 'student', name: newStuName.value.trim(), grade: newStuGrade.value, bio: 'طالب مجتهد.', package: newStuPackage.value, challengePoints: 0, streak: 0, quizCorrect: 0, quizTotal: 0, hourlyQuizSlot: '', hourlyQuizCount: 0, avatar: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=300&q=80' }); saveData(); e.target.reset(); renderStudentsAdmin(); renderRatings(); renderHomeLeaderboard(); showToast('تم إنشاء الحساب!'); });
     function renderStudentsAdmin() { studentsTableBody.innerHTML = appData.users.filter(u => u.role === 'student').map(s => `<tr><td class="p-4 font-bold text-white">${s.name}</td><td class="p-4 text-xs text-indigo-200">${s.grade}</td><td class="p-4 text-xs font-extrabold text-amber-300">${s.challengePoints || 0}</td><td class="p-4 text-xs font-mono text-sky-200">${s.username} / <span class="text-amber-200">${s.password}</span></td><td class="p-4 text-xs text-sky-100">${s.package}</td><td class="p-4 flex flex-wrap gap-2"><select onchange="changeStudentGrade(${s.id}, this.value)" class="bg-slate-900/80 border border-sky-300/30 rounded-lg px-2 py-1 text-xs text-white"><option value="">تغيير الصف...</option>${GRADES.map(g => `<option value="${g}">${g}</option>`).join('')}</select><select onchange="changeStudentPackage(${s.id}, this.value)" class="bg-slate-900/80 border border-sky-300/30 rounded-lg px-2 py-1 text-xs text-white"><option value="">تغيير الباقة...</option>${appData.packages.map(p => `<option value="${p.name}">${p.name}</option>`).join('')}</select></td></tr>`).join(''); }
     function changeStudentGrade(id, g) { if (!g) return; const s = appData.users.find(u => u.id === id); if (s) { s.grade = g; saveData(); renderStudentsAdmin(); showToast('تم تحديث صف الطالب!'); } }
     function changeStudentPackage(id, pkg) { if (!pkg) return; const s = appData.users.find(u => u.id === id); if (s) { s.package = pkg; saveData(); renderStudentsAdmin(); showToast('تم تحديث الباقة!'); } }
