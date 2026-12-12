@@ -103,15 +103,6 @@
     }
     @keyframes rippleAnim { 0% { width: 0; height: 0; opacity: 1; } 100% { width: 90px; height: 90px; opacity: 0; } }
 
-    .magic-spark {
-      position: fixed; pointer-events: none; z-index: 9999; font-size: 13px; color: #67e8f9;
-      animation: sparkFly 0.65s ease-out forwards;
-    }
-    @keyframes sparkFly {
-      0% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-      100% { opacity: 0; transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(0.2); }
-    }
-
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: rgba(3, 7, 18, 0.85); }
     ::-webkit-scrollbar-thumb { background: rgba(0, 240, 255, 0.4); border-radius: 10px; }
@@ -126,6 +117,40 @@
       0% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.75); }
       70% { box-shadow: 0 0 0 10px rgba(244, 63, 94, 0); }
       100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0); }
+    }
+
+    /* Facebook-Live Style Floating Overlay Controls */
+    .fb-live-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+    .fb-live-pill:active { transform: scale(0.95); }
+    .fb-live-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 9999px;
+      background: #ffffff;
+      color: #111827;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+      flex-shrink: 0;
+      font-size: 15px;
+    }
+    .fb-live-circle.active-state {
+      background: #0ea5e9;
+      color: #ffffff;
+    }
+    .fb-live-label {
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+      white-space: nowrap;
     }
   </style>
 </head>
@@ -320,7 +345,6 @@
           <div id="homeLessonsShelf" class="shelf-scroll"></div>
         </div>
 
-        <!-- اختبارات سريعه انتا قد التحدي -->
         <div class="magic-glass p-5 md:p-6 rounded-3xl border-cyan-300/50 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3 border-b border-cyan-400/20 pb-3">
             <div>
@@ -540,53 +564,103 @@
         <div id="ratingsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
       </section>
 
-      <!-- 8. LIVE STREAM (FLIP CAMERA + FLASH + SHOW IMAGE + APPROVE/REJECT JOIN REQUESTS) -->
+      <!-- 8. LIVE STREAM (FACEBOOK-LIVE STYLE ICONS + SCREEN SHARE + FLIP + FLASH + IMAGE + REQUESTS) -->
       <section id="sec-live" class="app-section hidden space-y-6">
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div class="lg:col-span-2 space-y-4">
-            <div class="magic-glass rounded-3xl overflow-hidden flex flex-col">
-              <div class="bg-slate-950/95 aspect-video relative flex flex-col items-center justify-center p-4 text-center border-b border-cyan-400/20">
-                <div class="absolute top-4 right-4 z-10 flex items-center gap-2 bg-rose-600/90 px-3 py-1 rounded-full text-xs font-bold text-white live-pulse">
-                  <span class="w-2 h-2 rounded-full bg-white"></span>
-                  <span id="liveStatusBadge">بث مباشر الآن</span>
-                </div>
-                <div class="absolute top-4 left-4 z-10 px-3 py-1 rounded-full text-xs font-bold border" id="joinPermissionBadge"></div>
+            <div class="relative rounded-3xl overflow-hidden bg-gradient-to-b from-slate-900 via-slate-950 to-black border border-cyan-400/40 shadow-2xl min-h-[540px] flex flex-col justify-between">
 
-                <!-- LIVE CAMERA VIDEO -->
-                <video id="liveCameraVideo" autoplay playsinline class="hidden w-full h-full object-cover rounded-2xl"></video>
+              <!-- VIDEO / SCREEN STREAM LAYER -->
+              <video id="liveCameraVideo" autoplay playsinline muted class="hidden absolute inset-0 w-full h-full object-cover z-0"></video>
 
-                <!-- LIVE SHARED IMAGE OVERLAY -->
-                <div id="liveSharedImageOverlay" class="hidden absolute inset-3 z-20 bg-slate-950/95 rounded-2xl border border-cyan-400/50 flex flex-col items-center justify-center p-3">
-                  <img id="liveSharedImageEl" src="" alt="صورة الشرح" class="max-h-full max-w-full object-contain rounded-xl">
-                  <button type="button" id="hideLiveImageBtn" onclick="hideLiveSharedImage()" class="hidden absolute top-3 left-3 px-3 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-bold"><i class="fa-solid fa-xmark ml-1"></i>إخفاء الصورة</button>
-                </div>
-
-                <div id="livePlaceholderBox" class="flex flex-col items-center justify-center p-6">
-                  <div class="w-20 h-20 rounded-full bg-gradient-to-tr from-cyan-400 to-violet-600 flex items-center justify-center mb-4 border-2 border-cyan-200/60"><i class="fa-solid fa-microphone-lines text-3xl text-white"></i></div>
-                  <h3 id="liveStreamTitle" class="font-amiri text-2xl md:text-3xl font-bold text-white"></h3>
-                  <p id="liveAccessMessage" class="text-xs text-cyan-200 mt-2"></p>
-                </div>
+              <!-- SHARED IMAGE OVERLAY -->
+              <div id="liveSharedImageOverlay" class="hidden absolute inset-4 z-10 bg-slate-950/90 rounded-2xl border border-cyan-400/50 flex flex-col items-center justify-center p-3">
+                <img id="liveSharedImageEl" src="" alt="صورة الشرح" class="max-h-full max-w-full object-contain rounded-xl">
+                <button type="button" id="hideLiveImageBtn" onclick="hideLiveSharedImage()" class="hidden absolute top-3 left-3 px-3 py-1.5 rounded-full bg-rose-600 text-white text-xs font-bold shadow-lg"><i class="fa-solid fa-xmark ml-1"></i>إخفاء الصورة</button>
               </div>
 
-              <div class="p-4 flex flex-wrap items-center justify-between gap-2.5 bg-slate-950/75">
-                <div id="teacherLiveControls" class="hidden flex flex-wrap gap-2">
-                  <button type="button" id="startCameraLiveBtn" onclick="startTeacherCameraStream()" class="magic-btn px-3.5 py-2 rounded-xl text-xs font-extrabold text-white"><i class="fa-solid fa-video ml-1"></i>فتح الكاميرا</button>
-                  <button type="button" id="stopCameraLiveBtn" onclick="stopTeacherCameraStream()" class="hidden px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-xs font-extrabold text-white"><i class="fa-solid fa-video-slash ml-1"></i>إيقاف البث</button>
-                  <button type="button" onclick="switchLiveCamera()" class="px-3 py-2 rounded-xl bg-cyan-500/20 border border-cyan-300/40 text-xs font-bold text-cyan-100"><i class="fa-solid fa-camera-rotate ml-1"></i>قلب الكاميرا</button>
-                  <button type="button" onclick="toggleLiveFlash()" class="px-3 py-2 rounded-xl bg-amber-500/20 border border-amber-300/40 text-xs font-bold text-amber-200"><i class="fa-solid fa-bolt ml-1"></i><span id="flashBtnLabel">الفلاش</span></button>
-                  <label class="px-3 py-2 rounded-xl bg-emerald-500/20 border border-emerald-300/40 text-xs font-bold text-emerald-200 cursor-pointer">
-                    <i class="fa-solid fa-image ml-1"></i>عرض صورة
+              <!-- TOP BAR (USER + STATUS) -->
+              <div class="relative z-20 p-4 flex items-center justify-between bg-gradient-to-b from-black/75 to-transparent">
+                <div class="flex items-center gap-2.5">
+                  <img id="liveHostAvatar" src="" alt="host" class="w-10 h-10 rounded-full object-cover border-2 border-white/80">
+                  <div>
+                    <div id="liveHostName" class="text-sm font-extrabold text-white drop-shadow">أ. العرّاب</div>
+                    <div class="flex items-center gap-1.5 mt-0.5">
+                      <span id="liveStatusBadge" class="px-2 py-0.5 rounded-full bg-rose-600 text-[10px] font-extrabold text-white">بث مباشر</span>
+                      <span id="joinPermissionBadge" class="px-2 py-0.5 rounded-full bg-white/90 text-slate-900 text-[10px] font-extrabold">العامة</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="w-9 h-9 rounded-full bg-white/90 text-slate-900 flex items-center justify-center font-extrabold text-sm shadow">؟</div>
+              </div>
+
+              <!-- CENTER PLACEHOLDER WHEN CAMERA/SCREEN OFF -->
+              <div id="livePlaceholderBox" class="relative z-10 my-auto px-6 text-center pointer-events-none">
+                <h3 id="liveStreamTitle" class="font-amiri text-2xl md:text-3xl font-bold text-white drop-shadow-lg"></h3>
+                <p id="liveAccessMessage" class="text-xs text-cyan-200 mt-2 drop-shadow"></p>
+              </div>
+
+              <!-- FLOATING VERTICAL FACEBOOK-STYLE ICON STACK (TEACHER) -->
+              <div id="teacherLiveControls" class="hidden relative z-20 px-4 my-auto flex flex-col items-start">
+                <div id="fbLiveToolsStack" class="flex flex-col gap-3">
+                  <button type="button" onclick="toggleLiveFlash()" class="fb-live-pill">
+                    <span id="flashCircleIcon" class="fb-live-circle"><i class="fa-solid fa-bolt-lightning"></i></span>
+                    <span id="flashBtnLabel" class="fb-live-label">تشغيل الفلاش</span>
+                  </button>
+
+                  <button type="button" onclick="switchLiveCamera()" class="fb-live-pill">
+                    <span class="fb-live-circle"><i class="fa-solid fa-camera-rotate"></i></span>
+                    <span class="fb-live-label">تدوير</span>
+                  </button>
+
+                  <button type="button" onclick="toggleScreenShare()" class="fb-live-pill">
+                    <span id="screenShareCircleIcon" class="fb-live-circle"><i class="fa-solid fa-display"></i></span>
+                    <span id="screenShareBtnLabel" class="fb-live-label">عرض اسكرين</span>
+                  </button>
+
+                  <label class="fb-live-pill">
+                    <span class="fb-live-circle"><i class="fa-regular fa-image"></i></span>
+                    <span class="fb-live-label">عرض صورة</span>
                     <input type="file" id="liveImageFileInput" accept="image/*" class="hidden" onchange="handleLiveImageUpload(event)">
                   </label>
-                  <button type="button" onclick="toggleMicMute()" class="px-3 py-2 rounded-xl bg-cyan-500/20 border border-cyan-300/40 text-xs font-bold text-cyan-100"><i class="fa-solid fa-microphone ml-1"></i><span id="micBtnLabel">كتم الصوت</span></button>
-                  <button type="button" onclick="toggleStudentJoinPermission()" class="px-3 py-2 rounded-xl bg-amber-500/25 border border-amber-300/40 text-xs font-bold text-amber-200"><i class="fa-solid fa-user-shield ml-1"></i><span id="joinPermBtnLabel">السماح بالطلبات</span></button>
-                  <button type="button" onclick="updateLiveTitle()" class="px-3 py-2 rounded-xl bg-violet-500/25 border border-violet-300/40 text-xs font-bold text-violet-100">تغيير العنوان</button>
+
+                  <button type="button" onclick="toggleMicMute()" class="fb-live-pill">
+                    <span id="micCircleIcon" class="fb-live-circle"><i class="fa-solid fa-microphone"></i></span>
+                    <span id="micBtnLabel" class="fb-live-label">كتم صوت الميكروفون</span>
+                  </button>
+
+                  <button type="button" onclick="toggleStudentJoinPermission()" class="fb-live-pill">
+                    <span id="joinPermCircleIcon" class="fb-live-circle"><i class="fa-solid fa-user-plus"></i></span>
+                    <span id="joinPermBtnLabel" class="fb-live-label">إغلاق طلبات الانضمام</span>
+                  </button>
+                </div>
+
+                <button type="button" onclick="toggleFbToolsCollapse()" class="mt-3 fb-live-circle !w-8 !h-8" aria-label="طي أو إظهار الأدوات">
+                  <i id="fbCollapseChevron" class="fa-solid fa-chevron-up text-xs"></i>
+                </button>
+              </div>
+
+              <!-- BOTTOM OVERLAY BAR (DESCRIPTION + BIG BLUE LIVE BUTTON / STUDENT CONTROLS) -->
+              <div class="relative z-20 p-4 pt-6 bg-gradient-to-t from-black/95 via-black/75 to-transparent space-y-3">
+                <div id="teacherLiveBottomBar" class="hidden space-y-3">
+                  <button type="button" onclick="updateLiveTitle()" class="w-full text-right text-sm text-white/85 hover:text-white font-semibold flex items-center justify-between">
+                    <span id="liveDescPromptText">اضغط لإضافة وصف للبث...</span>
+                    <i class="fa-solid fa-pen text-xs text-white/70"></i>
+                  </button>
+
+                  <button type="button" id="startCameraLiveBtn" onclick="startTeacherCameraStream()" class="w-full py-3 rounded-xl bg-[#1877f2] hover:bg-[#166fe5] text-white font-extrabold text-base shadow-lg transition">
+                    بث مباشر
+                  </button>
+
+                  <button type="button" id="stopCameraLiveBtn" onclick="stopTeacherCameraStream()" class="hidden w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-extrabold text-base shadow-lg transition">
+                    إنهاء البث المباشر
+                  </button>
                 </div>
 
                 <div id="studentLiveControls" class="hidden flex flex-wrap items-center gap-2">
-                  <button type="button" id="requestJoinLiveBtn" onclick="studentRequestJoinLive()" class="magic-btn px-4 py-2 rounded-xl text-xs font-extrabold text-white"><i class="fa-solid fa-hand-pointer ml-1"></i>طلب انضمام للبث</button>
-                  <button type="button" id="leaveLiveBtn" onclick="studentLeaveLive()" class="hidden px-4 py-2 rounded-xl bg-rose-500/25 border border-rose-400/40 text-xs font-bold text-rose-200">مغادرة البث</button>
-                  <button type="button" onclick="raiseHand()" class="px-4 py-2 rounded-xl bg-cyan-400/20 border border-cyan-300/40 text-xs font-bold text-white">رفع اليد للمداخلة</button>
+                  <button type="button" id="requestJoinLiveBtn" onclick="studentRequestJoinLive()" class="flex-1 py-3 rounded-xl bg-[#1877f2] text-white font-extrabold text-sm"><i class="fa-solid fa-hand-pointer ml-1"></i>طلب انضمام للبث</button>
+                  <button type="button" id="leaveLiveBtn" onclick="studentLeaveLive()" class="hidden flex-1 py-3 rounded-xl bg-rose-600 text-white font-extrabold text-sm">مغادرة البث</button>
+                  <button type="button" onclick="raiseHand()" class="px-4 py-3 rounded-xl bg-white/15 border border-white/30 text-xs font-bold text-white"><i class="fa-solid fa-hand ml-1"></i>رفع اليد</button>
                 </div>
               </div>
             </div>
@@ -601,7 +675,7 @@
             </div>
           </div>
 
-          <div class="magic-glass rounded-3xl flex flex-col h-[500px]">
+          <div class="magic-glass rounded-3xl flex flex-col h-[540px]">
             <div class="p-4 border-b border-cyan-400/20 font-bold text-sm text-white">المحادثة المباشرة</div>
             <div id="liveChatMessages" class="flex-1 p-4 overflow-y-auto space-y-3 text-sm"></div>
             <form id="liveChatForm" class="p-3 border-t border-cyan-400/20 flex gap-2">
@@ -968,7 +1042,7 @@
     let betweenQuestionsSec = 0, quizInterval = null;
     let currentHourSlot = getCurrentHourSlot();
     let isMobileDrawerOpen = false;
-    let liveMediaStream = null, micMuted = false, liveFacingMode = 'user', flashEnabled = false;
+    let liveMediaStream = null, isScreenSharing = false, micMuted = false, liveFacingMode = 'user', flashEnabled = false, fbToolsCollapsed = false;
 
     function getCurrentHourSlot() {
       const d = new Date();
@@ -1037,7 +1111,7 @@
       loginScreen.classList.add('hidden'); mainApp.classList.remove('hidden');
       toggleMobileDrawer(false);
       const isTeacher = currentUser.role === 'teacher';
-      ['navManageStudents', 'teacherVideoFormBox', 'teacherWrittenLessonFormBox', 'teacherAssignedTestFormBox', 'teacherImageFormBox', 'teacherRevisionFormBox', 'teacherExamFormBox', 'teacherHwFormBox', 'teacherRatingFormBox', 'teacherLiveControls', 'teacherLiveRequestsPanel'].forEach(id => document.getElementById(id).classList.toggle('hidden', !isTeacher));
+      ['navManageStudents', 'teacherVideoFormBox', 'teacherWrittenLessonFormBox', 'teacherAssignedTestFormBox', 'teacherImageFormBox', 'teacherRevisionFormBox', 'teacherExamFormBox', 'teacherHwFormBox', 'teacherRatingFormBox', 'teacherLiveControls', 'teacherLiveBottomBar', 'teacherLiveRequestsPanel'].forEach(id => document.getElementById(id).classList.toggle('hidden', !isTeacher));
       studentLiveControls.classList.toggle('hidden', isTeacher);
       vidGradeFilter.classList.toggle('hidden', !isTeacher);
       currentHourSlot = getCurrentHourSlot();
@@ -1392,13 +1466,35 @@
     addRatingForm.addEventListener('submit', (e) => { e.preventDefault(); appData.ratings.unshift({ id: Date.now(), studentName: ratingStudentSelect.value, score: ratingScore.value, note: ratingNote.value.trim() }); saveData(); e.target.reset(); renderRatings(); renderHomeLeaderboard(); showToast('تم رصد التقييم!'); });
     function renderRatings() { const students = appData.users.filter(u => u.role === 'student'); ratingStudentSelect.innerHTML = students.map(s => `<option value="${s.name}">${s.name}</option>`).join(''); ratingsGrid.innerHTML = appData.ratings.map(r => `<div class="magic-glass p-5 rounded-2xl space-y-2"><div class="flex justify-between"><h4 class="font-bold text-white">${r.studentName}</h4><span class="text-xs font-bold text-amber-300">${r.score}/100</span></div><p class="text-xs text-cyan-100 bg-slate-950/60 p-3 rounded-xl">«${r.note}»</p></div>`).join(''); }
 
-    // Live Stream (Flip Camera + Flash + Share Image + Approve/Reject Student Join Requests)
+    // Live Stream (Facebook-Live Style Floating Icons + Screen Share + Flip Camera + Flash + Share Image + Approve/Reject)
+    function toggleFbToolsCollapse() {
+      fbToolsCollapsed = !fbToolsCollapsed;
+      fbLiveToolsStack.classList.toggle('hidden', fbToolsCollapsed);
+      fbCollapseChevron.className = fbToolsCollapsed ? 'fa-solid fa-chevron-down text-xs' : 'fa-solid fa-chevron-up text-xs';
+    }
+
     function renderLive() {
+      const teacherUser = appData.users.find(u => u.role === 'teacher') || currentUser;
+      if (teacherUser) {
+        liveHostAvatar.src = teacherUser.avatar;
+        liveHostName.textContent = teacherUser.name;
+      }
+
       liveStreamTitle.textContent = appData.liveTitle;
-      liveStatusBadge.textContent = appData.liveActive ? 'بث مباشر نشط' : 'بث متوقف حالياً';
-      joinPermissionBadge.textContent = appData.allowStudentJoin ? 'استقبال طلبات الانضمام مفتوح' : 'طلبات الانضمام مغلقة';
-      joinPermissionBadge.className = `absolute top-4 left-4 z-10 px-3 py-1 rounded-full text-xs font-bold border ${appData.allowStudentJoin ? 'bg-emerald-500/25 border-emerald-300/50 text-emerald-200' : 'bg-amber-500/20 border-amber-300/40 text-amber-200'}`;
-      joinPermBtnLabel.textContent = appData.allowStudentJoin ? 'إغلاق الطلبات' : 'فتح الطلبات';
+      liveDescPromptText.textContent = appData.liveTitle || 'اضغط لإضافة وصف للبث...';
+      liveStatusBadge.textContent = appData.liveActive ? 'مباشر الآن' : 'بث متوقف';
+      joinPermissionBadge.textContent = appData.allowStudentJoin ? 'العامة • الطلبات مفتوحة' : 'الطلبات مغلقة';
+      joinPermBtnLabel.textContent = appData.allowStudentJoin ? 'إغلاق طلبات الانضمام' : 'فتح طلبات الانضمام';
+      joinPermCircleIcon.classList.toggle('active-state', !appData.allowStudentJoin);
+
+      screenShareBtnLabel.textContent = isScreenSharing ? 'إيقاف عرض الاسكرين' : 'عرض اسكرين';
+      screenShareCircleIcon.classList.toggle('active-state', isScreenSharing);
+
+      flashBtnLabel.textContent = flashEnabled ? 'إيقاف تشغيل الفلاش' : 'تشغيل الفلاش';
+      flashCircleIcon.classList.toggle('active-state', flashEnabled);
+
+      micBtnLabel.textContent = micMuted ? 'تشغيل الميكروفون' : 'كتم صوت الميكروفون';
+      micCircleIcon.classList.toggle('active-state', micMuted);
 
       if (appData.liveSharedImage) {
         liveSharedImageEl.src = appData.liveSharedImage;
@@ -1411,7 +1507,9 @@
       if (currentUser?.role === 'teacher') {
         startCameraLiveBtn.classList.toggle('hidden', !!liveMediaStream);
         stopCameraLiveBtn.classList.toggle('hidden', !liveMediaStream);
-        liveAccessMessage.textContent = liveMediaStream ? 'الكاميرا والميكروفون يعملان الآن.' : 'اضغط على «فتح الكاميرا» لبدء الشرح بالصوت والصورة.';
+        liveAccessMessage.textContent = liveMediaStream
+          ? (isScreenSharing ? 'يتم الآن عرض شاشة الجهاز للطلاب.' : 'الكاميرا والميكروفون يعملان الآن.')
+          : 'اضغط على «بث مباشر» في الأسفل لبدء الكاميرا أو اختر «عرض اسكرين».';
         renderLiveJoinRequests();
       } else {
         const myReq = (appData.liveJoinRequests || []).find(r => r.studentId === currentUser.id);
@@ -1487,42 +1585,74 @@
         if (liveMediaStream) liveMediaStream.getTracks().forEach(t => t.stop());
         liveMediaStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: liveFacingMode }, audio: true });
         liveMediaStream.getAudioTracks().forEach(t => t.enabled = !micMuted);
+        isScreenSharing = false;
         liveCameraVideo.srcObject = liveMediaStream;
         liveCameraVideo.classList.remove('hidden');
+        liveCameraVideo.style.objectFit = 'cover';
         livePlaceholderBox.classList.add('hidden');
         flashEnabled = false;
-        flashBtnLabel.textContent = 'الفلاش';
         appData.liveActive = true;
-        saveData(); renderLive(); showToast('تم فتح الكاميرا وبدء البث المباشر!');
+        saveData(); renderLive(); showToast('تم بدء البث المباشر بالكاميرا!');
       } catch (err) {
         showToast('تعذر الوصول للكاميرا أو الميكروفون؛ تحقق من الصلاحيات.');
       }
     }
 
+    async function toggleScreenShare() {
+      if (isScreenSharing) {
+        await startTeacherCameraStream();
+        showToast('تم إيقاف عرض الاسكرين والعودة للكاميرا.');
+        return;
+      }
+      try {
+        if (!navigator.mediaDevices?.getDisplayMedia) {
+          showToast('متصفحك الحالي لا يدعم مشاركة الشاشة المباشرة.');
+          return;
+        }
+        const screenStream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: true });
+        if (liveMediaStream) liveMediaStream.getTracks().forEach(t => t.stop());
+        liveMediaStream = screenStream;
+        isScreenSharing = true;
+        flashEnabled = false;
+        liveCameraVideo.srcObject = liveMediaStream;
+        liveCameraVideo.classList.remove('hidden');
+        liveCameraVideo.style.objectFit = 'contain';
+        livePlaceholderBox.classList.add('hidden');
+        appData.liveActive = true;
+        screenStream.getVideoTracks()[0].onended = () => {
+          isScreenSharing = false;
+          startTeacherCameraStream();
+        };
+        saveData(); renderLive(); showToast('بدأ عرض شاشة الجهاز (الاسكرين) في البث!');
+      } catch (err) {
+        showToast('تم إلغاء مشاركة الشاشة أو تعذر الوصول إليها.');
+      }
+    }
+
     async function switchLiveCamera() {
       liveFacingMode = liveFacingMode === 'user' ? 'environment' : 'user';
-      if (liveMediaStream) {
+      if (liveMediaStream && !isScreenSharing) {
         await startTeacherCameraStream();
-        showToast(liveFacingMode === 'environment' ? 'تم التحويل إلى الكاميرا الخلفية.' : 'تم التحويل إلى الكاميرا الأمامية.');
+        showToast(liveFacingMode === 'environment' ? 'تم التدوير إلى الكاميرا الخلفية.' : 'تم التدوير إلى الكاميرا الأمامية.');
       } else {
-        showToast('افتح الكاميرا أولاً للتبديل بين الأمامية والخلفية.');
+        await startTeacherCameraStream();
       }
     }
 
     async function toggleLiveFlash() {
-      if (!liveMediaStream) { showToast('افتح الكاميرا أولاً لتشغيل الفلاش.'); return; }
+      if (!liveMediaStream || isScreenSharing) { showToast('افتح الكاميرا أولاً لتشغيل الفلاش.'); return; }
       const videoTrack = liveMediaStream.getVideoTracks()[0];
       if (!videoTrack) return;
       const caps = videoTrack.getCapabilities ? videoTrack.getCapabilities() : {};
       if (!caps.torch) {
-        showToast('الفلاش غير مدعوم على هذه الكاميرا (اقلب للكاميرا الخلفية).');
+        showToast('الفلاش غير مدعوم على هذه الكاميرا (اضغط تدوير للكاميرا الخلفية).');
         return;
       }
       try {
         flashEnabled = !flashEnabled;
         await videoTrack.applyConstraints({ advanced: [{ torch: flashEnabled }] });
-        flashBtnLabel.textContent = flashEnabled ? 'إطفاء الفلاش' : 'الفلاش';
-        showToast(flashEnabled ? 'تم تشغيل الفلاش.' : 'تم إطفاء الفلاش.');
+        renderLive();
+        showToast(flashEnabled ? 'تم تشغيل الفلاش.' : 'تم إيقاف تشغيل الفلاش.');
       } catch (e) {
         showToast('تعذر التحكم في الفلاش على هذا المتصفح.');
       }
@@ -1544,7 +1674,7 @@
     function hideLiveSharedImage() {
       appData.liveSharedImage = '';
       saveData(); renderLive();
-      showToast('تم إخفاء الصورة والعودة للكاميرا.');
+      showToast('تم إخفاء الصورة والعودة للشاشة.');
     }
 
     function stopTeacherCameraStream() {
@@ -1552,19 +1682,19 @@
       liveCameraVideo.srcObject = null;
       liveCameraVideo.classList.add('hidden');
       livePlaceholderBox.classList.remove('hidden');
+      isScreenSharing = false;
       flashEnabled = false;
-      flashBtnLabel.textContent = 'الفلاش';
       appData.liveActive = false;
       appData.liveSharedImage = '';
       saveData(); renderLive();
     }
 
     function toggleMicMute() {
-      if (!liveMediaStream) { showToast('افتح الكاميرا أولاً.'); return; }
+      if (!liveMediaStream) { showToast('ابدأ البث المباشر أولاً.'); return; }
       micMuted = !micMuted;
       liveMediaStream.getAudioTracks().forEach(t => t.enabled = !micMuted);
-      micBtnLabel.textContent = micMuted ? 'تشغيل الصوت' : 'كتم الصوت';
-      showToast(micMuted ? 'تم كتم الميكروفون.' : 'تم تشغيل الميكروفون.');
+      renderLive();
+      showToast(micMuted ? 'تم كتم صوت الميكروفون.' : 'تم تشغيل الميكروفون.');
     }
 
     function toggleStudentJoinPermission() {
@@ -1587,7 +1717,7 @@
     }
 
     liveChatForm.addEventListener('submit', (e) => { e.preventDefault(); const val = liveChatInput.value.trim(); if (!val) return; appData.liveChat.push({ sender: currentUser.name, role: currentUser.role, text: val }); liveChatInput.value = ''; saveData(); renderLive(); });
-    function updateLiveTitle() { const t = prompt('عنوان البث الجديد:', appData.liveTitle); if (t?.trim()) { appData.liveTitle = t.trim(); saveData(); renderLive(); showToast('تم تحديث عنوان البث!'); } }
+    function updateLiveTitle() { const t = prompt('أدخل وصف / عنوان البث المباشر:', appData.liveTitle); if (t?.trim()) { appData.liveTitle = t.trim(); saveData(); renderLive(); showToast('تم تحديث وصف البث!'); } }
     function raiseHand() { appData.liveChat.push({ sender: currentUser.name, role: currentUser.role, text: '✋ يرفع يده لطلب مداخلة صوتية!' }); saveData(); renderLive(); showToast('تم إرسال طلب رفع اليد!'); }
 
     // Packages & Students Admin
