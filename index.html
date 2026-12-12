@@ -3,44 +3,116 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>منصة العرّاب | بث مباشر احترافي</title>
+  <title>منصة العرّاب | لتعليم اللغة العربية — Sci-Fi</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <style>
+    :root {
+      --nebula-cyan: #00f0ff;
+      --hud-border: rgba(0, 240, 255, 0.34);
+    }
+
     * { box-sizing: border-box; font-family: 'Cairo', sans-serif; }
     .font-amiri { font-family: 'Amiri', serif; }
+    html { scroll-behavior: smooth; }
 
     body {
-      background: radial-gradient(circle at 20% 15%, rgba(0, 240, 255, 0.14), transparent 38%),
-                  radial-gradient(circle at 80% 20%, rgba(139, 92, 246, 0.18), transparent 45%),
-                  #040814;
-      color: #e6fbff;
+      background:
+        radial-gradient(circle at 18% 15%, rgba(0, 240, 255, 0.14), transparent 36%),
+        radial-gradient(circle at 82% 20%, rgba(139, 92, 246, 0.18), transparent 42%),
+        linear-gradient(160deg, #02050d 0%, #061024 48%, #0a1430 100%);
       min-height: 100vh;
+      color: #e6fbff;
+      overflow-x: hidden;
+      position: relative;
+      user-select: none;
     }
 
-    .hud-glass {
-      background: rgba(6, 14, 30, 0.58);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+    .sci-grid {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(0, 240, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 240, 255, 0.05) 1px, transparent 1px);
+      background-size: 46px 46px;
     }
 
-    .hud-fade {
-      transition: opacity 0.28s ease, transform 0.28s ease;
+    .sky-bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+    .cloud {
+      position: absolute;
+      background: radial-gradient(circle at 35% 35%, rgba(0, 240, 255, 0.12), rgba(139, 92, 246, 0.06) 58%, transparent 78%);
+      border-radius: 50%; filter: blur(22px);
+      animation: floatCloud 60s linear infinite;
     }
-    .hud-hidden {
-      opacity: 0;
-      transform: translateY(10px);
-      pointer-events: none;
+    .cloud-1 { width: 480px; height: 200px; top: 4%; right: -140px; }
+    .cloud-2 { width: 540px; height: 220px; top: 38%; left: -180px; animation-direction: reverse; }
+    @keyframes floatCloud {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(-50px, -10px, 0); }
     }
+
+    .star-bg { position: absolute; background: #99f6ff; border-radius: 50%; opacity: 0.7; animation: twinkle ease-in-out infinite; }
+    @keyframes twinkle { 0%, 100% { opacity: 0.2; } 50% { opacity: 1; } }
+
+    .magic-glass {
+      background: #071126;
+      border: 1px solid var(--hud-border);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    }
+    @media (min-width: 1024px) {
+      .magic-glass {
+        background: rgba(7, 17, 38, 0.88);
+        transition: transform 0.2s ease, border-color 0.2s ease;
+      }
+      .magic-glass:hover {
+        border-color: rgba(0, 240, 255, 0.75);
+        transform: translateY(-2px);
+      }
+    }
+
+    .magic-btn {
+      background: linear-gradient(135deg, #06b6d4 0%, #2563eb 52%, #7c3aed 100%);
+      box-shadow: 0 0 14px rgba(0, 240, 255, 0.3);
+      border: 1px solid rgba(165, 243, 252, 0.45);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .magic-btn:hover { transform: translateY(-1px); box-shadow: 0 0 22px rgba(0, 240, 255, 0.6); }
+
+    .shelf-scroll { display: flex; gap: 1rem; overflow-x: auto; scroll-behavior: smooth; padding-bottom: 0.5rem; scrollbar-width: thin; }
+
+    .magic-ripple {
+      position: fixed; border-radius: 50%; pointer-events: none; z-index: 9999;
+      border: 2px solid rgba(0, 240, 255, 0.9); transform: translate(-50%, -50%) scale(0);
+      animation: rippleAnim 0.55s ease-out forwards;
+    }
+    @keyframes rippleAnim { 0% { width: 0; height: 0; opacity: 1; } 100% { width: 90px; height: 90px; opacity: 0; } }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: rgba(3, 7, 18, 0.85); }
+    ::-webkit-scrollbar-thumb { background: rgba(0, 240, 255, 0.4); border-radius: 10px; }
+
+    .nav-item.active {
+      background: linear-gradient(90deg, rgba(0, 240, 255, 0.22), rgba(124, 58, 237, 0.22));
+      border-right: 4px solid #00f0ff; color: #ffffff;
+    }
+
+    .live-pulse { animation: pulseRed 1.5s infinite; }
+    @keyframes pulseRed {
+      0% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.75); }
+      70% { box-shadow: 0 0 0 10px rgba(244, 63, 94, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0); }
+    }
+
+    /* Integrated Live HUD Styles */
+    .hud-fade { transition: opacity 0.28s ease, transform 0.28s ease; }
+    .hud-hidden { opacity: 0; transform: translateY(10px); pointer-events: none; }
 
     .live-chat-item {
-      background: rgba(2, 6, 23, 0.62);
+      background: rgba(2, 6, 23, 0.65);
       backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       animation: msgIn 0.22s ease-out;
     }
     @keyframes msgIn {
@@ -49,280 +121,1081 @@
     }
 
     .hud-pill {
-      display: flex;
-      align-items: center;
-      gap: 0.55rem;
-      padding: 0.45rem 0.7rem 0.45rem 0.45rem;
+      display: flex; align-items: center; gap: 0.5rem;
+      padding: 0.4rem 0.65rem 0.4rem 0.4rem;
       border-radius: 9999px;
-      background: rgba(2, 6, 23, 0.65);
+      background: rgba(2, 6, 23, 0.68);
       border: 1px solid rgba(255, 255, 255, 0.18);
-      color: #fff;
-      font-size: 12px;
-      font-weight: 700;
+      color: #fff; font-size: 12px; font-weight: 700;
       backdrop-filter: blur(10px);
-      transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease;
+      transition: transform 0.14s ease, background 0.14s ease;
     }
-    .hud-pill:hover { background: rgba(14, 165, 233, 0.28); border-color: rgba(56, 189, 248, 0.65); }
-    .hud-pill:active { transform: scale(0.95); }
+    .hud-pill:hover { background: rgba(14, 165, 233, 0.3); }
     .hud-pill.active { background: #0284c7; border-color: #7dd3fc; }
 
     .hud-circle {
-      width: 30px;
-      height: 30px;
-      border-radius: 9999px;
-      background: #ffffff;
-      color: #0f172a;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 13px;
-      flex-shrink: 0;
+      width: 28px; height: 28px; border-radius: 9999px;
+      background: #ffffff; color: #0f172a;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; flex-shrink: 0;
     }
 
-    .live-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 9999px;
-      background: #f43f5e;
-      box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.8);
-      animation: pulseDot 1.4s infinite;
-    }
-    @keyframes pulseDot {
-      0% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.8); }
-      70% { box-shadow: 0 0 0 8px rgba(244, 63, 94, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0); }
-    }
-
-    #stageContainer:fullscreen,
-    #stageContainer:-webkit-full-screen {
-      width: 100vw;
-      height: 100vh;
-      max-height: 100vh;
-      border-radius: 0;
+    #liveStageContainer:fullscreen,
+    #liveStageContainer:-webkit-full-screen {
+      width: 100vw; height: 100vh; max-height: 100vh; border-radius: 0;
     }
   </style>
 </head>
-<body class="p-3 md:p-6">
-  <div class="max-w-6xl mx-auto space-y-4">
-    <!-- Top Mode Bar -->
-    <div class="hud-glass rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 to-violet-600 flex items-center justify-center font-bold text-white">
-          <i class="fa-solid fa-tower-broadcast"></i>
-        </div>
-        <div>
-          <h1 class="font-amiri text-xl font-bold text-white leading-tight">استوديو بث العرّاب الاحترافي</h1>
-          <p class="text-xs text-cyan-200/80">انقر على الشاشة لإظهار/إخفاء الأدوات • التعليقات تظهر مباشرة فوق البث</p>
-        </div>
-      </div>
+<body>
 
-      <div class="flex flex-wrap items-center gap-2">
-        <select id="roleSwitcher" onchange="switchRole(this.value)" class="bg-slate-950/80 border border-cyan-400/35 rounded-xl px-3 py-1.5 text-xs font-bold text-white">
-          <option value="teacher">وضع المدرس (العرّاب)</option>
-          <option value="student">وضع الطالب</option>
-        </select>
-        <button type="button" onclick="toggleHudVisibility()" class="px-3 py-1.5 rounded-xl bg-cyan-500/20 border border-cyan-300/40 text-xs font-bold text-cyan-100">
-          <i class="fa-solid fa-sliders ml-1"></i>إظهار/إخفاء الأدوات
-        </button>
-        <button type="button" onclick="toggleOverlayChat()" class="px-3 py-1.5 rounded-xl bg-violet-500/20 border border-violet-300/40 text-xs font-bold text-violet-100">
-          <i class="fa-solid fa-comments ml-1"></i>تعليقات الفيديو
-        </button>
-      </div>
+  <div class="sci-grid"></div>
+  <div class="sky-bg" id="skyBg">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+  </div>
+
+  <div id="toast" class="fixed bottom-6 left-6 z-50 hidden">
+    <div class="magic-glass px-5 py-3.5 rounded-2xl flex items-center gap-3 border-cyan-300/70 shadow-2xl">
+      <i class="fa-solid fa-satellite-dish text-cyan-300 text-xl"></i>
+      <span id="toastMsg" class="font-bold text-sm text-white"></span>
     </div>
+  </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-      <!-- Stage -->
-      <div class="lg:col-span-2">
-        <div id="stageContainer" onclick="handleStageTap(event)" class="relative rounded-3xl overflow-hidden bg-black border border-cyan-400/35 shadow-2xl aspect-[9/15] sm:aspect-[4/5] max-h-[82vh] mx-auto w-full select-none cursor-pointer">
-          <!-- Video / Screen Stream -->
-          <video id="liveVideo" autoplay playsinline muted class="hidden absolute inset-0 w-full h-full object-cover z-0"></video>
-
-          <!-- Shared Image Overlay -->
-          <div id="sharedImageLayer" class="hidden absolute inset-3 z-10 rounded-2xl bg-slate-950/90 border border-cyan-300/40 flex items-center justify-center p-3">
-            <img id="sharedImageEl" src="" alt="صورة الشرح" class="max-w-full max-h-full object-contain rounded-xl">
-            <button type="button" id="closeSharedImageBtn" onclick="event.stopPropagation(); clearSharedImage();" class="hidden absolute top-3 left-3 px-3 py-1.5 rounded-full bg-rose-600 text-white text-xs font-bold">
-              <i class="fa-solid fa-xmark ml-1"></i>إخفاء الصورة
-            </button>
-          </div>
-
-          <!-- Idle Placeholder -->
-          <div id="idlePlaceholder" class="relative z-10 h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-b from-slate-900/90 via-slate-950/90 to-black">
-            <div class="w-16 h-16 rounded-2xl bg-cyan-500/15 border border-cyan-300/35 flex items-center justify-center text-cyan-300 text-2xl mb-3">
-              <i class="fa-solid fa-video"></i>
-            </div>
-            <h2 id="stageTitleText" class="font-amiri text-2xl font-bold text-white">المراجعة المباشرة: البلاغة والنحو</h2>
-            <p id="stageSubText" class="text-xs text-cyan-200/80 mt-1">اضغط «بدء البث» لفتح الكاميرا أو «عرض اسكرين» لمشاركة الشاشة</p>
-          </div>
-
-          <!-- Top HUD -->
-          <div id="topHud" class="hud-fade absolute top-0 inset-x-0 z-20 p-4 flex items-center justify-between bg-gradient-to-b from-black/75 to-transparent" onclick="event.stopPropagation()">
-            <div class="flex items-center gap-2.5">
-              <img src="https://images.unsplash.com/photo-1568602471122-7832951cc4c5?w=120&q=80" alt="host" class="w-10 h-10 rounded-full object-cover border-2 border-cyan-300">
-              <div>
-                <div class="text-sm font-extrabold text-white flex items-center gap-2">
-                  <span>أ. العرّاب</span>
-                  <span id="livePill" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-slate-800/90 text-[10px] text-slate-200">
-                    <span id="liveDot" class="live-dot opacity-40"></span>
-                    <span id="liveStatusLabel">متوقف</span>
-                  </span>
-                </div>
-                <div id="sourceModeBadge" class="text-[11px] text-cyan-200">الوضع: جاهز</div>
-              </div>
-            </div>
-
-            <div class="relative flex items-center gap-2">
-              <button type="button" onclick="toggleViewersPopover()" class="px-2.5 py-1 rounded-full bg-black/60 hover:bg-black/80 border border-white/20 text-[11px] font-bold text-white flex items-center gap-1.5" title="عرض الطلاب المتصلين">
-                <i class="fa-solid fa-users text-cyan-300"></i>
-                <span id="viewerCount">0</span>
-                <span class="text-cyan-200/80 hidden sm:inline">طالب</span>
-              </button>
-
-              <button type="button" onclick="toggleFullscreen()" id="fullscreenBtn" class="w-8 h-8 rounded-full bg-black/60 hover:bg-cyan-500/30 border border-white/20 text-white flex items-center justify-center text-xs" title="تكبير الشاشة">
-                <i id="fullscreenIcon" class="fa-solid fa-expand"></i>
-              </button>
-
-              <button type="button" onclick="toggleHudVisibility()" class="w-8 h-8 rounded-full bg-black/60 border border-white/20 text-white flex items-center justify-center text-xs" title="إخفاء الواجهة">
-                <i class="fa-solid fa-eye-slash"></i>
-              </button>
-
-              <!-- Viewers Popover -->
-              <div id="viewersPopover" class="hidden absolute top-11 left-0 w-60 hud-glass rounded-2xl p-3 z-30 shadow-2xl text-xs">
-                <div class="flex items-center justify-between border-b border-white/15 pb-2 mb-2">
-                  <span class="font-extrabold text-cyan-300">الطلاب في البث (<span id="popoverCount">0</span>)</span>
-                  <button type="button" onclick="toggleViewersPopover(false)" class="text-white/70 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
-                </div>
-                <div id="viewersList" class="space-y-1.5 max-h-44 overflow-y-auto"></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Floating Auto-Hide Controls (Teacher) -->
-          <div id="teacherHudControls" class="hud-fade absolute right-3 top-24 z-20 flex flex-col gap-2" onclick="event.stopPropagation()">
-            <button type="button" onclick="toggleFlash()" id="flashBtn" class="hud-pill">
-              <span class="hud-circle"><i class="fa-solid fa-bolt-lightning"></i></span>
-              <span id="flashText">الفلاش</span>
-            </button>
-            <button type="button" onclick="flipCamera()" class="hud-pill">
-              <span class="hud-circle"><i class="fa-solid fa-camera-rotate"></i></span>
-              <span>تدوير</span>
-            </button>
-            <button type="button" onclick="toggleScreenShare()" id="screenBtn" class="hud-pill">
-              <span class="hud-circle"><i class="fa-solid fa-display"></i></span>
-              <span id="screenText">عرض اسكرين</span>
-            </button>
-            <label class="hud-pill cursor-pointer">
-              <span class="hud-circle"><i class="fa-regular fa-image"></i></span>
-              <span>عرض صورة</span>
-              <input type="file" accept="image/*" class="hidden" onchange="handleImageShare(event)">
-            </label>
-            <button type="button" onclick="toggleMic()" id="micBtn" class="hud-pill">
-              <span class="hud-circle"><i class="fa-solid fa-microphone"></i></span>
-              <span id="micText">الميكروفون</span>
-            </button>
-            <button type="button" onclick="editBroadcastTitle()" class="hud-pill">
-              <span class="hud-circle"><i class="fa-solid fa-pen"></i></span>
-              <span>وصف البث</span>
-            </button>
-          </div>
-
-          <!-- Floating Live Comments Overlay ON TOP OF VIDEO -->
-          <div id="overlayCommentsLayer" class="absolute bottom-24 right-3 left-3 sm:left-auto sm:w-[72%] z-20 pointer-events-none flex flex-col gap-1.5 max-h-48 overflow-hidden justify-end">
-            <div id="overlayCommentsFeed" class="flex flex-col gap-1.5"></div>
-          </div>
-
-          <!-- Bottom HUD -->
-          <div id="bottomHud" class="hud-fade absolute bottom-0 inset-x-0 z-20 p-3.5 bg-gradient-to-t from-black/90 via-black/65 to-transparent space-y-2.5" onclick="event.stopPropagation()">
-            <form id="overlayChatForm" class="flex items-center gap-2">
-              <input id="overlayChatInput" type="text" required placeholder="اكتب تعليقاً أو ردّ على الطلاب..." class="flex-1 bg-black/60 border border-white/20 rounded-full px-4 py-2 text-xs text-white placeholder-white/60 focus:outline-none focus:border-cyan-300">
-              <button type="submit" class="w-9 h-9 rounded-full bg-cyan-500 hover:bg-cyan-400 text-slate-950 flex items-center justify-center font-bold">
-                <i class="fa-solid fa-paper-plane text-xs"></i>
-              </button>
-            </form>
-
-            <div id="teacherActionRow" class="flex gap-2">
-              <button type="button" id="startLiveBtn" onclick="startCamera()" class="flex-1 py-2.5 rounded-xl bg-[#1877f2] hover:bg-[#166fe5] text-white font-extrabold text-sm">
-                بدء البث المباشر
-              </button>
-              <button type="button" id="stopLiveBtn" onclick="stopStream()" class="hidden flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-extrabold text-sm">
-                إنهاء البث
-              </button>
-            </div>
-          </div>
+  <!-- LOGIN SCREEN -->
+  <div id="loginScreen" class="relative z-10 min-h-screen flex items-center justify-center p-4">
+    <div class="magic-glass w-full max-w-md rounded-3xl p-8 relative overflow-hidden">
+      <div class="text-center mb-8">
+        <div class="w-20 h-20 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-cyan-400 via-blue-600 to-violet-600 flex items-center justify-center shadow-lg border border-cyan-200/50">
+          <i class="fa-solid fa-atom text-4xl text-white"></i>
         </div>
+        <h1 class="font-amiri text-4xl font-bold text-white tracking-wide">منصة العرّاب</h1>
+        <p class="text-cyan-200 text-sm mt-1">بوابة الخيال العلمي للغة العربية والبيان</p>
       </div>
 
-      <!-- Full Comment Log & Active Students Panel -->
-      <div class="hud-glass rounded-3xl p-4 flex flex-col h-[560px]">
-        <div class="flex items-center justify-between border-b border-white/15 pb-3 mb-3">
-          <h2 class="font-bold text-sm text-white"><i class="fa-solid fa-comments text-cyan-300 ml-1.5"></i>سجل التعليقات الكامل</h2>
-          <span id="commentCountBadge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-200 font-bold">0</span>
+      <form id="loginForm" class="space-y-5">
+        <div>
+          <label class="block text-cyan-100 text-sm font-bold mb-2">اسم المستخدم (الكود)</label>
+          <div class="relative">
+            <i class="fa-solid fa-user-astronaut absolute right-4 top-3.5 text-cyan-300"></i>
+            <input type="text" id="loginUsername" required placeholder="أدخل اسم المستخدم..."
+              class="w-full bg-slate-950/75 border border-cyan-400/35 rounded-xl py-3 pr-11 pl-4 text-white placeholder-cyan-300/45 focus:outline-none focus:border-cyan-300">
+          </div>
         </div>
-        <div id="sideChatFeed" class="flex-1 overflow-y-auto space-y-2 text-xs pr-1"></div>
-        <div class="mt-3 pt-3 border-t border-white/15 flex items-center justify-between text-[11px] text-cyan-200/80">
-          <span id="sideViewerSummary">المتصلون الآن: 0 طالب</span>
-          <button type="button" onclick="seedSampleComment()" class="text-cyan-300 hover:underline font-bold">تجربة تعليق طالب</button>
+
+        <div>
+          <label class="block text-cyan-100 text-sm font-bold mb-2">كلمة المرور</label>
+          <div class="relative">
+            <i class="fa-solid fa-shield-halved absolute right-4 top-3.5 text-cyan-300"></i>
+            <input type="password" id="loginPassword" required placeholder="••••••••"
+              class="w-full bg-slate-950/75 border border-cyan-400/35 rounded-xl py-3 pr-11 pl-4 text-white placeholder-cyan-300/45 focus:outline-none focus:border-cyan-300">
+          </div>
+        </div>
+
+        <p id="loginError" class="text-rose-300 text-xs font-bold hidden text-center bg-rose-950/60 py-2 rounded-lg border border-rose-400/30">
+          بيانات الدخول غير صحيحة! تأكد من اسم المستخدم وكلمة المرور.
+        </p>
+
+        <button type="submit" class="magic-btn w-full py-3.5 rounded-xl font-extrabold text-white text-lg flex items-center justify-center gap-2">
+          <span>تفعيل بوابة العرّاب</span>
+          <i class="fa-solid fa-rocket"></i>
+        </button>
+      </form>
+
+      <div class="mt-6 pt-5 border-t border-cyan-400/20 text-xs text-cyan-200 space-y-2">
+        <p class="font-bold text-center text-cyan-100">بيانات تجريبية سريعة (اضغط للتعبئة):</p>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="fillDemo('admin', '1234')" class="bg-slate-950/70 hover:bg-cyan-900/40 border border-cyan-400/35 rounded-xl p-2.5 text-right">
+            <div class="font-bold text-amber-300"><i class="fa-solid fa-crown ml-1"></i>المدرس (العرّاب)</div>
+            <div class="text-[11px] opacity-80">User: admin | Pass: 1234</div>
+          </button>
+          <button type="button" onclick="fillDemo('ahmed', '1234')" class="bg-slate-950/70 hover:bg-cyan-900/40 border border-cyan-400/35 rounded-xl p-2.5 text-right">
+            <div class="font-bold text-cyan-300"><i class="fa-solid fa-graduation-cap ml-1"></i>حساب طالب</div>
+            <div class="text-[11px] opacity-80">User: ahmed | Pass: 1234</div>
+          </button>
         </div>
       </div>
     </div>
   </div>
 
+  <!-- MAIN APP -->
+  <div id="mainApp" class="relative z-10 hidden min-h-screen flex flex-col lg:flex-row">
+    <div id="mobileDrawerBackdrop" onclick="toggleMobileDrawer(false)" class="fixed inset-0 z-30 bg-slate-950/80 hidden lg:hidden"></div>
+
+    <!-- SIDEBAR -->
+    <aside id="sidebarAside" class="fixed inset-y-0 right-0 h-dvh w-72 max-w-[85vw] translate-x-full lg:translate-x-0 lg:static lg:w-72 bg-[#071126] lg:sticky lg:top-0 lg:h-screen overflow-y-auto overscroll-contain flex flex-col justify-between border-l border-cyan-400/35 z-40">
+      <div>
+        <div class="p-4 flex items-center justify-between border-b border-cyan-400/20 sticky top-0 bg-[#071126] z-10">
+          <div class="flex items-center gap-2.5">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 to-violet-600 flex items-center justify-center shadow-md">
+              <i class="fa-solid fa-atom text-lg text-white"></i>
+            </div>
+            <div>
+              <h2 class="font-amiri text-xl font-bold text-white leading-none">العرّاب</h2>
+              <span class="text-[11px] text-cyan-300">محطة البيان الفضائية</span>
+            </div>
+          </div>
+          <button type="button" onclick="toggleMobileDrawer(false)" class="lg:hidden w-9 h-9 rounded-xl bg-rose-500/20 text-rose-200 border border-rose-400/35 flex items-center justify-center text-lg" aria-label="إغلاق القائمة">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <div class="p-3.5 mx-3 mt-3 rounded-2xl bg-slate-950/75 border border-cyan-400/25 flex items-center gap-3">
+          <img id="sidebarAvatar" src="" alt="avatar" class="w-11 h-11 rounded-full object-cover border-2 border-cyan-300 shrink-0">
+          <div class="overflow-hidden">
+            <h3 id="sidebarName" class="font-bold text-xs text-white truncate"></h3>
+            <span id="sidebarRoleBadge" class="inline-block text-[10px] px-2 py-0.5 rounded-full bg-cyan-400/20 text-cyan-200 border border-cyan-300/35 mt-0.5"></span>
+          </div>
+        </div>
+
+        <nav id="navLinks" class="p-3 space-y-1">
+          <button type="button" onclick="switchSection('dashboard')" data-sec="dashboard" class="nav-item active w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-cyan-100 hover:bg-cyan-400/15 font-bold text-xs"><i class="fa-solid fa-orbit w-5 text-cyan-300"></i><span>الرئيسية وساحة العرّاب</span></button>
+          <button type="button" onclick="switchSection('videos')" data-sec="videos" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-cyan-100 hover:bg-cyan-400/15 font-bold text-xs"><i class="fa-solid fa-circle-play w-5 text-cyan-300"></i><span>الفيديوهات والدروس</span></button>
+          <button type="button" onclick="switchSection('writtenLessons')" data-sec="writtenLessons" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-cyan-100 hover:bg-cyan-400/15 font-bold text-xs"><i class="fa-solid fa-file-lines w-5 text-emerald-300"></i><span>الدروس المكتوبة</span></button>
+          <button type="button" onclick="switchSection('images')" data-sec="images" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-cyan-100 hover:bg-cyan-400/15 font-bold text-xs"><i class="fa-solid fa-images w-5 text-cyan-300"></i><span>صور العرّاب</span></button>
+          <button type="button" onclick="switchSection('revisions')" data-sec="revisions" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-cyan-100 hover:bg-cyan-400/15 font-bold text-xs"><i class="fa-solid fa-book-open-reader w-5 text-cyan-300"></i><span>المراجعات والملخصات</span></button>
+          <button type="button" onclick="switchSection('exams')" data-sec="exams" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-cyan-100 hover:bg-cyan-400/15 font-bold text-xs"><i class="fa-solid fa-file-signature w-5 text-cyan-300"></i><span>الاختبارات المسندة والتفاعلية</span></button>
+          <button type="button" onclick="switchSection('homework')" data-sec="homework" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-cyan-100 hover:bg-cyan-400/15 font-bold text-xs"><i class="fa-solid fa-pen-to-square w-5 text-cyan-300"></i><span>الفروض والواجبات</span></button>
+          <button type="button" onclick="switchSection('ratings')" data-sec="ratings" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-cyan-100 hover:bg-cyan-400/15 font-bold text-xs"><i class="fa-solid fa-star w-5 text-amber-300"></i><span>تقييمات الطلبة ولوحة الشرف</span></button>
+          <button type="button" onclick="switchSection('live')" data-sec="live" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-cyan-100 hover:bg-cyan-400/15 font-bold text-xs">
+            <div class="flex items-center gap-3"><i class="fa-solid fa-tower-broadcast w-5 text-rose-400"></i><span>البث المباشر</span></div>
+            <span class="px-2 py-0.5 text-[10px] rounded-full bg-rose-500 text-white live-pulse">مباشر</span>
+          </button>
+          <button type="button" id="navManageStudents" onclick="switchSection('studentsAdmin')" data-sec="studentsAdmin" class="nav-item hidden w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-amber-200 hover:bg-amber-400/15 font-bold text-xs border border-amber-400/30 mt-1.5">
+            <div class="flex items-center gap-3"><i class="fa-solid fa-users-gear w-5 text-amber-300"></i><span>إدارة الطلاب والباقات</span></div>
+            <span id="pendingRequestsBadge" class="hidden px-2 py-0.5 text-[10px] rounded-full bg-amber-400 text-slate-950 font-extrabold">0</span>
+          </button>
+          <button type="button" onclick="switchSection('profile')" data-sec="profile" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-cyan-100 hover:bg-cyan-400/15 font-bold text-xs"><i class="fa-solid fa-id-card w-5 text-cyan-300"></i><span>الصفحة الشخصية وكلمة المرور</span></button>
+        </nav>
+      </div>
+
+      <div class="p-3.5 border-t border-cyan-400/20 space-y-2 pb-6" id="sidebarFooter">
+        <div class="bg-slate-950/80 border border-cyan-400/25 rounded-xl p-2.5 space-y-1.5">
+          <div class="flex items-center justify-between text-xs font-bold text-cyan-200">
+            <span><i class="fa-solid fa-wave-square text-cyan-300 ml-1"></i>مؤثر النقر</span>
+            <button type="button" onclick="previewSound()" class="text-[11px] px-2 py-0.5 rounded bg-cyan-500/30 text-white hover:bg-cyan-500/50">معاينة</button>
+          </div>
+          <select id="soundPresetSelect" onchange="changeSoundPreset(this.value)" class="w-full bg-slate-950 border border-cyan-400/35 rounded-lg px-2 py-1.5 text-xs text-white">
+            <option value="chime">رنين سحري (مثالي)</option>
+            <option value="soft">نقرة ناعمة هادئة</option>
+            <option value="oud">وتر عربي خفيف</option>
+            <option value="mute">كتم الصوت</option>
+          </select>
+        </div>
+        <button type="button" onclick="logout()" class="w-full py-2.5 px-3 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/40 text-xs font-bold text-rose-200 flex items-center justify-center gap-2">
+          <i class="fa-solid fa-right-from-bracket"></i><span>تسجيل الخروج</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="flex-1 p-4 md:p-8">
+      <header class="magic-glass rounded-2xl p-4 mb-6 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <button type="button" id="mobileMenuBtn" aria-label="فتح القوائم" class="lg:hidden w-10 h-10 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/35 border border-cyan-300/40 text-cyan-100 flex items-center justify-center text-lg">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div>
+            <h1 id="pageTitle" class="text-xl md:text-2xl font-extrabold text-white">مرحباً بك في مدار العرّاب</h1>
+            <p id="pageSubtitle" class="text-xs md:text-sm text-cyan-200">حيث تتقاطع قواعد اللغة العربية وبلاغتها في فضاء المستقبل</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-amber-400/20 border border-amber-300/40 text-xs font-extrabold text-amber-200">
+            <i class="fa-solid fa-bolt text-amber-300"></i><span id="headerPointsText">0 نقطة</span>
+          </div>
+          <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-violet-500/20 border border-violet-300/35 text-xs font-bold text-violet-100">
+            <i class="fa-solid fa-school text-violet-300"></i><span id="headerGradeText">الصف الثالث الثانوي</span>
+          </div>
+          <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-cyan-400/15 border border-cyan-300/35 text-xs font-bold text-cyan-100">
+            <i class="fa-solid fa-gem text-cyan-300"></i><span id="headerPackageText">الباقة الذهبية</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- 1. DASHBOARD -->
+      <section id="sec-dashboard" class="app-section space-y-7">
+        <div class="magic-glass p-5 md:p-6 rounded-3xl space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-lg md:text-xl font-extrabold text-white flex items-center gap-2"><i class="fa-solid fa-circle-play text-cyan-300"></i>الفيديوهات</h2>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="scrollShelf('homeVideosShelf', 340)" class="w-8 h-8 rounded-xl bg-cyan-500/25 hover:bg-cyan-500/45 text-white flex items-center justify-center"><i class="fa-solid fa-chevron-right text-xs"></i></button>
+              <button type="button" onclick="scrollShelf('homeVideosShelf', -340)" class="w-8 h-8 rounded-xl bg-cyan-500/25 hover:bg-cyan-500/45 text-white flex items-center justify-center"><i class="fa-solid fa-chevron-left text-xs"></i></button>
+              <button type="button" onclick="switchSection('videos')" class="px-3 py-1.5 rounded-xl bg-cyan-500/25 hover:bg-cyan-500/45 text-xs font-bold text-cyan-100">إظهار المزيد</button>
+            </div>
+          </div>
+          <div id="homeVideosShelf" class="shelf-scroll"></div>
+        </div>
+
+        <div class="magic-glass p-5 md:p-6 rounded-3xl space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-lg md:text-xl font-extrabold text-white flex items-center gap-2"><i class="fa-solid fa-layer-group text-violet-300"></i>الدروس</h2>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="scrollShelf('homeLessonsShelf', 340)" class="w-8 h-8 rounded-xl bg-cyan-500/25 hover:bg-cyan-500/45 text-white flex items-center justify-center"><i class="fa-solid fa-chevron-right text-xs"></i></button>
+              <button type="button" onclick="scrollShelf('homeLessonsShelf', -340)" class="w-8 h-8 rounded-xl bg-cyan-500/25 hover:bg-cyan-500/45 text-white flex items-center justify-center"><i class="fa-solid fa-chevron-left text-xs"></i></button>
+              <button type="button" id="toggleMoreLessonsBtn" onclick="toggleHomeLessonsLimit()" class="px-3 py-1.5 rounded-xl bg-violet-500/30 hover:bg-violet-500/50 text-xs font-bold text-violet-100">إظهار المزيد</button>
+            </div>
+          </div>
+          <div id="homeLessonsShelf" class="shelf-scroll"></div>
+        </div>
+
+        <div class="magic-glass p-5 md:p-6 rounded-3xl border-cyan-300/50 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-cyan-400/20 pb-3">
+            <div>
+              <h2 class="text-lg md:text-xl font-extrabold text-cyan-300 flex items-center gap-2"><i class="fa-solid fa-microchip"></i>اختبارات سريعه انتا قد التحدي</h2>
+              <p class="text-xs text-cyan-200">+10 نقاط للصحيح • -5 نقاط للخطأ • 15 ثانية لكل سؤال • 20 ثانية بين الأسئلة</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" id="startQuizBtn" onclick="startQuizSession()" class="magic-btn px-4 py-1.5 rounded-xl text-xs font-extrabold text-white flex items-center gap-1.5"><i class="fa-solid fa-play"></i><span>بدء</span></button>
+              <button type="button" id="pauseQuizBtn" onclick="pauseQuizSession()" class="hidden px-3.5 py-1.5 rounded-xl bg-amber-500/25 hover:bg-amber-500/40 border border-amber-300/40 text-xs font-extrabold text-amber-200 flex items-center gap-1.5"><i class="fa-solid fa-pause"></i><span>إيقاف مؤقت</span></button>
+              <span class="px-3 py-1.5 rounded-xl bg-violet-500/25 border border-violet-300/40 text-xs font-extrabold text-violet-100"><i class="fa-solid fa-rotate ml-1"></i>تجديد بعد: <span id="hourlyRenewCountdown">60:00</span></span>
+              <span class="px-3 py-1.5 rounded-xl bg-rose-500/20 border border-rose-300/40 text-xs font-extrabold text-rose-200"><i class="fa-solid fa-stopwatch ml-1"></i><span id="quickQuizTimer">15</span>ث</span>
+              <span class="px-3 py-1.5 rounded-xl bg-cyan-500/20 border border-cyan-300/40 text-xs font-extrabold text-cyan-200">الدقة: <span id="quickQuizAccuracy">0%</span></span>
+              <span class="px-3 py-1.5 rounded-xl bg-amber-400/20 border border-amber-300/40 text-xs font-extrabold text-amber-200">نقاطك: <span id="quickQuizPoints">0</span></span>
+              <span class="px-3 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-300/40 text-xs font-extrabold text-emerald-200">المتتالية: <span id="quickQuizStreak">0</span></span>
+            </div>
+          </div>
+          <div id="quickQuizBox" class="bg-slate-950/75 border border-cyan-400/25 rounded-2xl p-5 space-y-4"></div>
+        </div>
+
+        <div class="magic-glass p-5 md:p-6 rounded-3xl space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-lg md:text-xl font-extrabold text-white flex items-center gap-2"><i class="fa-solid fa-file-lines text-emerald-300"></i>الدروس المكتوبة للمذاكرة</h2>
+            <button type="button" onclick="switchSection('writtenLessons')" class="px-3 py-1.5 rounded-xl bg-emerald-500/25 hover:bg-emerald-500/45 text-xs font-bold text-emerald-100">إظهار المزيد</button>
+          </div>
+          <div id="homeWrittenLessonsShelf" class="shelf-scroll"></div>
+        </div>
+
+        <div class="magic-glass p-5 md:p-6 rounded-3xl space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-lg md:text-xl font-extrabold text-white flex items-center gap-2"><i class="fa-solid fa-images text-violet-300"></i>صور العرّاب</h2>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="scrollShelf('homeImagesShelf', 320)" class="w-8 h-8 rounded-xl bg-cyan-500/25 hover:bg-cyan-500/45 text-white flex items-center justify-center"><i class="fa-solid fa-chevron-right text-xs"></i></button>
+              <button type="button" onclick="scrollShelf('homeImagesShelf', -320)" class="w-8 h-8 rounded-xl bg-cyan-500/25 hover:bg-cyan-500/45 text-white flex items-center justify-center"><i class="fa-solid fa-chevron-left text-xs"></i></button>
+              <button type="button" onclick="switchSection('images')" class="px-3 py-1.5 rounded-xl bg-cyan-500/25 hover:bg-cyan-500/45 text-xs font-bold text-cyan-100">إظهار المزيد</button>
+            </div>
+          </div>
+          <div id="homeImagesShelf" class="shelf-scroll"></div>
+        </div>
+
+        <div class="magic-glass p-5 md:p-6 rounded-3xl space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-lg md:text-xl font-extrabold text-white flex items-center gap-2"><i class="fa-solid fa-book-open-reader text-cyan-300"></i>المراجعات والملخصات</h2>
+            <button type="button" onclick="switchSection('revisions')" class="px-3 py-1.5 rounded-xl bg-cyan-500/25 hover:bg-cyan-500/45 text-xs font-bold text-cyan-100">إظهار المزيد</button>
+          </div>
+          <div id="homeRevisionsShelf" class="shelf-scroll"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="magic-glass p-6 rounded-3xl space-y-3">
+            <div class="flex items-center justify-between border-b border-cyan-400/20 pb-3">
+              <h3 class="font-bold text-amber-300 text-base"><i class="fa-solid fa-trophy ml-2"></i>تقييمات الطلبة ولوحة التحدي</h3>
+              <button type="button" onclick="switchSection('ratings')" class="text-xs text-cyan-300 hover:underline">عرض الكل</button>
+            </div>
+            <div id="homeLeaderboardBox" class="space-y-2.5 text-xs"></div>
+          </div>
+
+          <div class="magic-glass p-6 rounded-3xl space-y-3">
+            <div class="flex items-center justify-between border-b border-cyan-400/20 pb-3">
+              <h3 class="font-bold text-emerald-300 text-base"><i class="fa-solid fa-pen-to-square ml-2"></i>نتيجة الواجبات</h3>
+              <button type="button" onclick="switchSection('homework')" class="text-xs text-cyan-300 hover:underline">عرض الكل</button>
+            </div>
+            <div id="homeHomeworkBox" class="space-y-2.5 text-xs"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. VIDEOS -->
+      <section id="sec-videos" class="app-section hidden space-y-6">
+        <div id="teacherVideoFormBox" class="magic-glass p-6 rounded-2xl hidden border-amber-300/40">
+          <h3 class="font-bold text-lg text-amber-300 mb-4 flex items-center gap-2"><i class="fa-solid fa-cloud-arrow-up"></i> إضافة فيديو جديد</h3>
+          <form id="addVideoForm" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div><label class="block text-xs font-bold text-cyan-200 mb-1">عنوان الفيديو</label><input type="text" id="vidTitle" required placeholder="مثال: شرح أسلوب الاستثناء" class="w-full bg-slate-950/70 border border-cyan-400/30 rounded-xl p-2.5 text-sm text-white"></div>
+            <div><label class="block text-xs font-bold text-cyan-200 mb-1">الصف الدراسي المستهدف</label><select id="vidGrade" class="grade-select w-full bg-slate-950/85 border border-cyan-400/30 rounded-xl p-2.5 text-sm text-white"></select></div>
+            <div><label class="block text-xs font-bold text-cyan-200 mb-1">نوع النشر</label><select id="vidType" onchange="toggleSeriesInput()" class="w-full bg-slate-950/85 border border-cyan-400/30 rounded-xl p-2.5 text-sm text-white"><option value="series">ضمن سلسلة دروس</option><option value="general">فيديو عام</option></select></div>
+            <div id="seriesSelectGroup"><label class="block text-xs font-bold text-cyan-200 mb-1">اسم السلسلة</label><input type="text" id="vidSeries" placeholder="مثال: سلسلة النحو الشامل" class="w-full bg-slate-950/70 border border-cyan-400/30 rounded-xl p-2.5 text-sm text-white"></div>
+            <div><label class="block text-xs font-bold text-cyan-200 mb-1">رابط يوتيوب أو MP4</label><input type="text" id="vidUrl" placeholder="https://youtu.be/... أو .mp4" class="w-full bg-slate-950/70 border border-cyan-400/30 rounded-xl p-2.5 text-sm text-white"></div>
+            <div><label class="block text-xs font-bold text-cyan-200 mb-1">أو رفع ملف MP4</label><input type="file" id="vidFileInput" accept="video/mp4,video/webm,video/*" class="w-full bg-slate-950/70 border border-cyan-400/30 rounded-xl p-2 text-xs text-cyan-200"></div>
+            <div class="md:col-span-2 lg:col-span-3"><label class="block text-xs font-bold text-cyan-200 mb-1">وصف مختصر</label><input type="text" id="vidDesc" required placeholder="محاور الدرس..." class="w-full bg-slate-950/70 border border-cyan-400/30 rounded-xl p-2.5 text-sm text-white"></div>
+            <div class="md:col-span-2 lg:col-span-3 flex justify-end"><button type="submit" class="magic-btn px-6 py-2.5 rounded-xl font-bold text-sm text-white">نشر الفيديو</button></div>
+          </form>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="filterVideos('all', this)" class="vid-filter-btn active px-4 py-2 rounded-xl text-xs font-bold bg-cyan-500 text-slate-950">الكل</button>
+            <button type="button" onclick="filterVideos('series', this)" class="vid-filter-btn px-4 py-2 rounded-xl text-xs font-bold magic-glass text-cyan-100">سلاسل الدروس</button>
+            <button type="button" onclick="filterVideos('general', this)" class="vid-filter-btn px-4 py-2 rounded-xl text-xs font-bold magic-glass text-cyan-100">فيديوهات عامة</button>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <select id="vidGradeFilter" onchange="renderVideos()" class="hidden bg-slate-950/80 border border-cyan-400/30 rounded-xl px-3 py-2 text-xs text-cyan-100"></select>
+            <select id="seriesFilterDropdown" onchange="renderVideos()" class="bg-slate-950/80 border border-cyan-400/30 rounded-xl px-3 py-2 text-xs text-cyan-100"><option value="all">جميع السلاسل</option></select>
+          </div>
+        </div>
+        <div id="videosContainer" class="space-y-8"></div>
+      </section>
+
+      <!-- 2B. WRITTEN LESSONS -->
+      <section id="sec-writtenLessons" class="app-section hidden space-y-6">
+        <div id="teacherWrittenLessonFormBox" class="magic-glass p-6 rounded-2xl hidden border-emerald-300/40">
+          <h3 class="font-bold text-lg text-emerald-300 mb-4 flex items-center gap-2"><i class="fa-solid fa-file-pen"></i> كتابة درس جديد للمذاكرة</h3>
+          <form id="addWrittenLessonForm" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <input type="text" id="wlTitle" required placeholder="عنوان الدرس المكتوب" class="bg-slate-950/70 border border-cyan-400/30 rounded-xl p-2.5 text-sm text-white">
+            <select id="wlBranch" class="bg-slate-950/85 border border-cyan-400/30 rounded-xl p-2.5 text-sm text-white">
+              <option value="النحو">النحو</option><option value="البلاغة">البلاغة</option><option value="الأدب">الأدب</option><option value="النصوص">النصوص</option><option value="القراءة">القراءة</option>
+            </select>
+            <select id="wlGrade" class="grade-select bg-slate-950/85 border border-cyan-400/30 rounded-xl p-2.5 text-sm text-white"></select>
+            <textarea id="wlContent" required rows="6" placeholder="اكتب شرح الدرس بالتفصيل والأمثلة للمذاكرة..." class="md:col-span-3 bg-slate-950/75 border border-cyan-400/30 rounded-xl p-3.5 text-sm text-white leading-relaxed"></textarea>
+            <div class="md:col-span-3 flex justify-end"><button type="submit" class="magic-btn px-6 py-2.5 rounded-xl font-bold text-sm text-white">نشر الدرس المكتوب</button></div>
+          </form>
+        </div>
+        <div id="writtenLessonsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+      </section>
+
+      <!-- 3. IMAGES -->
+      <section id="sec-images" class="app-section hidden space-y-6">
+        <div id="teacherImageFormBox" class="magic-glass p-6 rounded-2xl hidden border-amber-300/40">
+          <h3 class="font-bold text-lg text-amber-300 mb-4"><i class="fa-solid fa-image ml-1"></i> نشر صورة في قسم صور العرّاب</h3>
+          <form id="addImageForm" class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <input type="text" id="imgTitle" required placeholder="عنوان الصورة / المحاضرة" class="bg-slate-950/70 border border-cyan-400/30 rounded-xl p-2.5 text-sm text-white">
+            <select id="imgBranch" class="bg-slate-950/85 border border-cyan-400/30 rounded-xl p-2.5 text-sm text-white"><option value="النحو">النحو</option><option value="البلاغة">البلاغة</option><option value="الأدب">الأدب</option><option value="النصوص">النصوص</option></select>
+            <select id="imgGrade" class="grade-select bg-slate-950/85 border border-cyan-400/30 rounded-xl p-2.5 text-sm text-white"></select>
+            <input type="file" id="imgFileInput" accept="image/*" class="bg-slate-950/70 border border-cyan-400/30 rounded-xl p-2 text-xs text-cyan-200">
+            <div class="md:col-span-4 flex justify-end"><button type="submit" class="magic-btn px-6 py-2.5 rounded-xl font-bold text-sm text-white">نشر الصورة</button></div>
+          </form>
+        </div>
+        <div id="imagesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </section>
+
+      <!-- 4. REVISIONS -->
+      <section id="sec-revisions" class="app-section hidden space-y-6">
+        <div id="teacherRevisionFormBox" class="magic-glass p-6 rounded-2xl hidden border-amber-300/40">
+          <h3 class="font-bold text-lg text-amber-300 mb-4"><i class="fa-solid fa-book-sparkles ml-1"></i> إضافة مراجعة</h3>
+          <form id="addRevisionForm" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <input type="text" id="revTitle" required placeholder="عنوان المراجعة" class="bg-slate-950/70 border border-cyan-400/30 rounded-xl p-2.5 text-sm text-white">
+            <input type="text" id="revTag" required placeholder="التصنيف" class="bg-slate-950/70 border border-cyan-400/30 rounded-xl p-2.5 text-sm text-white">
+            <select id="revGrade" class="grade-select bg-slate-950/85 border border-cyan-400/30 rounded-xl p-2.5 text-sm text-white"></select>
+            <textarea id="revContent" required rows="3" placeholder="ملخص المراجعة..." class="md:col-span-3 bg-slate-950/70 border border-cyan-400/30 rounded-xl p-3 text-sm text-white"></textarea>
+            <div class="md:col-span-3 flex justify-end"><button type="submit" class="magic-btn px-6 py-2.5 rounded-xl font-bold text-sm text-white">نشر المراجعة</button></div>
+          </form>
+        </div>
+        <div id="revisionsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+      </section>
+
+      <!-- 5. EXAMS -->
+      <section id="sec-exams" class="app-section hidden space-y-8">
+        <div id="teacherAssignedTestFormBox" class="magic-glass p-6 rounded-2xl hidden border-amber-300/40 space-y-4">
+          <h3 class="font-bold text-lg text-amber-300 flex items-center gap-2"><i class="fa-solid fa-clipboard-check"></i> إسناد اختبار جديد للطلاب (تقييم من 0 إلى 10)</h3>
+          <form id="addAssignedTestForm" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <input type="text" id="assignTitle" required placeholder="عنوان الاختبار المسند" class="bg-slate-950/70 border border-cyan-400/30 rounded-xl p-2.5 text-sm text-white">
+            <select id="assignGrade" class="grade-select bg-slate-950/85 border border-cyan-400/30 rounded-xl p-2.5 text-sm text-white"></select>
+            <select id="assignStudentId" class="bg-slate-950/85 border border-cyan-400/30 rounded-xl p-2.5 text-sm text-white"></select>
+            <textarea id="assignQuestions" required rows="3" placeholder="اكتب الأسئلة المطلوب إجابتها من الطالب..." class="md:col-span-3 bg-slate-950/70 border border-cyan-400/30 rounded-xl p-3 text-sm text-white"></textarea>
+            <div class="md:col-span-3 flex justify-end"><button type="submit" class="magic-btn px-6 py-2.5 rounded-xl font-bold text-sm text-white">إسناد الاختبار</button></div>
+          </form>
+        </div>
+
+        <div class="space-y-4">
+          <h3 class="text-lg font-extrabold text-amber-300 flex items-center gap-2"><i class="fa-solid fa-user-check"></i> الاختبارات المسندة للطلاب وتصحيح المدرس (0 - 10)</h3>
+          <div id="assignedTestsList" class="space-y-4"></div>
+        </div>
+
+        <div id="teacherExamFormBox" class="magic-glass p-6 rounded-2xl hidden border-amber-300/40">
+          <h3 class="font-bold text-lg text-amber-300 mb-4"><i class="fa-solid fa-file-circle-plus ml-1"></i> إنشاء اختبار إلكتروني اختياري</h3>
+          <form id="addExamForm" class="space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <input type="text" id="examTitle" required placeholder="عنوان الاختبار" class="bg-slate-950/70 border border-cyan-400/30 rounded-xl p-2.5 text-sm text-white">
+              <select id="examGrade" class="grade-select bg-slate-950/85 border border-cyan-400/30 rounded-xl p-2.5 text-sm text-white"></select>
+              <input type="text" id="examQuestion" required placeholder="السؤال" class="bg-slate-950/70 border border-cyan-400/30 rounded-xl p-2.5 text-sm text-white">
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <input type="text" id="examOpt1" required placeholder="الاختيار الأول" class="bg-slate-950/70 border border-cyan-400/30 rounded-xl p-2.5 text-sm text-white">
+              <input type="text" id="examOpt2" required placeholder="الاختيار الثاني" class="bg-slate-950/70 border border-cyan-400/30 rounded-xl p-2.5 text-sm text-white">
+              <input type="text" id="examOpt3" required placeholder="الاختيار الثالث" class="bg-slate-950/70 border border-cyan-400/30 rounded-xl p-2.5 text-sm text-white">
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <div class="flex items-center gap-2"><label class="text-xs font-bold text-cyan-200">الإجابة الصحيحة:</label><select id="examCorrect" class="bg-slate-950/85 border border-cyan-400/30 rounded-xl px-3 py-2 text-xs text-white"><option value="0">الاختيار الأول</option><option value="1">الاختيار الثاني</option><option value="2">الاختيار الثالث</option></select></div>
+              <button type="submit" class="magic-btn px-6 py-2.5 rounded-xl font-bold text-sm text-white">نشر الاختبار</button>
+            </div>
+          </form>
+        </div>
+        <div id="examsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+      </section>
+
+      <!-- 6. HOMEWORK -->
+      <section id="sec-homework" class="app-section hidden space-y-6">
+        <div id="teacherHwFormBox" class="magic-glass p-6 rounded-2xl hidden border-amber-300/40">
+          <h3 class="font-bold text-lg text-amber-300 mb-4"><i class="fa-solid fa-pen-ruler ml-1"></i> إضافة واجب منزلي</h3>
+          <form id="addHwForm" class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <input type="text" id="hwTitle" required placeholder="عنوان الواجب" class="bg-slate-950/70 border border-cyan-400/30 rounded-xl p-2.5 text-sm text-white">
+            <select id="hwGrade" class="grade-select bg-slate-950/85 border border-cyan-400/30 rounded-xl p-2.5 text-sm text-white"></select>
+            <input type="date" id="hwDue" required class="bg-slate-950/70 border border-cyan-400/30 rounded-xl p-2.5 text-sm text-white">
+            <button type="submit" class="magic-btn px-5 py-2.5 rounded-xl font-bold text-sm text-white">إرسال الواجب</button>
+            <textarea id="hwDesc" required rows="2" placeholder="تفاصيل المطلوب..." class="md:col-span-4 bg-slate-950/70 border border-cyan-400/30 rounded-xl p-2.5 text-sm text-white"></textarea>
+          </form>
+        </div>
+        <div id="homeworkList" class="space-y-4"></div>
+      </section>
+
+      <!-- 7. RATINGS -->
+      <section id="sec-ratings" class="app-section hidden space-y-6">
+        <div id="teacherRatingFormBox" class="magic-glass p-6 rounded-2xl hidden border-amber-300/40">
+          <h3 class="font-bold text-lg text-amber-300 mb-4"><i class="fa-solid fa-medal ml-1"></i> إضافة تقييم لطالب</h3>
+          <form id="addRatingForm" class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <select id="ratingStudentSelect" class="bg-slate-950/85 border border-cyan-400/30 rounded-xl p-2.5 text-sm text-white"></select>
+            <input type="number" id="ratingScore" min="1" max="100" required placeholder="الدرجة من 100" class="bg-slate-950/70 border border-cyan-400/30 rounded-xl p-2.5 text-sm text-white">
+            <input type="text" id="ratingNote" required placeholder="ملاحظة العرّاب" class="bg-slate-950/70 border border-cyan-400/30 rounded-xl p-2.5 text-sm text-white">
+            <button type="submit" class="magic-btn px-5 py-2.5 rounded-xl font-bold text-sm text-white">رصد التقييم</button>
+          </form>
+        </div>
+        <div id="ratingsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </section>
+
+      <!-- 8. LIVE STREAM (NATIVE IN-PLATFORM STUDIO WITH AUTO-HIDE HUD, OVERLAY CHAT, SCREEN SHARE, FULLSCREEN & VIEWERS) -->
+      <section id="sec-live" class="app-section hidden space-y-5">
+        <div class="magic-glass rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span id="liveStatusDot" class="w-2.5 h-2.5 rounded-full bg-slate-500"></span>
+            <span id="liveTopStatusText" class="text-sm font-extrabold text-white">البث متوقف حالياً</span>
+            <span id="liveSourceLabel" class="text-xs px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-200 border border-cyan-400/30">الوضع: جاهز</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="toggleHudVisibility()" class="px-3 py-1.5 rounded-xl bg-cyan-500/20 border border-cyan-300/40 text-xs font-bold text-cyan-100">
+              <i class="fa-solid fa-sliders ml-1"></i>إظهار/إخفاء الأدوات
+            </button>
+            <button type="button" onclick="toggleOverlayChat()" class="px-3 py-1.5 rounded-xl bg-violet-500/20 border border-violet-300/40 text-xs font-bold text-violet-100">
+              <i class="fa-solid fa-comments ml-1"></i>تعليقات الفيديو
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="lg:col-span-2 space-y-4">
+            <div id="liveStageContainer" onclick="handleLiveStageTap(event)" class="relative rounded-3xl overflow-hidden bg-black border border-cyan-400/40 shadow-2xl aspect-[9/15] sm:aspect-[4/5] max-h-[82vh] w-full select-none cursor-pointer">
+              <video id="liveCameraVideo" autoplay playsinline muted class="hidden absolute inset-0 w-full h-full object-cover z-0"></video>
+
+              <div id="liveSharedImageOverlay" class="hidden absolute inset-3 z-10 bg-slate-950/90 rounded-2xl border border-cyan-400/50 flex items-center justify-center p-3">
+                <img id="liveSharedImageEl" src="" alt="صورة الشرح" class="max-h-full max-w-full object-contain rounded-xl">
+                <button type="button" id="hideLiveImageBtn" onclick="event.stopPropagation(); hideLiveSharedImage();" class="hidden absolute top-3 left-3 px-3 py-1.5 rounded-full bg-rose-600 text-white text-xs font-bold shadow-lg">
+                  <i class="fa-solid fa-xmark ml-1"></i>إخفاء الصورة
+                </button>
+              </div>
+
+              <div id="livePlaceholderBox" class="relative z-10 h-full flex flex-col items-center justify-center px-6 text-center bg-gradient-to-b from-slate-900/90 via-slate-950/90 to-black">
+                <div class="w-16 h-16 rounded-2xl bg-cyan-500/15 border border-cyan-300/35 flex items-center justify-center text-cyan-300 text-2xl mb-3">
+                  <i class="fa-solid fa-tower-broadcast"></i>
+                </div>
+                <h3 id="liveStreamTitle" class="font-amiri text-2xl md:text-3xl font-bold text-white drop-shadow-lg"></h3>
+                <p id="liveAccessMessage" class="text-xs text-cyan-200 mt-2 drop-shadow"></p>
+              </div>
+
+              <!-- Top HUD -->
+              <div id="liveTopHud" class="hud-fade absolute top-0 inset-x-0 z-20 p-4 flex items-center justify-between bg-gradient-to-b from-black/75 to-transparent" onclick="event.stopPropagation()">
+                <div class="flex items-center gap-2.5">
+                  <img id="liveHostAvatar" src="" alt="host" class="w-10 h-10 rounded-full object-cover border-2 border-white/80">
+                  <div>
+                    <div id="liveHostName" class="text-sm font-extrabold text-white drop-shadow">أ. العرّاب</div>
+                    <div class="flex items-center gap-1.5 mt-0.5">
+                      <span id="liveStatusBadge" class="px-2 py-0.5 rounded-full bg-rose-600 text-[10px] font-extrabold text-white">متوقف</span>
+                      <span id="joinPermissionBadge" class="px-2 py-0.5 rounded-full bg-white/90 text-slate-900 text-[10px] font-extrabold">العامة</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="relative flex items-center gap-2">
+                  <button type="button" onclick="toggleViewersPopover()" class="px-2.5 py-1 rounded-full bg-black/65 hover:bg-black/85 border border-white/20 text-[11px] font-bold text-white flex items-center gap-1.5">
+                    <i class="fa-solid fa-users text-cyan-300"></i>
+                    <span id="liveViewerCount">0</span>
+                  </button>
+                  <button type="button" onclick="toggleLiveFullscreen()" class="w-8 h-8 rounded-full bg-black/65 hover:bg-cyan-500/30 border border-white/20 text-white flex items-center justify-center text-xs" title="تكبير الشاشة">
+                    <i id="liveFullscreenIcon" class="fa-solid fa-expand"></i>
+                  </button>
+                  <button type="button" onclick="toggleHudVisibility()" class="w-8 h-8 rounded-full bg-black/65 border border-white/20 text-white flex items-center justify-center text-xs" title="إخفاء الواجهة">
+                    <i class="fa-solid fa-eye-slash"></i>
+                  </button>
+
+                  <div id="liveViewersPopover" class="hidden absolute top-11 left-0 w-60 bg-slate-950/95 border border-cyan-400/40 rounded-2xl p-3 z-30 shadow-2xl text-xs">
+                    <div class="flex items-center justify-between border-b border-white/15 pb-2 mb-2">
+                      <span class="font-extrabold text-cyan-300">الطلاب في البث (<span id="livePopoverCount">0</span>)</span>
+                      <button type="button" onclick="toggleViewersPopover(false)" class="text-white/70 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+                    <div id="liveViewersList" class="space-y-1.5 max-h-44 overflow-y-auto"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Auto-Hide Floating Controls (Teacher) -->
+              <div id="teacherLiveControls" class="hidden hud-fade absolute right-3 top-24 z-20 flex flex-col gap-2" onclick="event.stopPropagation()">
+                <button type="button" onclick="toggleLiveFlash()" id="flashPillBtn" class="hud-pill">
+                  <span class="hud-circle"><i class="fa-solid fa-bolt-lightning"></i></span>
+                  <span id="flashBtnLabel">الفلاش</span>
+                </button>
+                <button type="button" onclick="switchLiveCamera()" class="hud-pill">
+                  <span class="hud-circle"><i class="fa-solid fa-camera-rotate"></i></span>
+                  <span>تدوير</span>
+                </button>
+                <button type="button" onclick="toggleScreenShare()" id="screenPillBtn" class="hud-pill">
+                  <span class="hud-circle"><i class="fa-solid fa-display"></i></span>
+                  <span id="screenShareBtnLabel">عرض اسكرين</span>
+                </button>
+                <label class="hud-pill cursor-pointer">
+                  <span class="hud-circle"><i class="fa-regular fa-image"></i></span>
+                  <span>عرض صورة</span>
+                  <input type="file" id="liveImageFileInput" accept="image/*" class="hidden" onchange="handleLiveImageUpload(event)">
+                </label>
+                <button type="button" onclick="toggleMicMute()" id="micPillBtn" class="hud-pill">
+                  <span class="hud-circle"><i class="fa-solid fa-microphone"></i></span>
+                  <span id="micBtnLabel">الميكروفون</span>
+                </button>
+                <button type="button" onclick="toggleStudentJoinPermission()" id="joinPillBtn" class="hud-pill">
+                  <span class="hud-circle"><i class="fa-solid fa-user-plus"></i></span>
+                  <span id="joinPermBtnLabel">إغلاق الطلبات</span>
+                </button>
+                <button type="button" onclick="updateLiveTitle()" class="hud-pill">
+                  <span class="hud-circle"><i class="fa-solid fa-pen"></i></span>
+                  <span>وصف البث</span>
+                </button>
+              </div>
+
+              <!-- Floating Comments Overlay ON TOP OF VIDEO -->
+              <div id="overlayCommentsLayer" class="absolute bottom-24 right-3 left-3 sm:left-auto sm:w-[74%] z-20 pointer-events-none flex flex-col gap-1.5 max-h-48 overflow-hidden justify-end">
+                <div id="overlayCommentsFeed" class="flex flex-col gap-1.5"></div>
+              </div>
+
+              <!-- Bottom HUD -->
+              <div id="liveBottomHud" class="hud-fade absolute bottom-0 inset-x-0 z-20 p-3.5 bg-gradient-to-t from-black/92 via-black/70 to-transparent space-y-2.5" onclick="event.stopPropagation()">
+                <form id="overlayLiveChatForm" class="flex items-center gap-2">
+                  <input type="text" id="overlayLiveChatInput" required placeholder="اكتب تعليقاً أو ردّ على الطلاب..." class="flex-1 bg-black/65 border border-white/20 rounded-full px-4 py-2 text-xs text-white placeholder-white/60 focus:outline-none focus:border-cyan-300">
+                  <button type="submit" class="w-9 h-9 rounded-full bg-cyan-500 hover:bg-cyan-400 text-slate-950 flex items-center justify-center font-bold">
+                    <i class="fa-solid fa-paper-plane text-xs"></i>
+                  </button>
+                </form>
+
+                <div id="teacherLiveBottomBar" class="hidden flex gap-2">
+                  <button type="button" id="startCameraLiveBtn" onclick="startTeacherCameraStream()" class="flex-1 py-2.5 rounded-xl bg-[#1877f2] hover:bg-[#166fe5] text-white font-extrabold text-sm">
+                    بث مباشر
+                  </button>
+                  <button type="button" id="stopCameraLiveBtn" onclick="stopTeacherCameraStream()" class="hidden flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-extrabold text-sm">
+                    إنهاء البث المباشر
+                  </button>
+                </div>
+
+                <div id="studentLiveControls" class="hidden flex flex-wrap items-center gap-2">
+                  <button type="button" id="requestJoinLiveBtn" onclick="studentRequestJoinLive()" class="flex-1 py-2.5 rounded-xl bg-[#1877f2] text-white font-extrabold text-sm"><i class="fa-solid fa-hand-pointer ml-1"></i>طلب انضمام للبث</button>
+                  <button type="button" id="leaveLiveBtn" onclick="studentLeaveLive()" class="hidden flex-1 py-2.5 rounded-xl bg-rose-600 text-white font-extrabold text-sm">مغادرة البث</button>
+                  <button type="button" onclick="raiseHand()" class="px-4 py-2.5 rounded-xl bg-white/15 border border-white/30 text-xs font-bold text-white"><i class="fa-solid fa-hand ml-1"></i>رفع اليد</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="teacherLiveRequestsPanel" class="hidden magic-glass p-4 rounded-2xl border-amber-300/40 space-y-3">
+              <div class="flex items-center justify-between">
+                <h4 class="font-bold text-sm text-amber-300 flex items-center gap-2"><i class="fa-solid fa-user-clock"></i> طلبات انضمام الطلاب للبث المباشر</h4>
+                <span id="liveJoinReqCount" class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-200 text-xs font-bold">0</span>
+              </div>
+              <div id="liveJoinRequestsList" class="space-y-2 text-xs"></div>
+            </div>
+          </div>
+
+          <div class="magic-glass rounded-3xl flex flex-col h-[560px]">
+            <div class="p-4 border-b border-cyan-400/20 flex items-center justify-between">
+              <span class="font-bold text-sm text-white">سجل المحادثة المباشرة</span>
+              <span id="liveChatCountBadge" class="text-[11px] px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-200 font-bold">0</span>
+            </div>
+            <div id="liveChatMessages" class="flex-1 p-4 overflow-y-auto space-y-3 text-sm"></div>
+            <form id="liveChatForm" class="p-3 border-t border-cyan-400/20 flex gap-2">
+              <input type="text" id="liveChatInput" required placeholder="اكتب سؤالك للعرّاب..." class="flex-1 bg-slate-950/75 border border-cyan-400/30 rounded-xl px-3 py-2 text-xs text-white">
+              <button type="submit" class="magic-btn px-4 py-2 rounded-xl text-white text-xs font-bold"><i class="fa-solid fa-paper-plane"></i></button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. STUDENTS & PACKAGES ADMIN -->
+      <section id="sec-studentsAdmin" class="app-section hidden space-y-6">
+        <div class="magic-glass p-6 rounded-2xl border-amber-300/50 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-lg text-amber-300 flex items-center gap-2"><i class="fa-solid fa-user-check"></i> طلبات تعديل بيانات الطلاب (بانتظار موافقتك)</h3>
+            <span id="pendingCountLabel" class="text-xs px-3 py-1 rounded-full bg-amber-400/20 text-amber-200 font-bold">0 طلبات</span>
+          </div>
+          <div id="pendingProfileRequestsList" class="space-y-3"></div>
+        </div>
+
+        <div class="magic-glass p-6 rounded-2xl border-cyan-400/40 space-y-4">
+          <h3 class="font-bold text-lg text-cyan-300"><i class="fa-solid fa-gem ml-1"></i> إضافة أو تعديل الباقات الدراسية</h3>
+          <form id="savePackageForm" class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <input type="hidden" id="editPkgId">
+            <input type="text" id="pkgName" required placeholder="اسم الباقة" class="bg-slate-950/70 border border-cyan-400/30 rounded-xl p-2.5 text-sm text-white">
+            <input type="text" id="pkgPrice" required placeholder="السعر أو المدة" class="bg-slate-950/70 border border-cyan-400/30 rounded-xl p-2.5 text-sm text-white">
+            <input type="text" id="pkgDesc" required placeholder="تفاصيل الباقة" class="bg-slate-950/70 border border-cyan-400/30 rounded-xl p-2.5 text-sm text-white">
+            <div class="flex gap-2">
+              <button type="submit" class="magic-btn flex-1 py-2.5 rounded-xl font-bold text-xs text-white">حفظ الباقة</button>
+              <button type="button" onclick="resetPkgForm()" class="px-3 py-2.5 rounded-xl bg-slate-800 text-xs text-cyan-200">إلغاء</button>
+            </div>
+          </form>
+          <div id="packagesList" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+        </div>
+
+        <div class="magic-glass p-6 rounded-2xl border-amber-300/40">
+          <h3 class="font-bold text-lg text-amber-300 mb-4"><i class="fa-solid fa-user-plus ml-1"></i> تعبئة بيانات طالب جديد (بواسطة المدرس)</h3>
+          <form id="createStudentForm" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div><label class="block text-[11px] text-cyan-200 mb-1 font-bold">اسم الطالب الكامل</label><input type="text" id="newStuName" required placeholder="مثال: أحمد طارق السعيد" class="w-full bg-slate-950/70 border border-cyan-400/30 rounded-xl p-2.5 text-sm text-white"></div>
+            <div><label class="block text-[11px] text-cyan-200 mb-1 font-bold">رقم الهاتف</label><input type="tel" id="newStuPhone" required placeholder="010xxxxxxxx" class="w-full bg-slate-950/70 border border-cyan-400/30 rounded-xl p-2.5 text-sm text-white"></div>
+            <div><label class="block text-[11px] text-cyan-200 mb-1 font-bold">تاريخ الميلاد</label><input type="date" id="newStuBirth" required class="w-full bg-slate-950/70 border border-cyan-400/30 rounded-xl p-2.5 text-sm text-white"></div>
+            <div><label class="block text-[11px] text-cyan-200 mb-1 font-bold">اسم المدرسة</label><input type="text" id="newStuSchool" required placeholder="مثال: مدرسة النيل الثانوية" class="w-full bg-slate-950/70 border border-cyan-400/30 rounded-xl p-2.5 text-sm text-white"></div>
+            <div><label class="block text-[11px] text-cyan-200 mb-1 font-bold">الصف الدراسي</label><select id="newStuGrade" class="student-grade-select w-full bg-slate-950/85 border border-cyan-400/30 rounded-xl p-2.5 text-sm text-white"></select></div>
+            <div><label class="block text-[11px] text-cyan-200 mb-1 font-bold">الباقة الدراسية</label><select id="newStuPackage" class="package-select w-full bg-slate-950/85 border border-cyan-400/30 rounded-xl p-2.5 text-sm text-white"></select></div>
+            <div><label class="block text-[11px] text-cyan-200 mb-1 font-bold">اسم المستخدم (الكود)</label><input type="text" id="newStuUser" required placeholder="مثال: omar2026" class="w-full bg-slate-950/70 border border-cyan-400/30 rounded-xl p-2.5 text-sm text-white"></div>
+            <div><label class="block text-[11px] text-cyan-200 mb-1 font-bold">كلمة المرور</label><input type="text" id="newStuPass" required value="arab2026" class="w-full bg-slate-950/70 border border-cyan-400/30 rounded-xl p-2.5 text-sm text-white"></div>
+            <div class="md:col-span-2 lg:col-span-4 flex justify-end"><button type="submit" class="magic-btn px-8 py-2.5 rounded-xl font-bold text-sm text-white">حفظ بيانات الطالب وإنشاء الحساب</button></div>
+          </form>
+        </div>
+
+        <div class="magic-glass rounded-2xl overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-right text-sm">
+              <thead class="bg-slate-950/80 text-cyan-200 text-xs">
+                <tr>
+                  <th class="p-4">الطالب</th><th class="p-4">الهاتف / الميلاد</th><th class="p-4">المدرسة / الصف</th>
+                  <th class="p-4">المستخدم / الباسورد</th><th class="p-4">الباقة</th><th class="p-4">إجراءات المدرس</th>
+                </tr>
+              </thead>
+              <tbody id="studentsTableBody" class="divide-y divide-cyan-400/15"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. PROFILE -->
+      <section id="sec-profile" class="app-section hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="magic-glass p-6 rounded-3xl text-center space-y-4">
+            <div class="relative w-28 h-28 mx-auto">
+              <img id="profileAvatarImg" src="" class="w-28 h-28 rounded-full object-cover border-4 border-cyan-300 shadow-xl">
+              <label for="avatarUploadInput" class="absolute bottom-0 right-0 w-9 h-9 rounded-full bg-cyan-500 hover:bg-cyan-400 text-slate-950 flex items-center justify-center cursor-pointer shadow-lg border border-white"><i class="fa-solid fa-camera text-xs"></i></label>
+              <input type="file" id="avatarUploadInput" accept="image/*" class="hidden">
+            </div>
+            <div><h3 id="profileDisplayName" class="text-xl font-extrabold text-white"></h3><p id="profileUsernameTag" class="text-xs text-cyan-300 mt-0.5"></p></div>
+            <div id="profilePackageBadge" class="inline-block px-4 py-1.5 rounded-full bg-cyan-500/20 border border-cyan-300/40 text-xs font-bold text-amber-200"></div>
+            <div id="profileDetailsSummary" class="text-right text-xs bg-slate-950/65 p-3.5 rounded-xl border border-cyan-400/20 space-y-1.5 text-cyan-100"></div>
+            <p id="profileBioText" class="text-xs text-cyan-100/80 bg-slate-950/60 p-3 rounded-xl border border-cyan-400/15"></p>
+            <button type="button" onclick="reopenCropperForCurrentAvatar()" class="w-full py-2 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/35 border border-cyan-300/30 text-xs font-bold text-cyan-100"><i class="fa-solid fa-crop-simple ml-1"></i> ضبط وقص الصورة الحالية</button>
+          </div>
+
+          <div class="lg:col-span-2 space-y-6">
+            <div id="studentPendingNotice" class="hidden magic-glass p-4 rounded-2xl border-amber-300/60 bg-amber-950/30 text-xs text-amber-200 flex items-center gap-3">
+              <i class="fa-solid fa-hourglass-half text-amber-300 text-lg"></i>
+              <div>
+                <div class="font-extrabold">لديك طلب تعديل بيانات قيد المراجعة لدى المدرس</div>
+                <div class="opacity-85 mt-0.5">ستظهر بياناتك الجديدة تلقائياً فور موافقة أ. العرّاب عليها.</div>
+              </div>
+            </div>
+
+            <div class="magic-glass p-6 rounded-3xl">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <h3 class="font-bold text-lg text-white">بيانات الصفحة الشخصية</h3>
+                <span id="profileApprovalHint" class="text-[11px] px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-200 border border-cyan-300/30">أي تعديل من الطالب يُرسل لموافقة المدرس</span>
+              </div>
+              <form id="updateProfileForm" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div><label class="block text-xs font-bold text-cyan-200 mb-1">الاسم الظاهر في المنصة</label><input type="text" id="editProfileName" required class="w-full bg-slate-950/70 border border-cyan-400/30 rounded-xl p-2.5 text-sm text-white"></div>
+                <div><label class="block text-xs font-bold text-cyan-200 mb-1">رقم الهاتف</label><input type="tel" id="editProfilePhone" placeholder="010xxxxxxxx" class="w-full bg-slate-950/70 border border-cyan-400/30 rounded-xl p-2.5 text-sm text-white"></div>
+                <div><label class="block text-xs font-bold text-cyan-200 mb-1">تاريخ الميلاد</label><input type="date" id="editProfileBirth" class="w-full bg-slate-950/70 border border-cyan-400/30 rounded-xl p-2.5 text-sm text-white"></div>
+                <div><label class="block text-xs font-bold text-cyan-200 mb-1">اسم المدرسة</label><input type="text" id="editProfileSchool" placeholder="اسم المدرسة" class="w-full bg-slate-950/70 border border-cyan-400/30 rounded-xl p-2.5 text-sm text-white"></div>
+                <div><label class="block text-xs font-bold text-cyan-200 mb-1">الصف الدراسي / التخصص</label><select id="editProfileGrade" class="student-grade-select w-full bg-slate-950/85 border border-cyan-400/30 rounded-xl p-2.5 text-sm text-white"></select></div>
+                <div><label class="block text-xs font-bold text-cyan-200 mb-1">نبذة شخصية / هدفي</label><input type="text" id="editProfileBio" placeholder="اكتب هدفك..." class="w-full bg-slate-950/70 border border-cyan-400/30 rounded-xl p-2.5 text-sm text-white"></div>
+                <div class="md:col-span-2 flex justify-end"><button type="submit" id="saveProfileSubmitBtn" class="magic-btn px-6 py-2.5 rounded-xl font-bold text-sm text-white">إرسال التعديلات لموافقة المدرس</button></div>
+              </form>
+            </div>
+
+            <div class="magic-glass p-6 rounded-3xl border-cyan-400/40">
+              <h3 class="font-bold text-lg text-white mb-4">تغيير كلمة المرور</h3>
+              <form id="changePasswordForm" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div><label class="block text-xs font-bold text-cyan-200 mb-1">كلمة المرور الحالية</label><input type="password" id="oldPassInput" required placeholder="••••••••" class="w-full bg-slate-950/70 border border-cyan-400/30 rounded-xl p-2.5 text-sm text-white"></div>
+                <div><label class="block text-xs font-bold text-cyan-200 mb-1">كلمة المرور الجديدة</label><input type="password" id="newPassInput" required placeholder="••••••••" class="w-full bg-slate-950/70 border border-cyan-400/30 rounded-xl p-2.5 text-sm text-white"></div>
+                <div class="flex items-end"><button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 font-bold text-sm text-slate-950">تحديث كلمة المرور</button></div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODALS -->
+  <div id="writtenLessonModal" onclick="closeWrittenLessonModal()" class="fixed inset-0 z-50 bg-slate-950/90 hidden flex items-center justify-center p-4">
+    <div class="max-w-3xl w-full magic-glass rounded-3xl p-6 space-y-4 max-h-[88vh] overflow-y-auto" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between border-b border-cyan-400/20 pb-3">
+        <div><h4 id="wlModalTitle" class="font-bold text-xl text-white"></h4><span id="wlModalMeta" class="text-xs text-emerald-300"></span></div>
+        <button type="button" onclick="closeWrittenLessonModal()" class="w-9 h-9 rounded-full bg-rose-500 text-white"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div id="wlModalBody" class="text-sm text-cyan-50 leading-loose whitespace-pre-line bg-slate-950/75 p-5 rounded-2xl border border-cyan-400/20"></div>
+    </div>
+  </div>
+
+  <div id="editStudentModal" onclick="closeEditStudentModal()" class="fixed inset-0 z-50 bg-slate-950/90 hidden flex items-center justify-center p-4">
+    <div class="max-w-xl w-full magic-glass rounded-3xl p-6 space-y-4" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between border-b border-cyan-400/20 pb-3">
+        <h4 class="font-bold text-amber-300 text-base"><i class="fa-solid fa-user-pen ml-2"></i>تعديل بيانات الطالب (صلاحية المدرس)</h4>
+        <button type="button" onclick="closeEditStudentModal()" class="w-8 h-8 rounded-full bg-rose-500 text-white"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="teacherEditStudentForm" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <input type="hidden" id="editStuId">
+        <div><label class="block text-xs text-cyan-200 mb-1 font-bold">الاسم الكامل</label><input type="text" id="editStuName" required class="w-full bg-slate-950/80 border border-cyan-400/30 rounded-xl p-2.5 text-sm text-white"></div>
+        <div><label class="block text-xs text-cyan-200 mb-1 font-bold">رقم الهاتف</label><input type="tel" id="editStuPhone" required class="w-full bg-slate-950/80 border border-cyan-400/30 rounded-xl p-2.5 text-sm text-white"></div>
+        <div><label class="block text-xs text-cyan-200 mb-1 font-bold">تاريخ الميلاد</label><input type="date" id="editStuBirth" required class="w-full bg-slate-950/80 border border-cyan-400/30 rounded-xl p-2.5 text-sm text-white"></div>
+        <div><label class="block text-xs text-cyan-200 mb-1 font-bold">اسم المدرسة</label><input type="text" id="editStuSchool" required class="w-full bg-slate-950/80 border border-cyan-400/30 rounded-xl p-2.5 text-sm text-white"></div>
+        <div><label class="block text-xs text-cyan-200 mb-1 font-bold">الصف الدراسي</label><select id="editStuGrade" class="student-grade-select w-full bg-slate-950/90 border border-cyan-400/30 rounded-xl p-2.5 text-sm text-white"></select></div>
+        <div><label class="block text-xs text-cyan-200 mb-1 font-bold">الباقة الدراسية</label><select id="editStuPackage" class="package-select w-full bg-slate-950/90 border border-cyan-400/30 rounded-xl p-2.5 text-sm text-white"></select></div>
+        <div class="md:col-span-2 flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeEditStudentModal()" class="px-4 py-2 rounded-xl bg-slate-800 text-xs text-cyan-200">إلغاء</button>
+          <button type="submit" class="magic-btn px-6 py-2 rounded-xl font-bold text-xs text-white">حفظ التعديلات فوراً</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="videoModal" onclick="closeVideoModal()" class="fixed inset-0 z-50 bg-slate-950/90 hidden flex items-center justify-center p-4">
+    <div class="max-w-4xl w-full magic-glass rounded-3xl p-4 md:p-6 space-y-4" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between"><h4 id="videoModalTitle" class="font-bold text-white text-base md:text-lg"></h4><button onclick="closeVideoModal()" class="w-9 h-9 rounded-full bg-rose-500 text-white flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button></div>
+      <div id="videoPlayerStage" class="w-full aspect-video bg-black rounded-2xl overflow-hidden flex items-center justify-center"></div>
+    </div>
+  </div>
+
+  <div id="imageModal" onclick="closeImageModal()" class="fixed inset-0 z-50 bg-slate-950/90 hidden flex items-center justify-center p-3 md:p-6">
+    <div class="max-w-5xl w-full magic-glass rounded-3xl p-4 md:p-6 grid grid-cols-1 lg:grid-cols-3 gap-5 max-h-[92vh] overflow-y-auto" onclick="event.stopPropagation()">
+      <div class="lg:col-span-2 space-y-3">
+        <div class="flex items-center justify-between"><h4 id="modalImgTitle" class="font-bold text-white text-base md:text-lg"></h4><button type="button" onclick="closeImageModal()" class="w-8 h-8 rounded-full bg-rose-500 text-white"><i class="fa-solid fa-xmark"></i></button></div>
+        <div id="imageSwipeStage" class="relative bg-slate-950 rounded-2xl overflow-hidden aspect-video flex items-center justify-center touch-pan-y">
+          <img id="modalImgSrc" src="" class="w-full h-full object-contain select-none">
+          <button type="button" onclick="stepImageModal(-1)" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-slate-900/80 hover:bg-cyan-500 text-white flex items-center justify-center"><i class="fa-solid fa-chevron-right"></i></button>
+          <button type="button" onclick="stepImageModal(1)" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-slate-900/80 hover:bg-cyan-500 text-white flex items-center justify-center"><i class="fa-solid fa-chevron-left"></i></button>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="modalLikeBtn" onclick="toggleLikeCurrentImage()" class="px-4 py-2 rounded-xl bg-rose-500/20 border border-rose-400/40 text-xs font-bold text-rose-200"><i class="fa-solid fa-heart ml-1"></i> إعجاب (<span id="modalLikeCount">0</span>)</button>
+          <button type="button" onclick="shareCurrentImage()" class="px-4 py-2 rounded-xl bg-cyan-500/25 border border-cyan-300/40 text-xs font-bold text-cyan-100"><i class="fa-solid fa-share-nodes ml-1"></i> مشاركة</button>
+          <span id="modalImgCounter" class="mr-auto text-xs text-cyan-300"></span>
+        </div>
+      </div>
+      <div class="flex flex-col bg-slate-950/70 border border-cyan-400/20 rounded-2xl p-4 h-[360px] lg:h-auto">
+        <h5 class="font-bold text-sm text-white border-b border-cyan-400/20 pb-2 mb-3">تعليقات الطلاب</h5>
+        <div id="modalImgComments" class="flex-1 overflow-y-auto space-y-2.5 text-xs"></div>
+        <form id="imgCommentForm" class="mt-3 flex gap-2">
+          <input type="text" id="imgCommentInput" required placeholder="اكتب تعليقك..." class="flex-1 bg-slate-950/80 border border-cyan-400/30 rounded-xl px-3 py-2 text-xs text-white">
+          <button type="submit" class="magic-btn px-3.5 py-2 rounded-xl text-xs font-bold text-white"><i class="fa-solid fa-paper-plane"></i></button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div id="cropModal" class="fixed inset-0 z-50 bg-slate-950/90 hidden flex items-center justify-center p-4">
+    <div class="max-w-xl w-full magic-glass rounded-3xl p-5 md:p-6 space-y-4">
+      <div class="flex items-center justify-between"><h4 class="font-bold text-white text-base"><i class="fa-solid fa-crop-simple text-cyan-300 ml-2"></i>تحديد وقص الصورة الشخصية بحرية</h4><button type="button" onclick="closeCropModal()" class="w-8 h-8 rounded-full bg-rose-500 text-white"><i class="fa-solid fa-xmark"></i></button></div>
+      <div id="cropWorkspace" class="relative w-full h-[320px] md:h-[380px] rounded-2xl overflow-hidden bg-slate-950 border border-cyan-400/30 flex items-center justify-center select-none touch-none">
+        <img id="cropImageEl" src="" alt="crop" class="max-w-full max-h-full object-contain pointer-events-none select-none">
+        <div id="cropBox" class="absolute border-2 border-cyan-300 shadow-[0_0_0_9999px_rgba(2,6,23,0.72)] cursor-move" style="left: 20%; top: 15%; width: 60%; height: 70%;">
+          <span data-handle="nw" class="crop-handle absolute -top-2 -left-2 w-4 h-4 rounded-full bg-cyan-400 border-2 border-white cursor-nwse-resize"></span>
+          <span data-handle="ne" class="crop-handle absolute -top-2 -right-2 w-4 h-4 rounded-full bg-cyan-400 border-2 border-white cursor-nesw-resize"></span>
+          <span data-handle="sw" class="crop-handle absolute -bottom-2 -left-2 w-4 h-4 rounded-full bg-cyan-400 border-2 border-white cursor-nesw-resize"></span>
+          <span data-handle="se" class="crop-handle absolute -bottom-2 -right-2 w-4 h-4 rounded-full bg-cyan-400 border-2 border-white cursor-nwse-resize"></span>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-2 pt-1">
+        <button type="button" onclick="resetCropBox()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-200 text-xs font-bold">إعادة ضبط المربع</button>
+        <button type="button" onclick="applyCroppedAvatar()" class="magic-btn flex-1 py-2.5 rounded-xl font-bold text-sm text-white">قص وحفظ الجزء المحدد</button>
+        <button type="button" onclick="closeCropModal()" class="px-4 py-2.5 rounded-xl bg-rose-500/25 text-rose-200 text-xs font-bold">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
   <script>
-    let role = 'teacher';
-    let stream = null;
-    let facingMode = 'user';
-    let isScreenSharing = false;
-    let micMuted = false;
-    let flashOn = false;
-    let hudVisible = true;
-    let overlayChatVisible = true;
-    let autoHideTimer = null;
-
-    let activeStudents = [
-      { name: 'أحمد طارق السعيد', grade: '3 ثانوي', joinedAt: 'منذ 8 د' },
-      { name: 'سارة محمود حسن', grade: '2 ثانوي', joinedAt: 'منذ 5 د' },
-      { name: 'يوسف كريم', grade: '3 ثانوي', joinedAt: 'منذ 2 د' }
+    const GRADES = [
+      'الصف الأول الابتدائي', 'الصف الثاني الابتدائي', 'الصف الثالث الابتدائي',
+      'الصف الرابع الابتدائي', 'الصف الخامس الابتدائي', 'الصف السادس الابتدائي',
+      'الصف الأول الإعدادي', 'الصف الثاني الإعدادي', 'الصف الثالث الإعدادي',
+      'الصف الأول الثانوي', 'الصف الثاني الثانوي', 'الصف الثالث الثانوي'
     ];
 
-    let comments = [
-      { author: 'أحمد طارق', text: 'الصورة واضحة جداً يا أستاذ!', time: Date.now() - 25000 },
-      { author: 'سارة محمود', text: 'ممكن توضيح الفرق بين الحال والتمييز؟', time: Date.now() - 10000 }
+    const VALID_SECTIONS = ['dashboard', 'videos', 'writtenLessons', 'images', 'revisions', 'exams', 'homework', 'ratings', 'live', 'studentsAdmin', 'profile'];
+    const SESSION_USER_KEY = 'arrabSessionUserId_v1';
+    const ACTIVE_SECTION_KEY = 'arrabActiveSection_v1';
+
+    const QUICK_QUIZ_BANK = [
+      { q: 'ما إعراب (طالبًا) في: «حضر الطلاب إلا طالبًا»؟', opts: ['مستثنى منصوب', 'بدل مرفوع', 'مفعول به'], ans: 0 },
+      { q: '«العلمُ نورٌ» — ما نوع الخبر في الجملة؟', opts: ['خبر مفرد', 'خبر جملة اسمية', 'شبه جملة'], ans: 0 },
+      { q: 'أيٌّ من الآتي يُعدّ من المحسنات البديعية اللفظية؟', opts: ['الجناس', 'الطباق', 'المقابلة'], ans: 0 },
+      { q: 'في قولنا: «الكتابُ خيرُ جليسٍ»، ما نوع التشبيه؟', opts: ['تشبيه بليغ', 'تشبيه تمثيلي', 'تشبيه ضمني'], ans: 0 },
+      { q: 'ما نوع الهمزة في كلمة (استغفار)؟', opts: ['همزة وصل', 'همزة قطع'], ans: 0 },
+      { q: '«لا مهملينَ متفوقون» — ما نوع (لا) هنا؟', opts: ['نافية للجنس', 'ناهية جازمة', 'عاطفة'], ans: 0 },
+      { q: '«ما أجملَ السماءَ!» — ما إعراب (السماءَ)؟', opts: ['مفعول به منصوب', 'فاعل مرفوع', 'مبتدأ منصوب'], ans: 0 },
+      { q: 'أيُّ الكلمات التالية ممنوعة من الصرف لعلة واحدة؟', opts: ['صحراء', 'أحمد', 'مصر'], ans: 0 },
+      { q: 'في قوله تعالى: ﴿يَغْشَى﴾، ما نوع المد؟', opts: ['مد طبيعي مقدر', 'مد متصل واجب', 'مد بدل'], ans: 0 },
+      { q: '«سِرتُ والنيلَ» — ما إعراب (النيلَ)؟', opts: ['مفعول معه منصوب', 'اسم معطوف مجرور', 'حال منصوبة'], ans: 0 }
     ];
 
-    function switchRole(newRole) {
-      role = newRole;
-      document.getElementById('teacherHudControls').classList.toggle('hidden', role !== 'teacher');
-      document.getElementById('teacherActionRow').classList.toggle('hidden', role !== 'teacher');
-      document.getElementById('closeSharedImageBtn').classList.toggle('hidden', role !== 'teacher');
-      renderHudState();
+    const QUIZ_REWARD_PTS = 10, QUIZ_PENALTY_PTS = 5, HOURLY_QUIZ_LIMIT = 20, QUESTION_SECONDS = 15, BETWEEN_QUESTIONS_SECONDS = 20;
+
+    let soundPreset = localStorage.getItem('arrabSoundPreset') || 'chime';
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    const audioCtx = AudioCtx ? new AudioCtx() : null;
+
+    function changeSoundPreset(val) { soundPreset = val; localStorage.setItem('arrabSoundPreset', val); previewSound(); }
+    function previewSound() { playMagicEffect(true); }
+
+    function playMagicEffect(force = false) {
+      if (!audioCtx || (!force && soundPreset === 'mute')) return;
+      try {
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator(), gain = audioCtx.createGain(), now = audioCtx.currentTime;
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(659.25, now);
+        osc.frequency.exponentialRampToValueAtTime(987.77, now + 0.14);
+        gain.gain.setValueAtTime(0.04, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(now); osc.stop(now + 0.19);
+      } catch {}
     }
 
-    function renderViewers() {
-      const count = activeStudents.length;
-      document.getElementById('viewerCount').textContent = count;
-      document.getElementById('popoverCount').textContent = count;
-      document.getElementById('sideViewerSummary').textContent = `المتصلون الآن: ${count} طالب`;
+    (function initStars() {
+      const sky = document.getElementById('skyBg');
+      for (let i = 0; i < 24; i++) {
+        const star = document.createElement('div'); star.className = 'star-bg';
+        const size = Math.random() * 2.2 + 1.2;
+        star.style.width = size + 'px'; star.style.height = size + 'px';
+        star.style.top = Math.random() * 100 + '%'; star.style.left = Math.random() * 100 + '%';
+        star.style.animationDuration = (Math.random() * 3 + 2) + 's'; sky.appendChild(star);
+      }
+    })();
 
-      document.getElementById('viewersList').innerHTML = count
-        ? activeStudents.map(s => `
-            <div class="flex items-center justify-between bg-slate-950/75 rounded-xl px-2.5 py-1.5 border border-white/10">
-              <div>
-                <div class="font-bold text-white">${s.name}</div>
-                <div class="text-[10px] text-cyan-300">${s.grade}</div>
-              </div>
-              <span class="text-[10px] text-emerald-300">${s.joinedAt}</span>
-            </div>
-          `).join('')
-        : '<div class="text-cyan-200/70 text-center py-3">لا يوجد طلاب متصلون حالياً.</div>';
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('#cropWorkspace') || e.target.closest('#sidebarAside')) return;
+      playMagicEffect(false);
+      const ripple = document.createElement('div'); ripple.className = 'magic-ripple';
+      ripple.style.left = e.clientX + 'px'; ripple.style.top = e.clientY + 'px';
+      document.body.appendChild(ripple); setTimeout(() => ripple.remove(), 550);
+    });
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 3200);
+    }
+
+    const defaultData = {
+      packages: [
+        { id: 1, name: 'الباقة الفضية (الشهرية)', price: '150 ج / شهر', desc: 'دروس الشهر + صور العرّاب + واجبات' },
+        { id: 2, name: 'الباقة الذهبية (الترم الكامل)', price: '400 ج / ترم', desc: 'كل السلاسل + اختبارات تفاعلية + مراجعات' },
+        { id: 3, name: 'باقة العرّاب الماسية (العام كامل)', price: '750 ج / عام', desc: 'وصول كامل + بث مباشر + متابعة خاصة' }
+      ],
+      users: [
+        { id: 1, username: 'admin', password: '1234', role: 'teacher', name: 'أ. العرّاب (معلم اللغة العربية)', phone: '01000000000', birthDate: '1985-05-15', school: 'أكاديمية العرّاب للبيان', grade: 'جميع الصفوف', bio: 'معلم خبير اللغة العربية والبلاغة.', package: 'حساب المعلم الإداري', challengePoints: 0, streak: 0, quizCorrect: 0, quizTotal: 0, hourlyQuizSlot: '', hourlyQuizCount: 0, avatar: 'https://images.unsplash.com/photo-1568602471122-7832951cc4c5?w=300&q=80' },
+        { id: 2, username: 'ahmed', password: '1234', role: 'student', name: 'أحمد طارق السعيد', phone: '01012345678', birthDate: '2008-03-14', school: 'مدرسة النهضة الثانوية بنين', grade: 'الصف الثالث الثانوي', bio: 'طامح للدرجة النهائية في اللغة العربية.', package: 'باقة العرّاب الماسية (العام كامل)', challengePoints: 120, streak: 3, quizCorrect: 12, quizTotal: 12, hourlyQuizSlot: '', hourlyQuizCount: 0, avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300&q=80' },
+        { id: 3, username: 'sara', password: '1234', role: 'student', name: 'سارة محمود حسن', phone: '01198765432', birthDate: '2009-09-22', school: 'مدرسة الزهراء الثانوية بنات', grade: 'الصف الثاني الثانوي', bio: 'أعشق البلاغة والشعر العربي.', package: 'الباقة الذهبية (الترم الكامل)', challengePoints: 95, streak: 2, quizCorrect: 10, quizTotal: 12, hourlyQuizSlot: '', hourlyQuizCount: 0, avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=300&q=80' }
+      ],
+      pendingProfileRequests: [],
+      writtenLessons: [{ id: 901, title: 'درس مكتوب: أسلوب الاختصاص وإعرابه', branch: 'النحو', grade: 'الصف الثالث الثانوي', content: 'أسلوب الاختصاص هو أسلوب يذكر فيه اسم ظاهر منصوب على الاختصاص بعد ضمير للمتكلم غالباً.' }],
+      assignedTests: [{ id: 801, title: 'اختبار بلاغة ونحو مسند', grade: 'الصف الثالث الثانوي', studentId: 2, studentName: 'أحمد طارق السعيد', questions: 'استخرج تشبيهاً بليغاً من بيت شعر تحفظه.', answer: '', score: null, feedback: '' }],
+      videos: [
+        { id: 101, title: 'الدرس الأول: أسلوب الاستثناء', type: 'series', series: 'سلسلة النحو الشامل', grade: 'الصف الثالث الثانوي', desc: 'شرح تفصيلي لأنواع الاستثناء.', url: '', sourceType: 'demo' },
+        { id: 103, title: 'محاضرة تأسيس النحو والإعراب', type: 'general', series: '', grade: 'الكل', desc: 'مراجعة شاملة لأساسيات الإعراب.', url: '', sourceType: 'demo' }
+      ],
+      images: [
+        { id: 201, title: 'خريطة ذهنية: المشتقات العاملة', branch: 'النحو', grade: 'الصف الثالث الثانوي', date: '2026-12-08', src: 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800&q=80', likes: [], comments: [] }
+      ],
+      revisions: [{ id: 301, title: 'كبسولة الهمزات المتوسطة', tag: 'مراجعة نهائية', grade: 'الكل', content: 'ننظر لحركة الهمزة وحركة ما قبلها.' }],
+      exams: [{ id: 401, title: 'اختبار النحو السريع', grade: 'الصف الثالث الثانوي', question: 'ما إعراب (طالبًا) في: «حضر الطلاب إلا طالبًا»؟', options: ['مستثنى منصوب', 'بدل مرفوع', 'مفعول به'], correct: 0 }],
+      homeworks: [{ id: 501, title: 'واجب المحاضرة الثالثة', grade: 'الصف الثالث الثانوي', due: '2026-12-18', desc: 'حل تدريبات النصوص.', submissions: [] }],
+      ratings: [{ id: 601, studentName: 'أحمد طارق السعيد', score: 99, note: 'أداء استثنائي!' }],
+      liveTitle: 'المراجعة الفضائية المباشرة: أسرار البلاغة والنحو',
+      liveActive: false,
+      allowStudentJoin: true,
+      liveSharedImage: '',
+      liveJoinRequests: [],
+      liveViewers: [
+        { name: 'أحمد طارق السعيد', grade: '3 ثانوي', joinedAt: 'منذ 6 د' },
+        { name: 'سارة محمود حسن', grade: '2 ثانوي', joinedAt: 'منذ 3 د' }
+      ],
+      liveChat: [{ sender: 'أ. العرّاب', role: 'teacher', text: 'أهلاً بكم يا أبطال، جاهزون لبدء الشرح؟', ts: Date.now() - 20000 }]
+    };
+
+    let appData = JSON.parse(localStorage.getItem('arrabPlatformData_v12_native_live')) || defaultData;
+    appData.liveViewers = appData.liveViewers || defaultData.liveViewers;
+    appData.liveJoinRequests = appData.liveJoinRequests || [];
+
+    let currentUser = null, currentVideoFilter = 'all', currentImageIndex = 0, visibleImagesList = [];
+    let homeLessonsExpanded = false, quickQuizIndex = 0, quickQuizFeedback = '';
+    let quizActive = false, quizLocked = false, quizRemainingSec = QUESTION_SECONDS, betweenQuestionsSec = 0, quizInterval = null;
+    let currentHourSlot = getCurrentHourSlot(), isMobileDrawerOpen = false;
+    let liveMediaStream = null, isScreenSharing = false, micMuted = false, liveFacingMode = 'user', flashEnabled = false;
+    let liveHudVisible = true, liveOverlayChatVisible = true, liveAutoHideTimer = null;
+
+    function getCurrentHourSlot() { const d = new Date(); return `${d.toISOString().split('T')[0]}-${String(d.getHours()).padStart(2, '0')}`; }
+    function saveData() { try { localStorage.setItem('arrabPlatformData_v12_native_live', JSON.stringify(appData)); } catch {} }
+    function ensureHourlyQuizCounter(u) { const slot = getCurrentHourSlot(); if (u.hourlyQuizSlot !== slot) { u.hourlyQuizSlot = slot; u.hourlyQuizCount = 0; } }
+    function computeAccuracy(u) { const t = u.quizTotal || 0; return t ? Math.round(((u.quizCorrect || 0) / t) * 100) : 0; }
+
+    function populateGradeSelects() {
+      document.querySelectorAll('.grade-select').forEach(sel => sel.innerHTML = `<option value="الكل">جميع الصفوف</option>` + GRADES.map(g => `<option value="${g}">${g}</option>`).join(''));
+      document.querySelectorAll('.student-grade-select').forEach(sel => sel.innerHTML = GRADES.map(g => `<option value="${g}">${g}</option>`).join(''));
+      vidGradeFilter.innerHTML = `<option value="all">كل الصفوف</option>` + GRADES.map(g => `<option value="${g}">${g}</option>`).join('');
+    }
+    populateGradeSelects();
+    soundPresetSelect.value = soundPreset;
+
+    function toggleMobileDrawer(forceState) {
+      if (window.innerWidth >= 1024) return;
+      isMobileDrawerOpen = typeof forceState === 'boolean' ? forceState : !isMobileDrawerOpen;
+      sidebarAside.classList.toggle('translate-x-full', !isMobileDrawerOpen);
+      sidebarAside.classList.toggle('translate-x-0', isMobileDrawerOpen);
+      mobileDrawerBackdrop.classList.toggle('hidden', !isMobileDrawerOpen);
+    }
+    function closeMobileMenu() { toggleMobileDrawer(false); }
+    mobileMenuBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleMobileDrawer(); });
+
+    function fillDemo(u, p) { loginUsername.value = u; loginPassword.value = p; }
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const found = appData.users.find(x => x.username === loginUsername.value.trim() && x.password === loginPassword.value.trim());
+      if (!found) { loginError.classList.remove('hidden'); return; }
+      loginError.classList.add('hidden');
+      currentUser = found;
+      localStorage.setItem(SESSION_USER_KEY, String(found.id));
+      ensureHourlyQuizCounter(currentUser);
+      enterPlatform();
+    });
+
+    function enterPlatform(isRestore = false) {
+      loginScreen.classList.add('hidden'); mainApp.classList.remove('hidden');
+      toggleMobileDrawer(false);
+      const isTeacher = currentUser.role === 'teacher';
+      ['navManageStudents', 'teacherVideoFormBox', 'teacherWrittenLessonFormBox', 'teacherAssignedTestFormBox', 'teacherImageFormBox', 'teacherRevisionFormBox', 'teacherExamFormBox', 'teacherHwFormBox', 'teacherRatingFormBox', 'teacherLiveControls', 'teacherLiveBottomBar', 'teacherLiveRequestsPanel'].forEach(id => document.getElementById(id).classList.toggle('hidden', !isTeacher));
+      studentLiveControls.classList.toggle('hidden', isTeacher);
+      vidGradeFilter.classList.toggle('hidden', !isTeacher);
+      refreshUserUI(); renderAll(); startQuizLoop();
+      const savedSec = localStorage.getItem(ACTIVE_SECTION_KEY);
+      const targetSec = (savedSec && VALID_SECTIONS.includes(savedSec) && (savedSec !== 'studentsAdmin' || isTeacher)) ? savedSec : 'dashboard';
+      switchSection(targetSec, false);
+      if (!isRestore) showToast(`أهلاً بك يا ${currentUser.name}!`);
+    }
+
+    function logout() {
+      stopTeacherCameraStream(); clearInterval(quizInterval); quizActive = false; currentUser = null;
+      localStorage.removeItem(SESSION_USER_KEY); localStorage.removeItem(ACTIVE_SECTION_KEY);
+      mainApp.classList.add('hidden'); loginScreen.classList.remove('hidden');
+    }
+
+    function refreshUserUI() {
+      ensureHourlyQuizCounter(currentUser);
+      const isTeacher = currentUser.role === 'teacher';
+      sidebarName.textContent = currentUser.name; sidebarAvatar.src = currentUser.avatar;
+      sidebarRoleBadge.textContent = isTeacher ? 'المدرس (العرّاب)' : currentUser.grade;
+      headerGradeText.textContent = currentUser.grade; headerPackageText.textContent = currentUser.package;
+      headerPointsText.textContent = `${currentUser.challengePoints || 0} نقطة`;
+      quickQuizPoints.textContent = currentUser.challengePoints || 0;
+      quickQuizStreak.textContent = currentUser.streak || 0;
+      quickQuizAccuracy.textContent = `${computeAccuracy(currentUser)}%`;
+      profileAvatarImg.src = currentUser.avatar; profileDisplayName.textContent = currentUser.name; profileUsernameTag.textContent = `@${currentUser.username}`;
+      profilePackageBadge.innerHTML = `<i class="fa-solid fa-gem ml-1"></i> ${currentUser.package}`;
+      profileBioText.textContent = currentUser.bio || 'لا توجد نبذة شخصية بعد.';
+      editProfileName.value = currentUser.name; editProfilePhone.value = currentUser.phone || ''; editProfileBirth.value = currentUser.birthDate || ''; editProfileSchool.value = currentUser.school || ''; editProfileBio.value = currentUser.bio || '';
+    }
+
+    function switchSection(secId, smooth = true) {
+      if (!VALID_SECTIONS.includes(secId)) secId = 'dashboard';
+      if (secId === 'studentsAdmin' && currentUser?.role !== 'teacher') secId = 'dashboard';
+      document.querySelectorAll('.app-section').forEach(s => s.classList.add('hidden'));
+      document.getElementById('sec-' + secId).classList.remove('hidden');
+      document.querySelectorAll('.nav-item').forEach(btn => btn.classList.toggle('active', btn.dataset.sec === secId));
+      localStorage.setItem(ACTIVE_SECTION_KEY, secId);
+      closeMobileMenu();
+      window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
+    }
+
+    function matchesGrade(g) { return currentUser.role === 'teacher' || !g || g === 'الكل' || g === currentUser.grade; }
+    function scrollShelf(id, amt) { const el = document.getElementById(id); if (el) el.scrollBy({ left: amt, behavior: 'smooth' }); }
+
+    // Quiz
+    function getHourlyQuizPool() { const h = new Date().getHours(); return QUICK_QUIZ_BANK.map((_, i) => QUICK_QUIZ_BANK[(i + h) % QUICK_QUIZ_BANK.length]); }
+    function updateHourlyCountdownText() { const n = new Date(), s = (59 - n.getMinutes()) * 60 + (60 - n.getSeconds()); hourlyRenewCountdown.textContent = `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; }
+    function syncQuizButtons() { startQuizBtn.classList.toggle('hidden', quizActive); pauseQuizBtn.classList.toggle('hidden', !quizActive); }
+    function startQuizSession() { quizActive = true; quizLocked = false; betweenQuestionsSec = 0; quizRemainingSec = QUESTION_SECONDS; quickQuizFeedback = ''; syncQuizButtons(); renderQuickQuiz(); }
+    function pauseQuizSession() { quizActive = false; quizLocked = false; betweenQuestionsSec = 0; syncQuizButtons(); renderQuickQuiz(); }
+    function advanceToNextQuizQuestion() { quizLocked = false; betweenQuestionsSec = 0; quizRemainingSec = QUESTION_SECONDS; quickQuizFeedback = ''; quickQuizIndex = (quickQuizIndex + 1) % getHourlyQuizPool().length; renderQuickQuiz(); }
+    function startQuizLoop() {
+      clearInterval(quizInterval); updateHourlyCountdownText(); syncQuizButtons();
+      quizInterval = setInterval(() => {
+        if (!currentUser) return; updateHourlyCountdownText(); if (!quizActive) return;
+        if (quizLocked) { betweenQuestionsSec--; const el = document.getElementById('quizTransitionCountdown'); if (el) el.textContent = Math.max(0, betweenQuestionsSec); if (betweenQuestionsSec <= 0) advanceToNextQuizQuestion(); return; }
+        quizRemainingSec--; quickQuizTimer.textContent = Math.max(0, quizRemainingSec);
+        if (quizRemainingSec <= 0) finalizeQuizAttempt(false, getHourlyQuizPool()[quickQuizIndex % getHourlyQuizPool().length], true);
+      }, 1000);
+    }
+    function renderQuickQuiz() {
+      syncQuizButtons(); const pool = getHourlyQuizPool(), item = pool[quickQuizIndex % pool.length];
+      if (!quizActive) { quickQuizBox.innerHTML = `<div class="text-center py-4 space-y-2"><div class="text-cyan-200 text-sm font-bold">العداد متوقف • اضغط بدء للإجابة</div><button type="button" onclick="startQuizSession()" class="magic-btn px-6 py-2 rounded-xl text-xs font-extrabold text-white">بدء</button></div>`; return; }
+      quickQuizBox.innerHTML = `<h3 class="text-base font-extrabold text-white">${item.q}</h3><div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">${item.opts.map((opt, i) => `<button type="button" ${quizLocked ? 'disabled' : ''} onclick="answerQuickQuiz(${i})" class="p-3 rounded-xl bg-slate-900/80 hover:bg-cyan-500/30 border border-cyan-400/30 text-xs font-bold text-white text-right">${i + 1}. ${opt}</button>`).join('')}</div>${quizLocked ? `<div class="text-xs font-bold text-amber-200 bg-slate-900/80 rounded-xl p-3">${quickQuizFeedback} — التالي بعد <strong id="quizTransitionCountdown">${betweenQuestionsSec}</strong>ث</div>` : ''}`;
+    }
+    function answerQuickQuiz(i) { if (!quizActive || quizLocked) return; const item = getHourlyQuizPool()[quickQuizIndex % getHourlyQuizPool().length]; finalizeQuizAttempt(i === item.ans, item, false); }
+    function finalizeQuizAttempt(ok, item, timedOut) {
+      quizLocked = true; betweenQuestionsSec = BETWEEN_QUESTIONS_SECONDS; ensureHourlyQuizCounter(currentUser);
+      currentUser.quizTotal = (currentUser.quizTotal || 0) + 1;
+      if (ok) { currentUser.quizCorrect = (currentUser.quizCorrect || 0) + 1; currentUser.streak = (currentUser.streak || 0) + 1; currentUser.challengePoints = (currentUser.challengePoints || 0) + QUIZ_REWARD_PTS; quickQuizFeedback = `صحيح! +${QUIZ_REWARD_PTS}`; }
+      else { currentUser.streak = 0; currentUser.challengePoints = Math.max(0, (currentUser.challengePoints || 0) - QUIZ_PENALTY_PTS); quickQuizFeedback = `${timedOut ? 'انتهى الوقت' : 'خطأ'} -${QUIZ_PENALTY_PTS} • الإجابة: ${item.opts[item.ans]}`; }
+      saveData(); refreshUserUI(); renderQuickQuiz();
+    }
+
+    function toggleHomeLessonsLimit() { homeLessonsExpanded = !homeLessonsExpanded; renderDashboardShelves(); }
+    function renderHomeLeaderboard() {
+      const students = appData.users.filter(u => u.role === 'student').sort((a, b) => (b.challengePoints || 0) - (a.challengePoints || 0));
+      homeLeaderboardBox.innerHTML = students.map((s, idx) => `<div class="bg-slate-950/70 p-3 rounded-xl border border-cyan-400/20 flex items-center justify-between"><div><span class="font-bold text-white">${idx + 1}. ${s.name}</span> <span class="text-cyan-300">(${s.grade})</span></div><span class="text-amber-300 font-extrabold">${s.challengePoints || 0} نقطة</span></div>`).join('');
+    }
+    function renderDashboardShelves() {
+      const videos = appData.videos.filter(v => matchesGrade(v.grade));
+      const lessons = videos.filter(v => v.type === 'series');
+      homeVideosShelf.innerHTML = videos.map(v => `<div onclick="openVideoPlayer(${v.id})" class="min-w-[250px] bg-slate-950/75 rounded-2xl p-4 border border-cyan-400/25 cursor-pointer shrink-0"><div class="font-bold text-white text-sm">${v.title}</div><div class="text-xs text-cyan-300 mt-1">${v.desc}</div></div>`).join('');
+      homeLessonsShelf.innerHTML = (homeLessonsExpanded ? lessons : lessons.slice(0, 4)).map(l => `<div onclick="openVideoPlayer(${l.id})" class="min-w-[250px] bg-slate-950/75 rounded-2xl p-4 border border-cyan-400/25 cursor-pointer shrink-0"><div class="font-bold text-white text-sm">${l.title}</div><div class="text-xs text-violet-300 mt-1">${l.series}</div></div>`).join('');
+      homeWrittenLessonsShelf.innerHTML = appData.writtenLessons.filter(w => matchesGrade(w.grade)).map(w => `<div onclick="openWrittenLessonModal(${w.id})" class="min-w-[250px] bg-slate-950/75 rounded-2xl p-4 border border-emerald-400/30 cursor-pointer shrink-0"><div class="font-bold text-white text-sm">${w.title}</div><div class="text-xs text-emerald-300 mt-1">${w.branch}</div></div>`).join('');
+      homeImagesShelf.innerHTML = appData.images.filter(i => matchesGrade(i.grade)).map((img, idx) => `<div onclick="visibleImagesList = appData.images; openImageModalByIndex(${idx})" class="min-w-[230px] bg-slate-950/75 rounded-2xl overflow-hidden border border-cyan-400/25 cursor-pointer shrink-0"><img src="${img.src}" class="h-32 w-full object-cover"><div class="p-3 text-xs font-bold text-white">${img.title}</div></div>`).join('');
+      homeRevisionsShelf.innerHTML = appData.revisions.filter(r => matchesGrade(r.grade)).map(r => `<div onclick="switchSection('revisions')" class="min-w-[250px] bg-slate-950/75 rounded-2xl p-4 border border-cyan-400/25 cursor-pointer shrink-0"><div class="font-bold text-white text-sm">${r.title}</div><div class="text-xs text-cyan-200 mt-1">${r.content}</div></div>`).join('');
+      homeHomeworkBox.innerHTML = appData.homeworks.map(hw => `<div class="bg-slate-950/70 p-3 rounded-xl border border-cyan-400/20 flex justify-between"><span class="font-bold text-white">${hw.title}</span><span class="text-cyan-300">${hw.due}</span></div>`).join('');
+    }
+
+    // Native Live Studio Controls
+    function handleLiveStageTap(e) {
+      if (e.target.closest('button, input, label, form, #liveViewersPopover')) return;
+      toggleHudVisibility();
+    }
+
+    function toggleHudVisibility(force) {
+      liveHudVisible = typeof force === 'boolean' ? force : !liveHudVisible;
+      ['liveTopHud', 'liveBottomHud'].forEach(id => document.getElementById(id).classList.toggle('hud-hidden', !liveHudVisible));
+      if (currentUser?.role === 'teacher') {
+        document.getElementById('teacherLiveControls').classList.toggle('hud-hidden', !liveHudVisible);
+      }
+      if (!liveHudVisible) toggleViewersPopover(false);
+      scheduleLiveAutoHide();
+    }
+
+    function scheduleLiveAutoHide() {
+      clearTimeout(liveAutoHideTimer);
+      if (!liveHudVisible || !liveMediaStream) return;
+      liveAutoHideTimer = setTimeout(() => {
+        if (liveMediaStream) toggleHudVisibility(false);
+      }, 4000);
+    }
+
+    function toggleOverlayChat() {
+      liveOverlayChatVisible = !liveOverlayChatVisible;
+      document.getElementById('overlayCommentsLayer').classList.toggle('hidden', !liveOverlayChatVisible);
     }
 
     function toggleViewersPopover(force) {
-      const pop = document.getElementById('viewersPopover');
+      const pop = document.getElementById('liveViewersPopover');
       const next = typeof force === 'boolean' ? force : pop.classList.contains('hidden');
       pop.classList.toggle('hidden', !next);
     }
 
-    async function toggleFullscreen() {
-      const stage = document.getElementById('stageContainer');
+    async function toggleLiveFullscreen() {
+      const stage = document.getElementById('liveStageContainer');
       const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
       try {
         if (!isFs) {
@@ -335,226 +1208,203 @@
       } catch {}
     }
 
-    function syncFullscreenIcon() {
+    function syncLiveFullscreenIcon() {
       const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
-      const icon = document.getElementById('fullscreenIcon');
-      icon.className = isFs ? 'fa-solid fa-compress' : 'fa-solid fa-expand';
+      document.getElementById('liveFullscreenIcon').className = isFs ? 'fa-solid fa-compress' : 'fa-solid fa-expand';
     }
-    document.addEventListener('fullscreenchange', syncFullscreenIcon);
-    document.addEventListener('webkitfullscreenchange', syncFullscreenIcon);
+    document.addEventListener('fullscreenchange', syncLiveFullscreenIcon);
+    document.addEventListener('webkitfullscreenchange', syncLiveFullscreenIcon);
 
-    function handleStageTap(e) {
-      if (e.target.closest('button, input, label, form, #viewersPopover')) return;
-      toggleHudVisibility();
-    }
+    function renderLive() {
+      const teacher = appData.users.find(u => u.role === 'teacher') || currentUser;
+      liveHostAvatar.src = teacher.avatar;
+      liveHostName.textContent = teacher.name;
+      liveStreamTitle.textContent = appData.liveTitle;
 
-    function toggleHudVisibility(force) {
-      hudVisible = typeof force === 'boolean' ? force : !hudVisible;
-      ['topHud', 'bottomHud'].forEach(id => document.getElementById(id).classList.toggle('hud-hidden', !hudVisible));
-      if (role === 'teacher') {
-        document.getElementById('teacherHudControls').classList.toggle('hud-hidden', !hudVisible);
+      const active = !!liveMediaStream || appData.liveActive;
+      liveStatusBadge.textContent = active ? 'مباشر' : 'متوقف';
+      liveTopStatusText.textContent = active ? 'البث المباشر قيد التشغيل' : 'البث متوقف حالياً';
+      liveStatusDot.className = `w-2.5 h-2.5 rounded-full ${active ? 'bg-rose-500 live-pulse' : 'bg-slate-500'}`;
+      liveSourceLabel.textContent = isScreenSharing ? 'الوضع: عرض اسكرين' : (liveMediaStream ? (liveFacingMode === 'environment' ? 'الوضع: كاميرا خلفية' : 'الوضع: كاميرا أمامية') : 'الوضع: جاهز');
+
+      joinPermissionBadge.textContent = appData.allowStudentJoin ? 'العامة • الطلبات مفتوحة' : 'الطلبات مغلقة';
+      joinPermBtnLabel.textContent = appData.allowStudentJoin ? 'إغلاق الطلبات' : 'فتح الطلبات';
+      joinPillBtn.classList.toggle('active', !appData.allowStudentJoin);
+
+      screenShareBtnLabel.textContent = isScreenSharing ? 'إيقاف الاسكرين' : 'عرض اسكرين';
+      screenPillBtn.classList.toggle('active', isScreenSharing);
+      flashBtnLabel.textContent = flashEnabled ? 'إطفاء الفلاش' : 'الفلاش';
+      flashPillBtn.classList.toggle('active', flashEnabled);
+      micBtnLabel.textContent = micMuted ? 'مكتوم' : 'الميكروفون';
+      micPillBtn.classList.toggle('active', micMuted);
+
+      if (appData.liveSharedImage) {
+        liveSharedImageEl.src = appData.liveSharedImage;
+        liveSharedImageOverlay.classList.remove('hidden');
+        hideLiveImageBtn.classList.toggle('hidden', currentUser?.role !== 'teacher');
+      } else {
+        liveSharedImageOverlay.classList.add('hidden');
       }
-      if (!hudVisible) toggleViewersPopover(false);
-      scheduleAutoHide();
+
+      // Viewers
+      const viewers = appData.liveViewers || [];
+      liveViewerCount.textContent = viewers.length;
+      livePopoverCount.textContent = viewers.length;
+      liveViewersList.innerHTML = viewers.length
+        ? viewers.map(v => `<div class="flex items-center justify-between bg-slate-900/80 rounded-xl px-2.5 py-1.5"><div><div class="font-bold text-white">${v.name}</div><div class="text-[10px] text-cyan-300">${v.grade}</div></div><span class="text-[10px] text-emerald-300">${v.joinedAt}</span></div>`).join('')
+        : '<div class="text-cyan-200/70 text-center py-2">لا يوجد طلاب متصلون.</div>';
+
+      // Teacher vs Student controls
+      if (currentUser?.role === 'teacher') {
+        startCameraLiveBtn.classList.toggle('hidden', !!liveMediaStream);
+        stopCameraLiveBtn.classList.toggle('hidden', !liveMediaStream);
+        liveAccessMessage.textContent = liveMediaStream ? 'البث نشط • انقر على الشاشة لإظهار/إخفاء الأدوات' : 'اضغط «بث مباشر» لفتح الكاميرا أو «عرض اسكرين» لمشاركة الشاشة.';
+        const reqs = appData.liveJoinRequests || [];
+        liveJoinReqCount.textContent = reqs.length;
+        liveJoinRequestsList.innerHTML = reqs.length ? reqs.map(r => `<div class="bg-slate-950/80 border border-cyan-400/25 rounded-xl p-3 flex items-center justify-between"><div><div class="font-bold text-white">${r.studentName}</div><div class="text-[11px] text-cyan-300">${r.status}</div></div><div class="flex gap-1.5"><button type="button" onclick="decideLiveJoinRequest(${r.studentId}, 'approved')" class="px-3 py-1 rounded-lg bg-emerald-500 text-slate-950 font-extrabold text-xs">موافقة</button><button type="button" onclick="decideLiveJoinRequest(${r.studentId}, 'rejected')" class="px-3 py-1 rounded-lg bg-rose-500/25 text-rose-200 text-xs">رفض</button></div></div>`).join('') : '<div class="text-cyan-300/70">لا توجد طلبات انضمام حالياً.</div>';
+      } else {
+        const myReq = (appData.liveJoinRequests || []).find(r => r.studentId === currentUser.id);
+        liveAccessMessage.textContent = appData.liveActive ? 'البث المباشر متاح الآن.' : 'بانتظار بدء المدرس للبث.';
+        requestJoinLiveBtn.disabled = !appData.liveActive || myReq?.status === 'pending';
+        requestJoinLiveBtn.classList.toggle('hidden', myReq?.status === 'approved');
+        leaveLiveBtn.classList.toggle('hidden', myReq?.status !== 'approved');
+      }
+
+      // Overlay + Sidebar Comments
+      const recent = appData.liveChat.slice(-4);
+      overlayCommentsFeed.innerHTML = recent.map(m => `<div class="live-chat-item rounded-2xl px-3 py-1.5 text-white shadow"><span class="text-[11px] font-extrabold text-cyan-300 ml-1.5">${m.sender}:</span><span class="text-xs">${m.text}</span></div>`).join('');
+      liveChatMessages.innerHTML = appData.liveChat.map(m => `<div class="p-2.5 rounded-xl ${m.role === 'teacher' ? 'bg-amber-500/20 border border-amber-300/40' : 'bg-slate-950/75 border border-cyan-400/20'}"><div class="text-[11px] font-bold ${m.role === 'teacher' ? 'text-amber-300' : 'text-cyan-300'}">${m.sender}</div><div class="text-xs text-white">${m.text}</div></div>`).join('');
+      liveChatCountBadge.textContent = appData.liveChat.length;
+      liveChatMessages.scrollTop = liveChatMessages.scrollHeight;
     }
 
-    function scheduleAutoHide() {
-      clearTimeout(autoHideTimer);
-      if (!hudVisible || !stream) return;
-      autoHideTimer = setTimeout(() => {
-        if (stream) toggleHudVisibility(false);
-      }, 4000);
-    }
-
-    function toggleOverlayChat() {
-      overlayChatVisible = !overlayChatVisible;
-      document.getElementById('overlayCommentsLayer').classList.toggle('hidden', !overlayChatVisible);
-    }
-
-    function renderHudState() {
-      const active = !!stream;
-      document.getElementById('liveStatusLabel').textContent = active ? 'مباشر' : 'متوقف';
-      document.getElementById('liveDot').classList.toggle('opacity-40', !active);
-      document.getElementById('startLiveBtn').classList.toggle('hidden', active);
-      document.getElementById('stopLiveBtn').classList.toggle('hidden', !active);
-
-      const modeText = isScreenSharing
-        ? 'الوضع: عرض اسكرين مباشر'
-        : active
-          ? (facingMode === 'environment' ? 'الوضع: كاميرا خلفية' : 'الوضع: كاميرا أمامية')
-          : 'الوضع: جاهز';
-      document.getElementById('sourceModeBadge').textContent = modeText;
-
-      document.getElementById('screenBtn').classList.toggle('active', isScreenSharing);
-      document.getElementById('screenText').textContent = isScreenSharing ? 'إيقاف الاسكرين' : 'عرض اسكرين';
-      document.getElementById('micBtn').classList.toggle('active', micMuted);
-      document.getElementById('micText').textContent = micMuted ? 'مكتوم' : 'الميكروفون';
-      document.getElementById('flashBtn').classList.toggle('active', flashOn);
-      document.getElementById('flashText').textContent = flashOn ? 'إطفاء الفلاش' : 'الفلاش';
-    }
-
-    async function startCamera() {
+    async function startTeacherCameraStream() {
       try {
-        if (stream) stream.getTracks().forEach(t => t.stop());
-        stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode }, audio: true });
-        stream.getAudioTracks().forEach(t => t.enabled = !micMuted);
-        isScreenSharing = false;
-        flashOn = false;
-        const video = document.getElementById('liveVideo');
-        video.srcObject = stream;
-        video.style.objectFit = 'cover';
-        video.classList.remove('hidden');
-        document.getElementById('idlePlaceholder').classList.add('hidden');
-        renderHudState();
-        scheduleAutoHide();
-      } catch {
-        alert('تعذر الوصول للكاميرا؛ تحقق من صلاحيات المتصفح.');
-      }
+        if (liveMediaStream) liveMediaStream.getTracks().forEach(t => t.stop());
+        liveMediaStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: liveFacingMode }, audio: true });
+        liveMediaStream.getAudioTracks().forEach(t => t.enabled = !micMuted);
+        isScreenSharing = false; flashEnabled = false;
+        liveCameraVideo.srcObject = liveMediaStream;
+        liveCameraVideo.style.objectFit = 'cover';
+        liveCameraVideo.classList.remove('hidden');
+        livePlaceholderBox.classList.add('hidden');
+        appData.liveActive = true;
+        saveData(); renderLive(); scheduleLiveAutoHide(); showToast('تم بدء البث المباشر!');
+      } catch { showToast('تعذر الوصول للكاميرا؛ تحقق من الصلاحيات.'); }
     }
 
     async function toggleScreenShare() {
-      if (isScreenSharing) {
-        await startCamera();
-        return;
-      }
+      if (isScreenSharing) { await startTeacherCameraStream(); return; }
       try {
-        if (!navigator.mediaDevices?.getDisplayMedia) {
-          alert('متصفحك الحالي لا يدعم مشاركة الشاشة.');
-          return;
-        }
         const screenStream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: true });
-        if (stream) stream.getTracks().forEach(t => t.stop());
-        stream = screenStream;
-        isScreenSharing = true;
-        flashOn = false;
-        const video = document.getElementById('liveVideo');
-        video.srcObject = stream;
-        video.style.objectFit = 'contain';
-        video.classList.remove('hidden');
-        document.getElementById('idlePlaceholder').classList.add('hidden');
-        screenStream.getVideoTracks()[0].onended = () => startCamera();
-        renderHudState();
-        scheduleAutoHide();
+        if (liveMediaStream) liveMediaStream.getTracks().forEach(t => t.stop());
+        liveMediaStream = screenStream; isScreenSharing = true; flashEnabled = false;
+        liveCameraVideo.srcObject = liveMediaStream;
+        liveCameraVideo.style.objectFit = 'contain';
+        liveCameraVideo.classList.remove('hidden');
+        livePlaceholderBox.classList.add('hidden');
+        appData.liveActive = true;
+        screenStream.getVideoTracks()[0].onended = () => startTeacherCameraStream();
+        saveData(); renderLive(); scheduleLiveAutoHide(); showToast('بدأ عرض الاسكرين داخل البث!');
       } catch {}
     }
 
-    async function flipCamera() {
-      facingMode = facingMode === 'user' ? 'environment' : 'user';
-      await startCamera();
-    }
+    async function switchLiveCamera() { liveFacingMode = liveFacingMode === 'user' ? 'environment' : 'user'; await startTeacherCameraStream(); }
 
-    async function toggleFlash() {
-      if (!stream || isScreenSharing) return;
-      const track = stream.getVideoTracks()[0];
+    async function toggleLiveFlash() {
+      if (!liveMediaStream || isScreenSharing) { showToast('افتح الكاميرا أولاً.'); return; }
+      const track = liveMediaStream.getVideoTracks()[0];
       const caps = track?.getCapabilities ? track.getCapabilities() : {};
-      if (!caps.torch) {
-        alert('الفلاش غير مدعوم في هذا الجهاز/المتصفح.');
-        return;
+      if (!caps.torch) { showToast('الفلاش غير مدعوم على هذا الجهاز.'); return; }
+      flashEnabled = !flashEnabled;
+      await track.applyConstraints({ advanced: [{ torch: flashEnabled }] });
+      renderLive();
+    }
+
+    function handleLiveImageUpload(e) {
+      const file = e.target.files?.[0]; if (!file) return;
+      const r = new FileReader(); r.onload = ev => { appData.liveSharedImage = ev.target.result; saveData(); renderLive(); }; r.readAsDataURL(file); e.target.value = '';
+    }
+    function hideLiveSharedImage() { appData.liveSharedImage = ''; saveData(); renderLive(); }
+
+    function stopTeacherCameraStream() {
+      clearTimeout(liveAutoHideTimer);
+      if (liveMediaStream) { liveMediaStream.getTracks().forEach(t => t.stop()); liveMediaStream = null; }
+      liveCameraVideo.srcObject = null; liveCameraVideo.classList.add('hidden'); livePlaceholderBox.classList.remove('hidden');
+      isScreenSharing = false; flashEnabled = false; appData.liveActive = false; appData.liveSharedImage = '';
+      toggleHudVisibility(true); saveData(); renderLive();
+    }
+
+    function toggleMicMute() { micMuted = !micMuted; if (liveMediaStream) liveMediaStream.getAudioTracks().forEach(t => t.enabled = !micMuted); renderLive(); }
+    function toggleStudentJoinPermission() { appData.allowStudentJoin = !appData.allowStudentJoin; saveData(); renderLive(); }
+    function updateLiveTitle() { const t = prompt('أدخل وصف / عنوان البث:', appData.liveTitle); if (t?.trim()) { appData.liveTitle = t.trim(); saveData(); renderLive(); } }
+    function decideLiveJoinRequest(studentId, decision) {
+      const req = appData.liveJoinRequests.find(r => r.studentId === studentId); if (!req) return;
+      req.status = decision;
+      if (decision === 'approved' && !appData.liveViewers.some(v => v.name === req.studentName)) {
+        appData.liveViewers.push({ name: req.studentName, grade: req.grade, joinedAt: 'الآن' });
       }
-      flashOn = !flashOn;
-      await track.applyConstraints({ advanced: [{ torch: flashOn }] });
-      renderHudState();
+      saveData(); renderLive();
     }
-
-    function toggleMic() {
-      micMuted = !micMuted;
-      if (stream) stream.getAudioTracks().forEach(t => t.enabled = !micMuted);
-      renderHudState();
+    function studentRequestJoinLive() {
+      appData.liveJoinRequests = appData.liveJoinRequests.filter(r => r.studentId !== currentUser.id);
+      appData.liveJoinRequests.unshift({ studentId: currentUser.id, studentName: currentUser.name, grade: currentUser.grade, status: 'pending' });
+      saveData(); renderLive(); showToast('تم إرسال طلب الانضمام.');
     }
+    function studentLeaveLive() { appData.liveJoinRequests = appData.liveJoinRequests.filter(r => r.studentId !== currentUser.id); saveData(); renderLive(); }
+    function raiseHand() { appData.liveChat.push({ sender: currentUser.name, role: currentUser.role, text: '✋ يرفع يده لطلب مداخلة!' }); saveData(); renderLive(); }
 
-    function handleImageShare(e) {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = ev => {
-        document.getElementById('sharedImageEl').src = ev.target.result;
-        document.getElementById('sharedImageLayer').classList.remove('hidden');
-      };
-      reader.readAsDataURL(file);
-      e.target.value = '';
-    }
-
-    function clearSharedImage() {
-      document.getElementById('sharedImageLayer').classList.add('hidden');
-      document.getElementById('sharedImageEl').src = '';
-    }
-
-    function editBroadcastTitle() {
-      const nextTitle = prompt('اكتب عنوان / وصف البث:', document.getElementById('stageTitleText').textContent);
-      if (nextTitle && nextTitle.trim()) {
-        document.getElementById('stageTitleText').textContent = nextTitle.trim();
+    function pushLiveChatText(text) {
+      if (!text.trim()) return;
+      appData.liveChat.push({ sender: currentUser.name, role: currentUser.role, text: text.trim() });
+      if (currentUser.role === 'student' && !appData.liveViewers.some(v => v.name === currentUser.name)) {
+        appData.liveViewers.push({ name: currentUser.name, grade: currentUser.grade, joinedAt: 'الآن' });
       }
+      saveData(); renderLive(); scheduleLiveAutoHide();
+    }
+    liveChatForm.addEventListener('submit', e => { e.preventDefault(); pushLiveChatText(liveChatInput.value); liveChatInput.value = ''; });
+    overlayLiveChatForm.addEventListener('submit', e => { e.preventDefault(); pushLiveChatText(overlayLiveChatInput.value); overlayLiveChatInput.value = ''; });
+
+    // Minimal CRUD helpers for remaining sections
+    function openVideoPlayer(id) { const v = appData.videos.find(x => x.id === id); if (!v) return; videoModalTitle.textContent = v.title; videoPlayerStage.innerHTML = v.url ? `<video class="w-full h-full" src="${v.url}" controls autoplay></video>` : `<div class="text-cyan-200 p-6">معاينة تجريبية للدرس.</div>`; videoModal.classList.remove('hidden'); }
+    function closeVideoModal() { videoPlayerStage.innerHTML = ''; videoModal.classList.add('hidden'); }
+    function openWrittenLessonModal(id) { const w = appData.writtenLessons.find(x => x.id === id); if (!w) return; wlModalTitle.textContent = w.title; wlModalMeta.textContent = w.branch; wlModalBody.textContent = w.content; writtenLessonModal.classList.remove('hidden'); }
+    function closeWrittenLessonModal() { writtenLessonModal.classList.add('hidden'); }
+    function openImageModalByIndex(idx) { currentImageIndex = idx; const img = visibleImagesList[idx]; if (!img) return; modalImgTitle.textContent = img.title; modalImgSrc.src = img.src; modalLikeCount.textContent = (img.likes || []).length; imageModal.classList.remove('hidden'); }
+    function closeImageModal() { imageModal.classList.add('hidden'); }
+    function stepImageModal(d) { currentImageIndex = (currentImageIndex + d + visibleImagesList.length) % visibleImagesList.length; openImageModalByIndex(currentImageIndex); }
+    function toggleLikeCurrentImage() { const img = visibleImagesList[currentImageIndex]; if (!img) return; img.likes = img.likes || []; const i = img.likes.indexOf(currentUser.name); if (i >= 0) img.likes.splice(i, 1); else img.likes.push(currentUser.name); saveData(); openImageModalByIndex(currentImageIndex); }
+    function shareCurrentImage() { showToast('تم نسخ رابط الصورة.'); }
+    function closeCropModal() { cropModal.classList.add('hidden'); }
+    function reopenCropperForCurrentAvatar() { cropImageEl.src = currentUser.avatar; cropModal.classList.remove('hidden'); }
+    function resetCropBox() {}
+    function applyCroppedAvatar() { closeCropModal(); showToast('تم تحديث الصورة.'); }
+    function closeEditStudentModal() { editStudentModal.classList.add('hidden'); }
+    function resetPkgForm() { editPkgId.value = ''; pkgName.value = ''; pkgPrice.value = ''; pkgDesc.value = ''; }
+
+    function renderAll() {
+      renderDashboardShelves(); renderQuickQuiz(); renderHomeLeaderboard(); renderLive();
+      videosContainer.innerHTML = appData.videos.map(v => `<div class="magic-glass p-4 rounded-2xl flex justify-between items-center"><div><div class="font-bold text-white">${v.title}</div><div class="text-xs text-cyan-300">${v.desc}</div></div><button onclick="openVideoPlayer(${v.id})" class="magic-btn px-4 py-2 rounded-xl text-xs font-bold text-white">مشاهدة</button></div>`).join('');
+      writtenLessonsGrid.innerHTML = appData.writtenLessons.map(w => `<div onclick="openWrittenLessonModal(${w.id})" class="magic-glass p-5 rounded-2xl cursor-pointer"><div class="font-bold text-white">${w.title}</div><div class="text-xs text-emerald-300 mt-1">${w.branch}</div></div>`).join('');
+      imagesGrid.innerHTML = appData.images.map((img, i) => `<div onclick="visibleImagesList=appData.images;openImageModalByIndex(${i})" class="magic-glass rounded-2xl overflow-hidden cursor-pointer"><img src="${img.src}" class="h-44 w-full object-cover"><div class="p-3 font-bold text-sm text-white">${img.title}</div></div>`).join('');
+      revisionsGrid.innerHTML = appData.revisions.map(r => `<div class="magic-glass p-5 rounded-2xl"><div class="font-bold text-white">${r.title}</div><div class="text-xs text-cyan-200 mt-1">${r.content}</div></div>`).join('');
+      examsGrid.innerHTML = appData.exams.map(ex => `<div class="magic-glass p-5 rounded-2xl space-y-2"><div class="font-bold text-amber-300">${ex.title}</div><div class="text-sm text-white">${ex.question}</div></div>`).join('');
+      assignedTestsList.innerHTML = appData.assignedTests.map(t => `<div class="magic-glass p-4 rounded-2xl"><div class="font-bold text-white">${t.title}</div><div class="text-xs text-cyan-200 mt-1">${t.questions}</div></div>`).join('');
+      homeworkList.innerHTML = appData.homeworks.map(h => `<div class="magic-glass p-4 rounded-2xl"><div class="font-bold text-white">${h.title}</div><div class="text-xs text-cyan-200 mt-1">${h.desc}</div></div>`).join('');
+      ratingsGrid.innerHTML = appData.ratings.map(r => `<div class="magic-glass p-4 rounded-2xl"><div class="font-bold text-white">${r.studentName} — ${r.score}/100</div><div class="text-xs text-cyan-200 mt-1">${r.note}</div></div>`).join('');
+      packagesList.innerHTML = appData.packages.map(p => `<div class="magic-glass p-4 rounded-2xl"><div class="font-bold text-white">${p.name}</div><div class="text-xs text-amber-300">${p.price}</div></div>`).join('');
+      studentsTableBody.innerHTML = appData.users.filter(u => u.role === 'student').map(s => `<tr><td class="p-3 font-bold text-white">${s.name}</td><td class="p-3 text-xs text-cyan-200">${s.phone || '-'}</td><td class="p-3 text-xs text-violet-300">${s.grade}</td><td class="p-3 text-xs font-mono">${s.username}</td><td class="p-3 text-xs">${s.package}</td><td class="p-3 text-xs text-emerald-300">نشط</td></tr>`).join('');
     }
 
-    function stopStream() {
-      clearTimeout(autoHideTimer);
-      if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
-      isScreenSharing = false;
-      flashOn = false;
-      const video = document.getElementById('liveVideo');
-      video.srcObject = null;
-      video.classList.add('hidden');
-      document.getElementById('idlePlaceholder').classList.remove('hidden');
-      toggleHudVisibility(true);
-      renderHudState();
-    }
-
-    function renderComments() {
-      const now = Date.now();
-      const overlayVisibleComments = comments.slice(-4).filter(c => now - c.time < 45000 || comments.length <= 2);
-
-      document.getElementById('overlayCommentsFeed').innerHTML = overlayVisibleComments.map(c => `
-        <div class="live-chat-item rounded-2xl px-3 py-1.5 text-white shadow">
-          <span class="text-[11px] font-extrabold text-cyan-300 ml-1.5">${c.author}:</span>
-          <span class="text-xs">${c.text}</span>
-        </div>
-      `).join('');
-
-      document.getElementById('sideChatFeed').innerHTML = comments.map(c => `
-        <div class="bg-slate-950/75 border border-white/10 rounded-xl p-2.5">
-          <div class="font-bold text-cyan-300 text-[11px]">${c.author}</div>
-          <div class="text-white mt-0.5">${c.text}</div>
-        </div>
-      `).join('');
-
-      document.getElementById('commentCountBadge').textContent = comments.length;
-    }
-
-    document.getElementById('overlayChatForm').addEventListener('submit', e => {
-      e.preventDefault();
-      const input = document.getElementById('overlayChatInput');
-      const text = input.value.trim();
-      if (!text) return;
-      comments.push({ author: role === 'teacher' ? 'أ. العرّاب' : 'طالب', text, time: Date.now() });
-      input.value = '';
-      renderComments();
-      scheduleAutoHide();
-    });
-
-    function seedSampleComment() {
-      const names = ['مريم عادل', 'عمر خالد', 'نورهان سعيد', 'كريم أشرف'];
-      const samples = [
-        'هل المفعول لأجله يأتي نكرة دائماً؟',
-        'شكراً يا عرّاب على الشرح المبسط!',
-        'ممكن تعيد مثال اسم الفاعل العامل؟'
-      ];
-      const name = names[Math.floor(Math.random() * names.length)];
-      if (!activeStudents.some(s => s.name === name)) {
-        activeStudents.push({ name, grade: '3 ثانوي', joinedAt: 'الآن' });
-        renderViewers();
-      }
-      comments.push({
-        author: name.split(' ')[0],
-        text: samples[Math.floor(Math.random() * samples.length)],
-        time: Date.now()
-      });
-      renderComments();
-    }
-
-    setInterval(renderComments, 5000);
-    renderViewers();
-    renderComments();
-    renderHudState();
+    (function restoreSessionOnLoad() {
+      const savedUserId = Number(localStorage.getItem(SESSION_USER_KEY));
+      if (!savedUserId) return;
+      const found = appData.users.find(u => u.id === savedUserId);
+      if (!found) return;
+      currentUser = found;
+      ensureHourlyQuizCounter(currentUser);
+      enterPlatform(true);
+    })();
   </script>
 </body>
 </html>
