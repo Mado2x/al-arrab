@@ -25,7 +25,6 @@
       background:
         radial-gradient(circle at 18% 15%, rgba(0, 240, 255, 0.14), transparent 36%),
         radial-gradient(circle at 82% 20%, rgba(139, 92, 246, 0.18), transparent 42%),
-        radial-gradient(circle at 50% 90%, rgba(14, 165, 233, 0.16), transparent 48%),
         linear-gradient(160deg, #02050d 0%, #061024 48%, #0a1430 100%);
       min-height: 100vh;
       color: #e6fbff;
@@ -40,75 +39,53 @@
       z-index: 0;
       pointer-events: none;
       background-image:
-        linear-gradient(to right, rgba(0, 240, 255, 0.055) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(0, 240, 255, 0.055) 1px, transparent 1px);
+        linear-gradient(to right, rgba(0, 240, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 240, 255, 0.05) 1px, transparent 1px);
       background-size: 46px 46px;
-      mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.92) 20%, transparent 95%);
     }
 
-    .scanline {
-      position: fixed;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      background: linear-gradient(to bottom, transparent 0%, rgba(0, 240, 255, 0.045) 50%, transparent 100%);
-      height: 140px;
-      animation: scanSweep 9s linear infinite;
-    }
-
-    @keyframes scanSweep {
-      0% { transform: translateY(-20vh); }
-      100% { transform: translateY(115vh); }
-    }
-
-    .sky-bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; transform: translateZ(0); }
+    .sky-bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
     .cloud {
       position: absolute;
-      background: radial-gradient(circle at 35% 35%, rgba(0, 240, 255, 0.14), rgba(139, 92, 246, 0.08) 58%, transparent 78%);
+      background: radial-gradient(circle at 35% 35%, rgba(0, 240, 255, 0.12), rgba(139, 92, 246, 0.06) 58%, transparent 78%);
       border-radius: 50%;
-      filter: blur(26px);
-      will-change: transform;
-      animation: floatCloud linear infinite;
+      filter: blur(22px);
+      animation: floatCloud 60s linear infinite;
     }
-    .cloud-1 { width: 540px; height: 220px; top: 4%; right: -140px; animation-duration: 52s; }
-    .cloud-2 { width: 660px; height: 260px; top: 34%; left: -200px; animation-duration: 68s; animation-direction: reverse; }
-    .cloud-3 { width: 480px; height: 200px; bottom: 8%; right: 14%; animation-duration: 58s; }
-    .cloud-4 { width: 600px; height: 240px; top: 64%; right: -110px; animation-duration: 62s; }
+    .cloud-1 { width: 480px; height: 200px; top: 4%; right: -140px; }
+    .cloud-2 { width: 540px; height: 220px; top: 38%; left: -180px; animation-direction: reverse; }
 
     @keyframes floatCloud {
-      0% { transform: translate3d(0, 0, 0) scale(1); }
-      50% { transform: translate3d(-70px, -14px, 0) scale(1.04); }
-      100% { transform: translate3d(0, 0, 0) scale(1); }
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(-50px, -10px, 0); }
     }
 
-    .star-bg { position: absolute; background: #99f6ff; border-radius: 50%; opacity: 0.7; animation: twinkle ease-in-out infinite; box-shadow: 0 0 8px rgba(0, 240, 255, 0.75); }
+    .star-bg { position: absolute; background: #99f6ff; border-radius: 50%; opacity: 0.7; animation: twinkle ease-in-out infinite; }
     @keyframes twinkle { 0%, 100% { opacity: 0.2; } 50% { opacity: 1; } }
 
     .magic-glass {
-      background: rgba(7, 17, 38, 0.88);
+      background: #071126;
       border: 1px solid var(--hud-border);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), inset 0 0 22px rgba(0, 240, 255, 0.05);
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-      clip-path: polygon(0 12px, 12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
     }
     @media (min-width: 1024px) {
-      .magic-glass-blur { background: rgba(8, 20, 44, 0.72); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
-    }
-    .magic-glass:hover {
-      border-color: rgba(0, 240, 255, 0.75);
-      box-shadow: 0 12px 34px rgba(0, 240, 255, 0.14), inset 0 0 24px rgba(139, 92, 246, 0.09);
-      transform: translateY(-2px);
+      .magic-glass {
+        background: rgba(7, 17, 38, 0.88);
+        transition: transform 0.2s ease, border-color 0.2s ease;
+      }
+      .magic-glass:hover {
+        border-color: rgba(0, 240, 255, 0.75);
+        transform: translateY(-2px);
+      }
     }
 
     .magic-btn {
       background: linear-gradient(135deg, #06b6d4 0%, #2563eb 52%, #7c3aed 100%);
-      box-shadow: 0 0 18px rgba(0, 240, 255, 0.35);
+      box-shadow: 0 0 14px rgba(0, 240, 255, 0.3);
       border: 1px solid rgba(165, 243, 252, 0.45);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-      position: relative;
-      overflow: hidden;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
-    .magic-btn:hover { transform: translateY(-1px) scale(1.01); box-shadow: 0 0 26px rgba(0, 240, 255, 0.65); }
+    .magic-btn:hover { transform: translateY(-1px); box-shadow: 0 0 22px rgba(0, 240, 255, 0.6); }
 
     .shelf-scroll {
       display: flex;
@@ -121,36 +98,33 @@
 
     .magic-ripple {
       position: fixed; border-radius: 50%; pointer-events: none; z-index: 9999;
-      border: 2px solid rgba(0, 240, 255, 0.95); transform: translate(-50%, -50%) scale(0);
-      animation: rippleAnim 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      border: 2px solid rgba(0, 240, 255, 0.9); transform: translate(-50%, -50%) scale(0);
+      animation: rippleAnim 0.55s ease-out forwards;
     }
-    @keyframes rippleAnim { 0% { width: 0; height: 0; opacity: 1; } 100% { width: 120px; height: 120px; opacity: 0; } }
+    @keyframes rippleAnim { 0% { width: 0; height: 0; opacity: 1; } 100% { width: 90px; height: 90px; opacity: 0; } }
 
     .magic-spark {
-      position: fixed; pointer-events: none; z-index: 9999; font-size: 14px; color: #67e8f9;
-      text-shadow: 0 0 10px #00f0ff;
-      animation: sparkFly 0.8s ease-out forwards;
+      position: fixed; pointer-events: none; z-index: 9999; font-size: 13px; color: #67e8f9;
+      animation: sparkFly 0.65s ease-out forwards;
     }
     @keyframes sparkFly {
-      0% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0deg); }
-      100% { opacity: 0; transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(0.2) rotate(160deg); }
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(0.2); }
     }
 
-    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: rgba(3, 7, 18, 0.85); }
     ::-webkit-scrollbar-thumb { background: rgba(0, 240, 255, 0.4); border-radius: 10px; }
-    ::-webkit-scrollbar-thumb:hover { background: rgba(0, 240, 255, 0.8); }
 
     .nav-item.active {
       background: linear-gradient(90deg, rgba(0, 240, 255, 0.22), rgba(124, 58, 237, 0.22));
       border-right: 4px solid #00f0ff; color: #ffffff;
-      box-shadow: inset 0 0 16px rgba(0, 240, 255, 0.16);
     }
 
     .live-pulse { animation: pulseRed 1.5s infinite; }
     @keyframes pulseRed {
       0% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.75); }
-      70% { box-shadow: 0 0 0 11px rgba(244, 63, 94, 0); }
+      70% { box-shadow: 0 0 0 10px rgba(244, 63, 94, 0); }
       100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0); }
     }
   </style>
@@ -158,12 +132,9 @@
 <body>
 
   <div class="sci-grid"></div>
-  <div class="scanline"></div>
   <div class="sky-bg" id="skyBg">
     <div class="cloud cloud-1"></div>
     <div class="cloud cloud-2"></div>
-    <div class="cloud cloud-3"></div>
-    <div class="cloud cloud-4"></div>
   </div>
 
   <div id="toast" class="fixed bottom-6 left-6 z-50 hidden">
@@ -175,7 +146,7 @@
 
   <!-- LOGIN SCREEN -->
   <div id="loginScreen" class="relative z-10 min-h-screen flex items-center justify-center p-4">
-    <div class="magic-glass magic-glass-blur w-full max-w-md rounded-3xl p-8 relative overflow-hidden">
+    <div class="magic-glass w-full max-w-md rounded-3xl p-8 relative overflow-hidden">
       <div class="text-center mb-8">
         <div class="w-20 h-20 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-cyan-400 via-blue-600 to-violet-600 flex items-center justify-center shadow-lg border border-cyan-200/50">
           <i class="fa-solid fa-atom text-4xl text-white"></i>
@@ -216,11 +187,11 @@
       <div class="mt-6 pt-5 border-t border-cyan-400/20 text-xs text-cyan-200 space-y-2">
         <p class="font-bold text-center text-cyan-100">بيانات تجريبية سريعة (اضغط للتعبئة):</p>
         <div class="grid grid-cols-2 gap-2">
-          <button type="button" onclick="fillDemo('admin', '1234')" class="bg-slate-950/70 hover:bg-cyan-900/40 border border-cyan-400/35 rounded-xl p-2.5 text-right transition">
+          <button type="button" onclick="fillDemo('admin', '1234')" class="bg-slate-950/70 hover:bg-cyan-900/40 border border-cyan-400/35 rounded-xl p-2.5 text-right">
             <div class="font-bold text-amber-300"><i class="fa-solid fa-crown ml-1"></i>المدرس (العرّاب)</div>
             <div class="text-[11px] opacity-80">User: admin | Pass: 1234</div>
           </button>
-          <button type="button" onclick="fillDemo('ahmed', '1234')" class="bg-slate-950/70 hover:bg-cyan-900/40 border border-cyan-400/35 rounded-xl p-2.5 text-right transition">
+          <button type="button" onclick="fillDemo('ahmed', '1234')" class="bg-slate-950/70 hover:bg-cyan-900/40 border border-cyan-400/35 rounded-xl p-2.5 text-right">
             <div class="font-bold text-cyan-300"><i class="fa-solid fa-graduation-cap ml-1"></i>حساب طالب</div>
             <div class="text-[11px] opacity-80">User: ahmed | Pass: 1234</div>
           </button>
@@ -231,56 +202,57 @@
 
   <!-- MAIN APP -->
   <div id="mainApp" class="relative z-10 hidden min-h-screen flex flex-col lg:flex-row">
-    <div id="mobileDrawerBackdrop" onclick="toggleMobileDrawer(false)" class="fixed inset-0 z-30 bg-slate-950/75 hidden lg:hidden"></div>
+    <div id="mobileDrawerBackdrop" onclick="toggleMobileDrawer(false)" class="fixed inset-0 z-30 bg-slate-950/80 hidden lg:hidden"></div>
 
-    <aside id="sidebarAside" class="fixed inset-y-0 right-0 w-72 max-w-[85vw] translate-x-full lg:translate-x-0 lg:static lg:w-72 magic-glass lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto flex flex-col justify-between border-l border-cyan-400/30 z-40 transition-none lg:transition-transform lg:duration-300">
+    <!-- LIGHTWEIGHT FULL-HEIGHT SCROLLABLE DRAWER -->
+    <aside id="sidebarAside" class="fixed inset-y-0 right-0 h-dvh w-72 max-w-[85vw] translate-x-full lg:translate-x-0 lg:static lg:w-72 bg-[#071126] lg:sticky lg:top-0 lg:h-screen overflow-y-auto overscroll-contain flex flex-col justify-between border-l border-cyan-400/35 z-40">
       <div>
-        <div class="p-5 flex items-center justify-between border-b border-cyan-400/20">
-          <div class="flex items-center gap-3">
-            <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-cyan-400 to-violet-600 flex items-center justify-center shadow-md">
-              <i class="fa-solid fa-atom text-xl text-white"></i>
+        <div class="p-4 flex items-center justify-between border-b border-cyan-400/20 sticky top-0 bg-[#071126] z-10">
+          <div class="flex items-center gap-2.5">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 to-violet-600 flex items-center justify-center shadow-md">
+              <i class="fa-solid fa-atom text-lg text-white"></i>
             </div>
             <div>
-              <h2 class="font-amiri text-2xl font-bold text-white leading-none">العرّاب</h2>
+              <h2 class="font-amiri text-xl font-bold text-white leading-none">العرّاب</h2>
               <span class="text-[11px] text-cyan-300">محطة البيان الفضائية</span>
             </div>
           </div>
-          <button type="button" onclick="toggleMobileDrawer(false)" class="lg:hidden text-cyan-200 text-xl p-1" aria-label="إغلاق القائمة">
+          <button type="button" onclick="toggleMobileDrawer(false)" class="lg:hidden w-9 h-9 rounded-xl bg-rose-500/20 text-rose-200 border border-rose-400/35 flex items-center justify-center text-lg" aria-label="إغلاق القائمة">
             <i class="fa-solid fa-xmark"></i>
           </button>
         </div>
 
-        <div class="p-4 mx-3 mt-4 rounded-2xl bg-slate-950/65 border border-cyan-400/25 flex items-center gap-3">
-          <img id="sidebarAvatar" src="" alt="avatar" class="w-12 h-12 rounded-full object-cover border-2 border-cyan-300">
+        <div class="p-3.5 mx-3 mt-3 rounded-2xl bg-slate-950/75 border border-cyan-400/25 flex items-center gap-3">
+          <img id="sidebarAvatar" src="" alt="avatar" class="w-11 h-11 rounded-full object-cover border-2 border-cyan-300 shrink-0">
           <div class="overflow-hidden">
-            <h3 id="sidebarName" class="font-bold text-sm text-white truncate"></h3>
-            <span id="sidebarRoleBadge" class="inline-block text-[11px] px-2 py-0.5 rounded-full bg-cyan-400/20 text-cyan-200 border border-cyan-300/35 mt-0.5"></span>
+            <h3 id="sidebarName" class="font-bold text-xs text-white truncate"></h3>
+            <span id="sidebarRoleBadge" class="inline-block text-[10px] px-2 py-0.5 rounded-full bg-cyan-400/20 text-cyan-200 border border-cyan-300/35 mt-0.5"></span>
           </div>
         </div>
 
-        <nav id="navLinks" class="p-3 space-y-1.5">
-          <button type="button" onclick="switchSection('dashboard')" data-sec="dashboard" class="nav-item active w-full flex items-center gap-3 px-4 py-3 rounded-xl text-cyan-100 hover:bg-cyan-400/15 font-bold text-sm transition"><i class="fa-solid fa-orbit w-5 text-cyan-300"></i><span>الرئيسية وساحة العرّاب</span></button>
-          <button type="button" onclick="switchSection('videos')" data-sec="videos" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-cyan-100 hover:bg-cyan-400/15 font-bold text-sm transition"><i class="fa-solid fa-circle-play w-5 text-cyan-300"></i><span>الفيديوهات والدروس</span></button>
-          <button type="button" onclick="switchSection('writtenLessons')" data-sec="writtenLessons" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-cyan-100 hover:bg-cyan-400/15 font-bold text-sm transition"><i class="fa-solid fa-file-lines w-5 text-emerald-300"></i><span>الدروس المكتوبة</span></button>
-          <button type="button" onclick="switchSection('images')" data-sec="images" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-cyan-100 hover:bg-cyan-400/15 font-bold text-sm transition"><i class="fa-solid fa-images w-5 text-cyan-300"></i><span>صور العرّاب</span></button>
-          <button type="button" onclick="switchSection('revisions')" data-sec="revisions" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-cyan-100 hover:bg-cyan-400/15 font-bold text-sm transition"><i class="fa-solid fa-book-open-reader w-5 text-cyan-300"></i><span>المراجعات والملخصات</span></button>
-          <button type="button" onclick="switchSection('exams')" data-sec="exams" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-cyan-100 hover:bg-cyan-400/15 font-bold text-sm transition"><i class="fa-solid fa-file-signature w-5 text-cyan-300"></i><span>الاختبارات المسندة والتفاعلية</span></button>
-          <button type="button" onclick="switchSection('homework')" data-sec="homework" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-cyan-100 hover:bg-cyan-400/15 font-bold text-sm transition"><i class="fa-solid fa-pen-to-square w-5 text-cyan-300"></i><span>الفروض والواجبات</span></button>
-          <button type="button" onclick="switchSection('ratings')" data-sec="ratings" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-cyan-100 hover:bg-cyan-400/15 font-bold text-sm transition"><i class="fa-solid fa-star w-5 text-amber-300"></i><span>تقييمات الطلبة ولوحة الشرف</span></button>
-          <button type="button" onclick="switchSection('live')" data-sec="live" class="nav-item w-full flex items-center justify-between px-4 py-3 rounded-xl text-cyan-100 hover:bg-cyan-400/15 font-bold text-sm transition">
+        <nav id="navLinks" class="p-3 space-y-1">
+          <button type="button" onclick="switchSection('dashboard')" data-sec="dashboard" class="nav-item active w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-cyan-100 hover:bg-cyan-400/15 font-bold text-xs"><i class="fa-solid fa-orbit w-5 text-cyan-300"></i><span>الرئيسية وساحة العرّاب</span></button>
+          <button type="button" onclick="switchSection('videos')" data-sec="videos" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-cyan-100 hover:bg-cyan-400/15 font-bold text-xs"><i class="fa-solid fa-circle-play w-5 text-cyan-300"></i><span>الفيديوهات والدروس</span></button>
+          <button type="button" onclick="switchSection('writtenLessons')" data-sec="writtenLessons" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-cyan-100 hover:bg-cyan-400/15 font-bold text-xs"><i class="fa-solid fa-file-lines w-5 text-emerald-300"></i><span>الدروس المكتوبة</span></button>
+          <button type="button" onclick="switchSection('images')" data-sec="images" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-cyan-100 hover:bg-cyan-400/15 font-bold text-xs"><i class="fa-solid fa-images w-5 text-cyan-300"></i><span>صور العرّاب</span></button>
+          <button type="button" onclick="switchSection('revisions')" data-sec="revisions" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-cyan-100 hover:bg-cyan-400/15 font-bold text-xs"><i class="fa-solid fa-book-open-reader w-5 text-cyan-300"></i><span>المراجعات والملخصات</span></button>
+          <button type="button" onclick="switchSection('exams')" data-sec="exams" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-cyan-100 hover:bg-cyan-400/15 font-bold text-xs"><i class="fa-solid fa-file-signature w-5 text-cyan-300"></i><span>الاختبارات المسندة والتفاعلية</span></button>
+          <button type="button" onclick="switchSection('homework')" data-sec="homework" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-cyan-100 hover:bg-cyan-400/15 font-bold text-xs"><i class="fa-solid fa-pen-to-square w-5 text-cyan-300"></i><span>الفروض والواجبات</span></button>
+          <button type="button" onclick="switchSection('ratings')" data-sec="ratings" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-cyan-100 hover:bg-cyan-400/15 font-bold text-xs"><i class="fa-solid fa-star w-5 text-amber-300"></i><span>تقييمات الطلبة ولوحة الشرف</span></button>
+          <button type="button" onclick="switchSection('live')" data-sec="live" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-cyan-100 hover:bg-cyan-400/15 font-bold text-xs">
             <div class="flex items-center gap-3"><i class="fa-solid fa-tower-broadcast w-5 text-rose-400"></i><span>البث المباشر</span></div>
             <span class="px-2 py-0.5 text-[10px] rounded-full bg-rose-500 text-white live-pulse">مباشر</span>
           </button>
-          <button type="button" id="navManageStudents" onclick="switchSection('studentsAdmin')" data-sec="studentsAdmin" class="nav-item hidden w-full flex items-center justify-between px-4 py-3 rounded-xl text-amber-200 hover:bg-amber-400/15 font-bold text-sm transition border border-amber-400/30 mt-2">
+          <button type="button" id="navManageStudents" onclick="switchSection('studentsAdmin')" data-sec="studentsAdmin" class="nav-item hidden w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-amber-200 hover:bg-amber-400/15 font-bold text-xs border border-amber-400/30 mt-1.5">
             <div class="flex items-center gap-3"><i class="fa-solid fa-users-gear w-5 text-amber-300"></i><span>إدارة الطلاب والباقات</span></div>
             <span id="pendingRequestsBadge" class="hidden px-2 py-0.5 text-[10px] rounded-full bg-amber-400 text-slate-950 font-extrabold">0</span>
           </button>
-          <button type="button" onclick="switchSection('profile')" data-sec="profile" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-cyan-100 hover:bg-cyan-400/15 font-bold text-sm transition"><i class="fa-solid fa-id-card w-5 text-cyan-300"></i><span>الصفحة الشخصية وكلمة المرور</span></button>
+          <button type="button" onclick="switchSection('profile')" data-sec="profile" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-cyan-100 hover:bg-cyan-400/15 font-bold text-xs"><i class="fa-solid fa-id-card w-5 text-cyan-300"></i><span>الصفحة الشخصية وكلمة المرور</span></button>
         </nav>
       </div>
 
-      <div class="p-4 border-t border-cyan-400/20 space-y-2.5" id="sidebarFooter">
-        <div class="bg-slate-950/70 border border-cyan-400/25 rounded-xl p-2.5 space-y-2">
+      <div class="p-3.5 border-t border-cyan-400/20 space-y-2 pb-6" id="sidebarFooter">
+        <div class="bg-slate-950/80 border border-cyan-400/25 rounded-xl p-2.5 space-y-1.5">
           <div class="flex items-center justify-between text-xs font-bold text-cyan-200">
             <span><i class="fa-solid fa-wave-square text-cyan-300 ml-1"></i>مؤثر النقر</span>
             <button type="button" onclick="previewSound()" class="text-[11px] px-2 py-0.5 rounded bg-cyan-500/30 text-white hover:bg-cyan-500/50">معاينة</button>
@@ -292,7 +264,7 @@
             <option value="mute">كتم الصوت</option>
           </select>
         </div>
-        <button type="button" onclick="logout()" class="w-full py-2.5 px-3 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/40 text-xs font-bold text-rose-200 flex items-center justify-center gap-2 transition">
+        <button type="button" onclick="logout()" class="w-full py-2.5 px-3 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/40 text-xs font-bold text-rose-200 flex items-center justify-center gap-2">
           <i class="fa-solid fa-right-from-bracket"></i><span>تسجيل الخروج</span>
         </button>
       </div>
@@ -499,7 +471,7 @@
         <div id="revisionsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
       </section>
 
-      <!-- 5. EXAMS (ASSIGNED TESTS 0-10 + QUICK MCQ) -->
+      <!-- 5. EXAMS -->
       <section id="sec-exams" class="app-section hidden space-y-8">
         <div id="teacherAssignedTestFormBox" class="magic-glass p-6 rounded-2xl hidden border-amber-300/40 space-y-4">
           <h3 class="font-bold text-lg text-amber-300 flex items-center gap-2"><i class="fa-solid fa-clipboard-check"></i> إسناد اختبار جديد للطلاب (تقييم من 0 إلى 10)</h3>
@@ -568,44 +540,68 @@
         <div id="ratingsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
       </section>
 
-      <!-- 8. LIVE STREAM (CAMERA + AUDIO + JOIN PERMISSION) -->
+      <!-- 8. LIVE STREAM (FLIP CAMERA + FLASH + SHOW IMAGE + APPROVE/REJECT JOIN REQUESTS) -->
       <section id="sec-live" class="app-section hidden space-y-6">
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div class="lg:col-span-2 magic-glass rounded-3xl overflow-hidden flex flex-col">
-            <div class="bg-slate-950/95 aspect-video relative flex flex-col items-center justify-center p-4 text-center border-b border-cyan-400/20">
-              <div class="absolute top-4 right-4 z-10 flex items-center gap-2 bg-rose-600/90 px-3 py-1 rounded-full text-xs font-bold text-white live-pulse">
-                <span class="w-2 h-2 rounded-full bg-white"></span>
-                <span id="liveStatusBadge">بث مباشر الآن</span>
+          <div class="lg:col-span-2 space-y-4">
+            <div class="magic-glass rounded-3xl overflow-hidden flex flex-col">
+              <div class="bg-slate-950/95 aspect-video relative flex flex-col items-center justify-center p-4 text-center border-b border-cyan-400/20">
+                <div class="absolute top-4 right-4 z-10 flex items-center gap-2 bg-rose-600/90 px-3 py-1 rounded-full text-xs font-bold text-white live-pulse">
+                  <span class="w-2 h-2 rounded-full bg-white"></span>
+                  <span id="liveStatusBadge">بث مباشر الآن</span>
+                </div>
+                <div class="absolute top-4 left-4 z-10 px-3 py-1 rounded-full text-xs font-bold border" id="joinPermissionBadge"></div>
+
+                <!-- LIVE CAMERA VIDEO -->
+                <video id="liveCameraVideo" autoplay playsinline class="hidden w-full h-full object-cover rounded-2xl"></video>
+
+                <!-- LIVE SHARED IMAGE OVERLAY -->
+                <div id="liveSharedImageOverlay" class="hidden absolute inset-3 z-20 bg-slate-950/95 rounded-2xl border border-cyan-400/50 flex flex-col items-center justify-center p-3">
+                  <img id="liveSharedImageEl" src="" alt="صورة الشرح" class="max-h-full max-w-full object-contain rounded-xl">
+                  <button type="button" id="hideLiveImageBtn" onclick="hideLiveSharedImage()" class="hidden absolute top-3 left-3 px-3 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-bold"><i class="fa-solid fa-xmark ml-1"></i>إخفاء الصورة</button>
+                </div>
+
+                <div id="livePlaceholderBox" class="flex flex-col items-center justify-center p-6">
+                  <div class="w-20 h-20 rounded-full bg-gradient-to-tr from-cyan-400 to-violet-600 flex items-center justify-center mb-4 border-2 border-cyan-200/60"><i class="fa-solid fa-microphone-lines text-3xl text-white"></i></div>
+                  <h3 id="liveStreamTitle" class="font-amiri text-2xl md:text-3xl font-bold text-white"></h3>
+                  <p id="liveAccessMessage" class="text-xs text-cyan-200 mt-2"></p>
+                </div>
               </div>
-              <div class="absolute top-4 left-4 z-10 px-3 py-1 rounded-full text-xs font-bold border" id="joinPermissionBadge"></div>
 
-              <video id="liveCameraVideo" autoplay playsinline class="hidden w-full h-full object-cover rounded-2xl"></video>
+              <div class="p-4 flex flex-wrap items-center justify-between gap-2.5 bg-slate-950/75">
+                <div id="teacherLiveControls" class="hidden flex flex-wrap gap-2">
+                  <button type="button" id="startCameraLiveBtn" onclick="startTeacherCameraStream()" class="magic-btn px-3.5 py-2 rounded-xl text-xs font-extrabold text-white"><i class="fa-solid fa-video ml-1"></i>فتح الكاميرا</button>
+                  <button type="button" id="stopCameraLiveBtn" onclick="stopTeacherCameraStream()" class="hidden px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-xs font-extrabold text-white"><i class="fa-solid fa-video-slash ml-1"></i>إيقاف البث</button>
+                  <button type="button" onclick="switchLiveCamera()" class="px-3 py-2 rounded-xl bg-cyan-500/20 border border-cyan-300/40 text-xs font-bold text-cyan-100"><i class="fa-solid fa-camera-rotate ml-1"></i>قلب الكاميرا</button>
+                  <button type="button" onclick="toggleLiveFlash()" class="px-3 py-2 rounded-xl bg-amber-500/20 border border-amber-300/40 text-xs font-bold text-amber-200"><i class="fa-solid fa-bolt ml-1"></i><span id="flashBtnLabel">الفلاش</span></button>
+                  <label class="px-3 py-2 rounded-xl bg-emerald-500/20 border border-emerald-300/40 text-xs font-bold text-emerald-200 cursor-pointer">
+                    <i class="fa-solid fa-image ml-1"></i>عرض صورة
+                    <input type="file" id="liveImageFileInput" accept="image/*" class="hidden" onchange="handleLiveImageUpload(event)">
+                  </label>
+                  <button type="button" onclick="toggleMicMute()" class="px-3 py-2 rounded-xl bg-cyan-500/20 border border-cyan-300/40 text-xs font-bold text-cyan-100"><i class="fa-solid fa-microphone ml-1"></i><span id="micBtnLabel">كتم الصوت</span></button>
+                  <button type="button" onclick="toggleStudentJoinPermission()" class="px-3 py-2 rounded-xl bg-amber-500/25 border border-amber-300/40 text-xs font-bold text-amber-200"><i class="fa-solid fa-user-shield ml-1"></i><span id="joinPermBtnLabel">السماح بالطلبات</span></button>
+                  <button type="button" onclick="updateLiveTitle()" class="px-3 py-2 rounded-xl bg-violet-500/25 border border-violet-300/40 text-xs font-bold text-violet-100">تغيير العنوان</button>
+                </div>
 
-              <div id="livePlaceholderBox" class="flex flex-col items-center justify-center p-6">
-                <div class="w-20 h-20 rounded-full bg-gradient-to-tr from-cyan-400 to-violet-600 flex items-center justify-center mb-4 border-2 border-cyan-200/60"><i class="fa-solid fa-microphone-lines text-3xl text-white"></i></div>
-                <h3 id="liveStreamTitle" class="font-amiri text-2xl md:text-3xl font-bold text-white"></h3>
-                <p id="liveAccessMessage" class="text-xs text-cyan-200 mt-2"></p>
+                <div id="studentLiveControls" class="hidden flex flex-wrap items-center gap-2">
+                  <button type="button" id="requestJoinLiveBtn" onclick="studentRequestJoinLive()" class="magic-btn px-4 py-2 rounded-xl text-xs font-extrabold text-white"><i class="fa-solid fa-hand-pointer ml-1"></i>طلب انضمام للبث</button>
+                  <button type="button" id="leaveLiveBtn" onclick="studentLeaveLive()" class="hidden px-4 py-2 rounded-xl bg-rose-500/25 border border-rose-400/40 text-xs font-bold text-rose-200">مغادرة البث</button>
+                  <button type="button" onclick="raiseHand()" class="px-4 py-2 rounded-xl bg-cyan-400/20 border border-cyan-300/40 text-xs font-bold text-white">رفع اليد للمداخلة</button>
+                </div>
               </div>
             </div>
 
-            <div class="p-4 flex flex-wrap items-center justify-between gap-3 bg-slate-950/75">
-              <div id="teacherLiveControls" class="hidden flex flex-wrap gap-2">
-                <button type="button" id="startCameraLiveBtn" onclick="startTeacherCameraStream()" class="magic-btn px-4 py-2 rounded-xl text-xs font-extrabold text-white"><i class="fa-solid fa-video ml-1"></i>فتح الكاميرا وبدء البث</button>
-                <button type="button" id="stopCameraLiveBtn" onclick="stopTeacherCameraStream()" class="hidden px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-xs font-extrabold text-white"><i class="fa-solid fa-video-slash ml-1"></i>إيقاف البث</button>
-                <button type="button" onclick="toggleMicMute()" class="px-3.5 py-2 rounded-xl bg-cyan-500/20 border border-cyan-300/40 text-xs font-bold text-cyan-100"><i class="fa-solid fa-microphone ml-1"></i><span id="micBtnLabel">كتم الصوت</span></button>
-                <button type="button" onclick="toggleStudentJoinPermission()" class="px-3.5 py-2 rounded-xl bg-amber-500/25 border border-amber-300/40 text-xs font-bold text-amber-200"><i class="fa-solid fa-user-shield ml-1"></i><span id="joinPermBtnLabel">السماح للطلاب بالانضمام</span></button>
-                <button type="button" onclick="updateLiveTitle()" class="px-3.5 py-2 rounded-xl bg-violet-500/25 border border-violet-300/40 text-xs font-bold text-violet-100">تغيير العنوان</button>
+            <!-- TEACHER LIVE JOIN REQUESTS PANEL -->
+            <div id="teacherLiveRequestsPanel" class="hidden magic-glass p-4 rounded-2xl border-amber-300/40 space-y-3">
+              <div class="flex items-center justify-between">
+                <h4 class="font-bold text-sm text-amber-300 flex items-center gap-2"><i class="fa-solid fa-user-clock"></i> طلبات انضمام الطلاب للبث المباشر</h4>
+                <span id="liveJoinReqCount" class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-200 text-xs font-bold">0</span>
               </div>
-
-              <div id="studentLiveControls" class="hidden flex flex-wrap items-center gap-2">
-                <button type="button" id="joinLiveBtn" onclick="studentJoinLive()" class="magic-btn px-4 py-2 rounded-xl text-xs font-extrabold text-white"><i class="fa-solid fa-door-open ml-1"></i>انضمام إلى البث</button>
-                <button type="button" id="leaveLiveBtn" onclick="studentLeaveLive()" class="hidden px-4 py-2 rounded-xl bg-rose-500/25 border border-rose-400/40 text-xs font-bold text-rose-200">مغادرة البث</button>
-                <button type="button" onclick="raiseHand()" class="px-4 py-2 rounded-xl bg-cyan-400/20 border border-cyan-300/40 text-xs font-bold text-white">رفع اليد للمداخلة</button>
-              </div>
+              <div id="liveJoinRequestsList" class="space-y-2 text-xs"></div>
             </div>
           </div>
 
-          <div class="magic-glass rounded-3xl flex flex-col h-[460px]">
+          <div class="magic-glass rounded-3xl flex flex-col h-[500px]">
             <div class="p-4 border-b border-cyan-400/20 font-bold text-sm text-white">المحادثة المباشرة</div>
             <div id="liveChatMessages" class="flex-1 p-4 overflow-y-auto space-y-3 text-sm"></div>
             <form id="liveChatForm" class="p-3 border-t border-cyan-400/20 flex gap-2">
@@ -803,15 +799,9 @@
   <div id="cropModal" class="fixed inset-0 z-50 bg-slate-950/90 hidden flex items-center justify-center p-4">
     <div class="max-w-xl w-full magic-glass rounded-3xl p-5 md:p-6 space-y-4">
       <div class="flex items-center justify-between"><h4 class="font-bold text-white text-base"><i class="fa-solid fa-crop-simple text-cyan-300 ml-2"></i>تحديد وقص الصورة الشخصية بحرية</h4><button type="button" onclick="closeCropModal()" class="w-8 h-8 rounded-full bg-rose-500 text-white"><i class="fa-solid fa-xmark"></i></button></div>
-      <p class="text-xs text-cyan-200 text-center">اسحب المربع لتحريك منطقة القص، أو اسحب المقابض لتكبير/تصغير المربع على الجزء الذي تريده</p>
       <div id="cropWorkspace" class="relative w-full h-[320px] md:h-[380px] rounded-2xl overflow-hidden bg-slate-950 border border-cyan-400/30 flex items-center justify-center select-none touch-none">
         <img id="cropImageEl" src="" alt="crop" class="max-w-full max-h-full object-contain pointer-events-none select-none">
         <div id="cropBox" class="absolute border-2 border-cyan-300 shadow-[0_0_0_9999px_rgba(2,6,23,0.72)] cursor-move" style="left: 20%; top: 15%; width: 60%; height: 70%;">
-          <div class="w-full h-full grid grid-cols-3 grid-rows-3 pointer-events-none">
-            <div class="border border-white/15"></div><div class="border border-white/15"></div><div class="border border-white/15"></div>
-            <div class="border border-white/15"></div><div class="border border-white/15"></div><div class="border border-white/15"></div>
-            <div class="border border-white/15"></div><div class="border border-white/15"></div><div class="border border-white/15"></div>
-          </div>
           <span data-handle="nw" class="crop-handle absolute -top-2 -left-2 w-4 h-4 rounded-full bg-cyan-400 border-2 border-white cursor-nwse-resize"></span>
           <span data-handle="ne" class="crop-handle absolute -top-2 -right-2 w-4 h-4 rounded-full bg-cyan-400 border-2 border-white cursor-nesw-resize"></span>
           <span data-handle="sw" class="crop-handle absolute -bottom-2 -left-2 w-4 h-4 rounded-full bg-cyan-400 border-2 border-white cursor-nesw-resize"></span>
@@ -898,9 +888,9 @@
 
     (function initStars() {
       const sky = document.getElementById('skyBg');
-      for (let i = 0; i < 42; i++) {
+      for (let i = 0; i < 28; i++) {
         const star = document.createElement('div'); star.className = 'star-bg';
-        const size = Math.random() * 2.5 + 1.2;
+        const size = Math.random() * 2.2 + 1.2;
         star.style.width = size + 'px'; star.style.height = size + 'px';
         star.style.top = Math.random() * 100 + '%'; star.style.left = Math.random() * 100 + '%';
         star.style.animationDuration = (Math.random() * 3 + 2) + 's'; sky.appendChild(star);
@@ -908,21 +898,11 @@
     })();
 
     document.addEventListener('click', (e) => {
-      if (e.target.closest('#cropWorkspace')) return;
+      if (e.target.closest('#cropWorkspace') || e.target.closest('#sidebarAside')) return;
       playMagicEffect(false);
       const ripple = document.createElement('div'); ripple.className = 'magic-ripple';
       ripple.style.left = e.clientX + 'px'; ripple.style.top = e.clientY + 'px';
-      document.body.appendChild(ripple); setTimeout(() => ripple.remove(), 700);
-      const icons = ['✦', '✧', '★', '✨'];
-      for (let i = 0; i < 4; i++) {
-        const spark = document.createElement('span'); spark.className = 'magic-spark';
-        spark.textContent = icons[Math.floor(Math.random() * icons.length)];
-        spark.style.left = e.clientX + 'px'; spark.style.top = e.clientY + 'px';
-        const angle = (Math.PI * 2 * i) / 4, dist = 30 + Math.random() * 30;
-        spark.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
-        spark.style.setProperty('--ty', Math.sin(angle) * dist + 'px');
-        document.body.appendChild(spark); setTimeout(() => spark.remove(), 800);
-      }
+      document.body.appendChild(ripple); setTimeout(() => ripple.remove(), 550);
     });
 
     function showToast(msg) {
@@ -970,14 +950,17 @@
       ratings: [{ id: 601, studentName: 'أحمد طارق السعيد', score: 99, note: 'أداء استثنائي في النحو!' }],
       liveTitle: 'المراجعة الفضائية المباشرة: أسرار البلاغة والنحو',
       liveActive: false,
-      allowStudentJoin: false,
+      allowStudentJoin: true,
+      liveSharedImage: '',
+      liveJoinRequests: [],
       liveChat: [{ sender: 'أ. العرّاب', role: 'teacher', text: 'أهلاً بكم يا أبطال، جاهزون لبدء الشرح؟' }]
     };
 
-    let appData = JSON.parse(localStorage.getItem('arrabPlatformData_v10_full')) || defaultData;
+    let appData = JSON.parse(localStorage.getItem('arrabPlatformData_v11_full')) || defaultData;
     appData.pendingProfileRequests = appData.pendingProfileRequests || [];
     appData.writtenLessons = appData.writtenLessons || defaultData.writtenLessons;
     appData.assignedTests = appData.assignedTests || defaultData.assignedTests;
+    appData.liveJoinRequests = appData.liveJoinRequests || [];
 
     let currentUser = null, currentVideoFilter = 'all', currentImageIndex = 0, visibleImagesList = [];
     let homeLessonsExpanded = false, quickQuizIndex = 0, quickQuizFeedback = '';
@@ -985,7 +968,7 @@
     let betweenQuestionsSec = 0, quizInterval = null;
     let currentHourSlot = getCurrentHourSlot();
     let isMobileDrawerOpen = false;
-    let liveMediaStream = null, micMuted = false, studentJoinedLive = false;
+    let liveMediaStream = null, micMuted = false, liveFacingMode = 'user', flashEnabled = false;
 
     function getCurrentHourSlot() {
       const d = new Date();
@@ -993,7 +976,7 @@
     }
 
     function saveData() {
-      try { localStorage.setItem('arrabPlatformData_v10_full', JSON.stringify(appData)); }
+      try { localStorage.setItem('arrabPlatformData_v11_full', JSON.stringify(appData)); }
       catch (e) { showToast('تنبيه: حجم البيانات تجاوز مساحة المتصفح.'); }
     }
 
@@ -1054,7 +1037,7 @@
       loginScreen.classList.add('hidden'); mainApp.classList.remove('hidden');
       toggleMobileDrawer(false);
       const isTeacher = currentUser.role === 'teacher';
-      ['navManageStudents', 'teacherVideoFormBox', 'teacherWrittenLessonFormBox', 'teacherAssignedTestFormBox', 'teacherImageFormBox', 'teacherRevisionFormBox', 'teacherExamFormBox', 'teacherHwFormBox', 'teacherRatingFormBox', 'teacherLiveControls'].forEach(id => document.getElementById(id).classList.toggle('hidden', !isTeacher));
+      ['navManageStudents', 'teacherVideoFormBox', 'teacherWrittenLessonFormBox', 'teacherAssignedTestFormBox', 'teacherImageFormBox', 'teacherRevisionFormBox', 'teacherExamFormBox', 'teacherHwFormBox', 'teacherRatingFormBox', 'teacherLiveControls', 'teacherLiveRequestsPanel'].forEach(id => document.getElementById(id).classList.toggle('hidden', !isTeacher));
       studentLiveControls.classList.toggle('hidden', isTeacher);
       vidGradeFilter.classList.toggle('hidden', !isTeacher);
       currentHourSlot = getCurrentHourSlot();
@@ -1300,7 +1283,7 @@
     }
     function closeWrittenLessonModal() { writtenLessonModal.classList.add('hidden'); }
 
-    // Assigned Tests (0-10 grading + notes)
+    // Assigned Tests
     function populateAssignedStudentSelect() {
       const students = appData.users.filter(u => u.role === 'student');
       assignStudentId.innerHTML = `<option value="all">جميع طلاب الصف المختار</option>` + students.map(s => `<option value="${s.id}">${s.name} (${s.grade})</option>`).join('');
@@ -1409,44 +1392,106 @@
     addRatingForm.addEventListener('submit', (e) => { e.preventDefault(); appData.ratings.unshift({ id: Date.now(), studentName: ratingStudentSelect.value, score: ratingScore.value, note: ratingNote.value.trim() }); saveData(); e.target.reset(); renderRatings(); renderHomeLeaderboard(); showToast('تم رصد التقييم!'); });
     function renderRatings() { const students = appData.users.filter(u => u.role === 'student'); ratingStudentSelect.innerHTML = students.map(s => `<option value="${s.name}">${s.name}</option>`).join(''); ratingsGrid.innerHTML = appData.ratings.map(r => `<div class="magic-glass p-5 rounded-2xl space-y-2"><div class="flex justify-between"><h4 class="font-bold text-white">${r.studentName}</h4><span class="text-xs font-bold text-amber-300">${r.score}/100</span></div><p class="text-xs text-cyan-100 bg-slate-950/60 p-3 rounded-xl">«${r.note}»</p></div>`).join(''); }
 
-    // Live Stream (Camera + Audio + Join Permission)
+    // Live Stream (Flip Camera + Flash + Share Image + Approve/Reject Student Join Requests)
     function renderLive() {
       liveStreamTitle.textContent = appData.liveTitle;
       liveStatusBadge.textContent = appData.liveActive ? 'بث مباشر نشط' : 'بث متوقف حالياً';
-      joinPermissionBadge.textContent = appData.allowStudentJoin ? 'الانضمام متاح للطلاب' : 'الانضمام مغلق (بانتظار إذن المدرس)';
+      joinPermissionBadge.textContent = appData.allowStudentJoin ? 'استقبال طلبات الانضمام مفتوح' : 'طلبات الانضمام مغلقة';
       joinPermissionBadge.className = `absolute top-4 left-4 z-10 px-3 py-1 rounded-full text-xs font-bold border ${appData.allowStudentJoin ? 'bg-emerald-500/25 border-emerald-300/50 text-emerald-200' : 'bg-amber-500/20 border-amber-300/40 text-amber-200'}`;
-      joinPermBtnLabel.textContent = appData.allowStudentJoin ? 'إغلاق الانضمام للطلاب' : 'السماح للطلاب بالانضمام';
+      joinPermBtnLabel.textContent = appData.allowStudentJoin ? 'إغلاق الطلبات' : 'فتح الطلبات';
+
+      if (appData.liveSharedImage) {
+        liveSharedImageEl.src = appData.liveSharedImage;
+        liveSharedImageOverlay.classList.remove('hidden');
+        hideLiveImageBtn.classList.toggle('hidden', currentUser?.role !== 'teacher');
+      } else {
+        liveSharedImageOverlay.classList.add('hidden');
+      }
 
       if (currentUser?.role === 'teacher') {
         startCameraLiveBtn.classList.toggle('hidden', !!liveMediaStream);
         stopCameraLiveBtn.classList.toggle('hidden', !liveMediaStream);
-        liveAccessMessage.textContent = liveMediaStream ? 'الكاميرا والميكروفون يعملان الآن.' : 'اضغط على «فتح الكاميرا وبدء البث» لبدء الشرح بالصوت والصورة.';
+        liveAccessMessage.textContent = liveMediaStream ? 'الكاميرا والميكروفون يعملان الآن.' : 'اضغط على «فتح الكاميرا» لبدء الشرح بالصوت والصورة.';
+        renderLiveJoinRequests();
       } else {
+        const myReq = (appData.liveJoinRequests || []).find(r => r.studentId === currentUser.id);
+        const isApproved = myReq && myReq.status === 'approved';
+        const isPending = myReq && myReq.status === 'pending';
+
         if (!appData.liveActive) {
           liveAccessMessage.textContent = 'لم يبدأ المدرس البث المباشر بعد.';
-          joinLiveBtn.disabled = true;
+          requestJoinLiveBtn.disabled = true;
+          requestJoinLiveBtn.innerHTML = `<i class="fa-solid fa-clock ml-1"></i>بانتظار بدء البث`;
+        } else if (isApproved) {
+          liveAccessMessage.textContent = 'وافق المدرس على انضمامك إلى البث المباشر.';
+          requestJoinLiveBtn.classList.add('hidden');
+          leaveLiveBtn.classList.remove('hidden');
+        } else if (isPending) {
+          liveAccessMessage.textContent = 'تم إرسال طلبك؛ بانتظار موافقة المدرس...';
+          requestJoinLiveBtn.disabled = true;
+          requestJoinLiveBtn.innerHTML = `<i class="fa-solid fa-hourglass-half ml-1"></i>بانتظار موافقة المدرس`;
         } else if (!appData.allowStudentJoin) {
-          liveAccessMessage.textContent = 'البث يعمل، لكن المدرس لم يسمح بالانضمام بعد.';
-          joinLiveBtn.disabled = true;
+          liveAccessMessage.textContent = 'المدرس أغلق استقبال طلبات الانضمام حالياً.';
+          requestJoinLiveBtn.disabled = true;
+          requestJoinLiveBtn.innerHTML = `<i class="fa-solid fa-lock ml-1"></i>الانضمام مغلق`;
         } else {
-          liveAccessMessage.textContent = studentJoinedLive ? 'أنت منضم إلى البث المباشر.' : 'سمح لك المدرس بالانضمام — اضغط «انضمام إلى البث».';
-          joinLiveBtn.disabled = studentJoinedLive;
+          liveAccessMessage.textContent = myReq?.status === 'rejected' ? 'تم رفض طلبك السابق؛ يمكنك طلب الانضمام مجدداً.' : 'اضغط «طلب انضمام للبث» لإرسال طلب موافقة للمدرس.';
+          requestJoinLiveBtn.disabled = false;
+          requestJoinLiveBtn.classList.remove('hidden');
+          leaveLiveBtn.classList.add('hidden');
+          requestJoinLiveBtn.innerHTML = `<i class="fa-solid fa-hand-pointer ml-1"></i>طلب انضمام للبث`;
         }
-        joinLiveBtn.classList.toggle('hidden', studentJoinedLive);
-        leaveLiveBtn.classList.toggle('hidden', !studentJoinedLive);
       }
 
       liveChatMessages.innerHTML = appData.liveChat.map(m => `<div class="p-2.5 rounded-xl ${m.role === 'teacher' ? 'bg-amber-500/20 border border-amber-300/40' : 'bg-slate-950/75 border border-cyan-400/20'}"><div class="text-[11px] font-bold ${m.role === 'teacher' ? 'text-amber-300' : 'text-cyan-300'}">${m.sender}</div><div class="text-xs text-white">${m.text}</div></div>`).join('');
       liveChatMessages.scrollTop = liveChatMessages.scrollHeight;
     }
 
+    function renderLiveJoinRequests() {
+      const reqs = appData.liveJoinRequests || [];
+      liveJoinReqCount.textContent = reqs.length;
+      if (!reqs.length) {
+        liveJoinRequestsList.innerHTML = `<div class="text-cyan-300/70">لا توجد طلبات انضمام من الطلاب حالياً.</div>`;
+        return;
+      }
+      liveJoinRequestsList.innerHTML = reqs.map(r => `
+        <div class="bg-slate-950/80 border border-cyan-400/25 rounded-xl p-3 flex items-center justify-between gap-2">
+          <div>
+            <div class="font-bold text-white">${r.studentName}</div>
+            <div class="text-[11px] text-cyan-300">${r.grade} • الحالة: ${r.status === 'approved' ? 'مقبول' : r.status === 'rejected' ? 'مرفوض' : 'بانتظار القرار'}</div>
+          </div>
+          <div class="flex gap-1.5">
+            <button type="button" onclick="decideLiveJoinRequest(${r.studentId}, 'approved')" class="px-3 py-1.5 rounded-lg bg-emerald-500 text-slate-950 font-extrabold text-xs">موافقة</button>
+            <button type="button" onclick="decideLiveJoinRequest(${r.studentId}, 'rejected')" class="px-3 py-1.5 rounded-lg bg-rose-500/25 text-rose-200 font-bold text-xs">رفض</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function decideLiveJoinRequest(studentId, decision) {
+      const req = (appData.liveJoinRequests || []).find(r => r.studentId === studentId);
+      if (!req) return;
+      req.status = decision;
+      appData.liveChat.push({
+        sender: 'أ. العرّاب',
+        role: 'teacher',
+        text: decision === 'approved' ? `✅ تمت الموافقة على انضمام الطالب ${req.studentName} للبث.` : `❌ تم رفض طلب انضمام الطالب ${req.studentName}.`
+      });
+      saveData(); renderLive();
+      showToast(decision === 'approved' ? `تمت الموافقة على ${req.studentName}` : `تم رفض طلب ${req.studentName}`);
+    }
+
     async function startTeacherCameraStream() {
       try {
         if (!navigator.mediaDevices?.getUserMedia) { showToast('المتصفح لا يدعم تشغيل الكاميرا.'); return; }
-        liveMediaStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+        if (liveMediaStream) liveMediaStream.getTracks().forEach(t => t.stop());
+        liveMediaStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: liveFacingMode }, audio: true });
+        liveMediaStream.getAudioTracks().forEach(t => t.enabled = !micMuted);
         liveCameraVideo.srcObject = liveMediaStream;
         liveCameraVideo.classList.remove('hidden');
         livePlaceholderBox.classList.add('hidden');
+        flashEnabled = false;
+        flashBtnLabel.textContent = 'الفلاش';
         appData.liveActive = true;
         saveData(); renderLive(); showToast('تم فتح الكاميرا وبدء البث المباشر!');
       } catch (err) {
@@ -1454,13 +1499,63 @@
       }
     }
 
+    async function switchLiveCamera() {
+      liveFacingMode = liveFacingMode === 'user' ? 'environment' : 'user';
+      if (liveMediaStream) {
+        await startTeacherCameraStream();
+        showToast(liveFacingMode === 'environment' ? 'تم التحويل إلى الكاميرا الخلفية.' : 'تم التحويل إلى الكاميرا الأمامية.');
+      } else {
+        showToast('افتح الكاميرا أولاً للتبديل بين الأمامية والخلفية.');
+      }
+    }
+
+    async function toggleLiveFlash() {
+      if (!liveMediaStream) { showToast('افتح الكاميرا أولاً لتشغيل الفلاش.'); return; }
+      const videoTrack = liveMediaStream.getVideoTracks()[0];
+      if (!videoTrack) return;
+      const caps = videoTrack.getCapabilities ? videoTrack.getCapabilities() : {};
+      if (!caps.torch) {
+        showToast('الفلاش غير مدعوم على هذه الكاميرا (اقلب للكاميرا الخلفية).');
+        return;
+      }
+      try {
+        flashEnabled = !flashEnabled;
+        await videoTrack.applyConstraints({ advanced: [{ torch: flashEnabled }] });
+        flashBtnLabel.textContent = flashEnabled ? 'إطفاء الفلاش' : 'الفلاش';
+        showToast(flashEnabled ? 'تم تشغيل الفلاش.' : 'تم إطفاء الفلاش.');
+      } catch (e) {
+        showToast('تعذر التحكم في الفلاش على هذا المتصفح.');
+      }
+    }
+
+    function handleLiveImageUpload(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        appData.liveSharedImage = ev.target.result;
+        saveData(); renderLive();
+        showToast('تم عرض الصورة على شاشة البث أمام الطلاب.');
+      };
+      reader.readAsDataURL(file);
+      e.target.value = '';
+    }
+
+    function hideLiveSharedImage() {
+      appData.liveSharedImage = '';
+      saveData(); renderLive();
+      showToast('تم إخفاء الصورة والعودة للكاميرا.');
+    }
+
     function stopTeacherCameraStream() {
       if (liveMediaStream) { liveMediaStream.getTracks().forEach(t => t.stop()); liveMediaStream = null; }
       liveCameraVideo.srcObject = null;
       liveCameraVideo.classList.add('hidden');
       livePlaceholderBox.classList.remove('hidden');
+      flashEnabled = false;
+      flashBtnLabel.textContent = 'الفلاش';
       appData.liveActive = false;
-      studentJoinedLive = false;
+      appData.liveSharedImage = '';
       saveData(); renderLive();
     }
 
@@ -1475,17 +1570,22 @@
     function toggleStudentJoinPermission() {
       appData.allowStudentJoin = !appData.allowStudentJoin;
       saveData(); renderLive();
-      showToast(appData.allowStudentJoin ? 'تم السماح للطلاب بالانضمام للبث.' : 'تم إغلاق انضمام الطلاب للبث.');
+      showToast(appData.allowStudentJoin ? 'تم فتح استقبال طلبات الانضمام.' : 'تم إغلاق طلبات الانضمام.');
     }
 
-    function studentJoinLive() {
-      if (!appData.liveActive || !appData.allowStudentJoin) { showToast('الانضمام غير متاح حالياً.'); return; }
-      studentJoinedLive = true;
-      appData.liveChat.push({ sender: currentUser.name, role: 'student', text: '🎥 انضم إلى البث المباشر.' });
-      saveData(); renderLive(); showToast('تم انضمامك إلى البث المباشر!');
+    function studentRequestJoinLive() {
+      if (!appData.liveActive || !appData.allowStudentJoin) { showToast('الطلبات مغلقة حالياً.'); return; }
+      appData.liveJoinRequests = (appData.liveJoinRequests || []).filter(r => r.studentId !== currentUser.id);
+      appData.liveJoinRequests.unshift({ studentId: currentUser.id, studentName: currentUser.name, grade: currentUser.grade, status: 'pending' });
+      appData.liveChat.push({ sender: currentUser.name, role: 'student', text: '🙋‍♂️ أرسل طلب انضمام إلى البث المباشر.' });
+      saveData(); renderLive(); showToast('تم إرسال طلب الانضمام للمدرس!');
     }
 
-    function studentLeaveLive() { studentJoinedLive = false; renderLive(); showToast('غادرت البث المباشر.'); }
+    function studentLeaveLive() {
+      appData.liveJoinRequests = (appData.liveJoinRequests || []).filter(r => r.studentId !== currentUser.id);
+      saveData(); renderLive(); showToast('غادرت البث المباشر.');
+    }
+
     liveChatForm.addEventListener('submit', (e) => { e.preventDefault(); const val = liveChatInput.value.trim(); if (!val) return; appData.liveChat.push({ sender: currentUser.name, role: currentUser.role, text: val }); liveChatInput.value = ''; saveData(); renderLive(); });
     function updateLiveTitle() { const t = prompt('عنوان البث الجديد:', appData.liveTitle); if (t?.trim()) { appData.liveTitle = t.trim(); saveData(); renderLive(); showToast('تم تحديث عنوان البث!'); } }
     function raiseHand() { appData.liveChat.push({ sender: currentUser.name, role: currentUser.role, text: '✋ يرفع يده لطلب مداخلة صوتية!' }); saveData(); renderLive(); showToast('تم إرسال طلب رفع اليد!'); }
