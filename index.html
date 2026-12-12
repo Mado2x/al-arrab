@@ -266,7 +266,11 @@
           <div class="max-w-2xl">
             <span class="px-3 py-1 rounded-full bg-sky-400/20 border border-sky-300/40 text-sky-200 text-xs font-bold"><i class="fa-solid fa-sparkles ml-1"></i> العام الدراسي 2026 - 2027</span>
             <h2 class="font-amiri text-3xl md:text-4xl font-bold text-white mt-3 leading-snug">«إِنَّ مَعَ الْعُسْرِ يُسْرًا» — نحو القمة مع العرّاب في اللغة العربية</h2>
-            <p class="text-sky-100/90 text-sm md:text-base mt-3 leading-relaxed">موجز شامل لكل ما يخص صفك الدراسي من اختبارات، واجبات، مراجعات، وصور العرّاب في مكان واحد.</p>
+            <p class="text-sky-100/90 text-sm md:text-base mt-3 leading-relaxed">اختر القسم الذي تريد البدء به من القائمة أو من البطاقات السريعة بالأسفل.</p>
+            <div class="flex flex-wrap gap-3 mt-6">
+              <button type="button" onclick="switchSection('videos')" class="magic-btn px-5 py-2.5 rounded-xl font-bold text-sm text-white"><i class="fa-solid fa-play ml-1"></i> ابدأ الدروس</button>
+              <button type="button" onclick="switchSection('live')" class="px-5 py-2.5 rounded-xl font-bold text-sm bg-rose-500/25 hover:bg-rose-500/40 border border-rose-400/40 text-rose-100"><i class="fa-solid fa-tower-broadcast ml-1"></i> البث المباشر</button>
+            </div>
           </div>
         </div>
 
@@ -277,23 +281,22 @@
           <div onclick="switchSection('homework')" class="magic-glass p-5 rounded-2xl cursor-pointer"><div class="text-2xl font-black text-white" id="statHomework">0</div><div class="text-xs text-sky-200 mt-1">واجبات صفك</div></div>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div class="magic-glass p-6 rounded-2xl space-y-3">
-            <div class="flex items-center justify-between border-b border-sky-300/20 pb-3"><h3 class="font-bold text-amber-300 text-base"><i class="fa-solid fa-file-signature ml-2"></i>موجز الاختبارات</h3><button type="button" onclick="switchSection('exams')" class="text-xs text-sky-300 hover:underline">عرض الكل</button></div>
-            <div id="digestExams" class="space-y-2.5 text-xs"></div>
-          </div>
-          <div class="magic-glass p-6 rounded-2xl space-y-3">
-            <div class="flex items-center justify-between border-b border-sky-300/20 pb-3"><h3 class="font-bold text-emerald-300 text-base"><i class="fa-solid fa-pen-to-square ml-2"></i>موجز الواجبات</h3><button type="button" onclick="switchSection('homework')" class="text-xs text-sky-300 hover:underline">عرض الكل</button></div>
-            <div id="digestHomework" class="space-y-2.5 text-xs"></div>
-          </div>
-          <div class="magic-glass p-6 rounded-2xl space-y-3">
-            <div class="flex items-center justify-between border-b border-sky-300/20 pb-3"><h3 class="font-bold text-sky-300 text-base"><i class="fa-solid fa-book-open-reader ml-2"></i>موجز المراجعات</h3><button type="button" onclick="switchSection('revisions')" class="text-xs text-sky-300 hover:underline">عرض الكل</button></div>
-            <div id="digestRevisions" class="space-y-2.5 text-xs"></div>
-          </div>
-          <div class="magic-glass p-6 rounded-2xl space-y-3">
-            <div class="flex items-center justify-between border-b border-sky-300/20 pb-3"><h3 class="font-bold text-indigo-300 text-base"><i class="fa-solid fa-images ml-2"></i>موجز صور العرّاب</h3><button type="button" onclick="switchSection('images')" class="text-xs text-sky-300 hover:underline">عرض الكل</button></div>
-            <div id="digestImages" class="space-y-2.5 text-xs"></div>
-          </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <button type="button" onclick="switchSection('revisions')" class="magic-glass p-6 rounded-2xl text-right space-y-2">
+            <div class="text-sky-300 text-2xl"><i class="fa-solid fa-book-open-reader"></i></div>
+            <div class="font-bold text-white text-base">المراجعات والملخصات</div>
+            <div class="text-xs text-sky-200">الانتقال إلى مراجعات صفك الدراسي</div>
+          </button>
+          <button type="button" onclick="switchSection('ratings')" class="magic-glass p-6 rounded-2xl text-right space-y-2">
+            <div class="text-amber-300 text-2xl"><i class="fa-solid fa-star"></i></div>
+            <div class="font-bold text-white text-base">تقييمات الطلبة ولوحة الشرف</div>
+            <div class="text-xs text-sky-200">الانتقال إلى التقييمات والدرجات</div>
+          </button>
+          <button type="button" onclick="switchSection('profile')" class="magic-glass p-6 rounded-2xl text-right space-y-2">
+            <div class="text-emerald-300 text-2xl"><i class="fa-solid fa-id-card"></i></div>
+            <div class="font-bold text-white text-base">الصفحة الشخصية وكلمة المرور</div>
+            <div class="text-xs text-sky-200">تعديل بياناتك وصورتك وكلمة المرور</div>
+          </button>
         </div>
       </section>
 
@@ -583,7 +586,20 @@
   </div>
 
   <script>
-    const GRADES = ['الصف الأول الثانوي', 'الصف الثاني الثانوي', 'الصف الثالث الثانوي'];
+    const GRADES = [
+      'الصف الأول الابتدائي',
+      'الصف الثاني الابتدائي',
+      'الصف الثالث الابتدائي',
+      'الصف الرابع الابتدائي',
+      'الصف الخامس الابتدائي',
+      'الصف السادس الابتدائي',
+      'الصف الأول الإعدادي',
+      'الصف الثاني الإعدادي',
+      'الصف الثالث الإعدادي',
+      'الصف الأول الثانوي',
+      'الصف الثاني الثانوي',
+      'الصف الثالث الثانوي'
+    ];
     let soundPreset = localStorage.getItem('arrabSoundPreset') || 'chime';
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     const audioCtx = AudioCtx ? new AudioCtx() : null;
@@ -786,7 +802,7 @@
     addImageForm.addEventListener('submit', (e) => {
       e.preventDefault();
       const title = imgTitle.value.trim(), branch = imgBranch.value, grade = imgGrade.value, file = imgFileInput.files?.[0];
-      const saveImg = (src) => { appData.images.unshift({ id: Date.now(), title, branch, grade, date: new Date().toISOString().split('T')[0], src, likes: [], comments: [] }); saveData(); e.target.reset(); renderImages(); renderDigest(); updateStats(); showToast('تم نشر الصورة في صور العرّاب!'); };
+      const saveImg = (src) => { appData.images.unshift({ id: Date.now(), title, branch, grade, date: new Date().toISOString().split('T')[0], src, likes: [], comments: [] }); saveData(); e.target.reset(); renderImages(); updateStats(); showToast('تم نشر الصورة في صور العرّاب!'); };
       if (file) { const r = new FileReader(); r.onload = ev => saveImg(ev.target.result); r.readAsDataURL(file); } else saveImg('https://images.unsplash.com/photo-1516979187457-637abb4f9353?w=800&q=80');
     });
 
@@ -829,16 +845,16 @@
     cropBox.addEventListener('pointerup', () => { freeCrop.mode = null; });
     function applyCroppedAvatar() { const { imgRect } = getWorkspaceAndImageBounds(); const natW = cropImageEl.naturalWidth || 1, natH = cropImageEl.naturalHeight || 1; const sx = ((freeCrop.box.left - imgRect.left) / imgRect.width) * natW, sy = ((freeCrop.box.top - imgRect.top) / imgRect.height) * natH, sw = (freeCrop.box.width / imgRect.width) * natW, sh = (freeCrop.box.height / imgRect.height) * natH; const canvas = document.createElement('canvas'); canvas.width = Math.max(120, Math.round(sw)); canvas.height = Math.max(120, Math.round(sh)); canvas.getContext('2d').drawImage(cropImageEl, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height); currentUser.avatar = canvas.toDataURL('image/jpeg', 0.9); const i = appData.users.findIndex(u => u.id === currentUser.id); if (i !== -1) appData.users[i] = currentUser; saveData(); refreshUserUI(); closeCropModal(); showToast('تم قص وحفظ الجزء المحدد!'); }
 
-    addRevisionForm.addEventListener('submit', (e) => { e.preventDefault(); appData.revisions.unshift({ id: Date.now(), title: revTitle.value.trim(), tag: revTag.value.trim(), grade: revGrade.value, content: revContent.value.trim() }); saveData(); e.target.reset(); renderRevisions(); renderDigest(); updateStats(); showToast('تم نشر المراجعة!'); });
+    addRevisionForm.addEventListener('submit', (e) => { e.preventDefault(); appData.revisions.unshift({ id: Date.now(), title: revTitle.value.trim(), tag: revTag.value.trim(), grade: revGrade.value, content: revContent.value.trim() }); saveData(); e.target.reset(); renderRevisions(); updateStats(); showToast('تم نشر المراجعة!'); });
     function renderRevisions() { revisionsGrid.innerHTML = appData.revisions.filter(r => matchesGrade(r.grade)).map(r => `<div class="magic-glass p-6 rounded-2xl space-y-3"><div class="flex justify-between"><span class="px-3 py-1 rounded-full bg-sky-400/20 text-xs font-bold text-sky-200">${r.tag} • ${r.grade || 'الكل'}</span>${currentUser.role === 'teacher' ? `<button onclick="deleteItem('revisions', ${r.id})" class="text-rose-400 text-xs"><i class="fa-solid fa-trash"></i></button>` : ''}</div><h4 class="font-bold text-lg text-white">${r.title}</h4><p class="text-sm text-sky-100/90 bg-slate-950/35 p-4 rounded-xl">${r.content}</p></div>`).join(''); }
 
-    addExamForm.addEventListener('submit', (e) => { e.preventDefault(); appData.exams.unshift({ id: Date.now(), title: examTitle.value.trim(), grade: examGrade.value, question: examQuestion.value.trim(), options: [examOpt1.value.trim(), examOpt2.value.trim(), examOpt3.value.trim()], correct: parseInt(examCorrect.value) }); saveData(); e.target.reset(); renderExams(); renderDigest(); updateStats(); showToast('تم نشر الاختبار!'); });
+    addExamForm.addEventListener('submit', (e) => { e.preventDefault(); appData.exams.unshift({ id: Date.now(), title: examTitle.value.trim(), grade: examGrade.value, question: examQuestion.value.trim(), options: [examOpt1.value.trim(), examOpt2.value.trim(), examOpt3.value.trim()], correct: parseInt(examCorrect.value) }); saveData(); e.target.reset(); renderExams(); updateStats(); showToast('تم نشر الاختبار!'); });
     function renderExams() { examsGrid.innerHTML = appData.exams.filter(ex => matchesGrade(ex.grade)).map(ex => `<div class="magic-glass p-6 rounded-2xl space-y-4"><div class="flex justify-between"><h4 class="font-bold text-amber-300">${ex.title} <span class="text-[11px] text-sky-300">(${ex.grade || 'الكل'})</span></h4>${currentUser.role === 'teacher' ? `<button onclick="deleteItem('exams', ${ex.id})" class="text-rose-400 text-xs"><i class="fa-solid fa-trash"></i></button>` : ''}</div><p class="font-bold text-white text-sm">${ex.question}</p><div class="space-y-2">${ex.options.map((opt, idx) => `<button onclick="checkExamAnswer(${ex.id}, ${idx}, ${ex.correct})" class="w-full text-right p-3 rounded-xl bg-slate-900/50 hover:bg-sky-500/25 border border-sky-300/25 text-xs font-bold text-sky-100">${idx + 1}. ${opt}</button>`).join('')}</div><div id="examResult-${ex.id}" class="text-xs font-bold hidden"></div></div>`).join(''); }
     function checkExamAnswer(examId, chosen, correct) { const box = document.getElementById(`examResult-${examId}`); box.classList.remove('hidden'); box.className = chosen === correct ? 'text-xs font-bold text-emerald-300 bg-emerald-950/60 p-2.5 rounded-xl' : 'text-xs font-bold text-rose-300 bg-rose-950/60 p-2.5 rounded-xl'; box.textContent = chosen === correct ? 'أحسنت! إجابة صحيحة.' : 'إجابة غير دقيقة، حاول مرة أخرى.'; }
 
-    addHwForm.addEventListener('submit', (e) => { e.preventDefault(); appData.homeworks.unshift({ id: Date.now(), title: hwTitle.value.trim(), grade: hwGrade.value, due: hwDue.value, desc: hwDesc.value.trim(), submissions: [] }); saveData(); e.target.reset(); renderHomework(); renderDigest(); updateStats(); showToast('تم إرسال الواجب!'); });
+    addHwForm.addEventListener('submit', (e) => { e.preventDefault(); appData.homeworks.unshift({ id: Date.now(), title: hwTitle.value.trim(), grade: hwGrade.value, due: hwDue.value, desc: hwDesc.value.trim(), submissions: [] }); saveData(); e.target.reset(); renderHomework(); updateStats(); showToast('تم إرسال الواجب!'); });
     function renderHomework() { homeworkList.innerHTML = appData.homeworks.filter(hw => matchesGrade(hw.grade)).map(hw => { const done = hw.submissions.includes(currentUser.name); return `<div class="magic-glass p-5 rounded-2xl flex flex-col md:flex-row md:items-center justify-between gap-4"><div><h4 class="font-bold text-white">${hw.title} <span class="text-xs text-amber-300">(${hw.due})</span> <span class="text-[11px] text-sky-300">[${hw.grade || 'الكل'}]</span></h4><p class="text-xs text-sky-200 mt-1">${hw.desc}</p></div>${currentUser.role === 'student' ? `<button onclick="submitHomework(${hw.id})" class="px-4 py-2 rounded-xl text-xs font-bold ${done ? 'bg-emerald-500/30 text-emerald-200' : 'magic-btn text-white'}">${done ? 'تم التسليم' : 'تسليم الواجب'}</button>` : `<button onclick="deleteItem('homeworks', ${hw.id})" class="px-3 py-2 rounded-xl bg-rose-500/20 text-rose-300 text-xs">حذف</button>`}</div>`; }).join(''); }
-    function submitHomework(hwId) { const hw = appData.homeworks.find(h => h.id === hwId); if (!hw.submissions.includes(currentUser.name)) { hw.submissions.push(currentUser.name); saveData(); renderHomework(); renderDigest(); showToast('تم تسجيل التسليم!'); } }
+    function submitHomework(hwId) { const hw = appData.homeworks.find(h => h.id === hwId); if (!hw.submissions.includes(currentUser.name)) { hw.submissions.push(currentUser.name); saveData(); renderHomework(); showToast('تم تسجيل التسليم!'); } }
 
     addRatingForm.addEventListener('submit', (e) => { e.preventDefault(); appData.ratings.unshift({ id: Date.now(), studentName: ratingStudentSelect.value, score: ratingScore.value, note: ratingNote.value.trim() }); saveData(); e.target.reset(); renderRatings(); showToast('تم رصد التقييم!'); });
     function renderRatings() { const students = appData.users.filter(u => u.role === 'student'); ratingStudentSelect.innerHTML = students.map(s => `<option value="${s.name}">${s.name}</option>`).join(''); ratingsGrid.innerHTML = appData.ratings.map(r => `<div class="magic-glass p-5 rounded-2xl space-y-2"><div class="flex justify-between"><h4 class="font-bold text-white">${r.studentName}</h4><span class="text-xs font-bold text-amber-300">${r.score}/100</span></div><p class="text-xs text-sky-100 bg-sky-950/40 p-3 rounded-xl">«${r.note}»</p></div>`).join(''); }
@@ -864,16 +880,8 @@
     changePasswordForm.addEventListener('submit', (e) => { e.preventDefault(); if (oldPassInput.value !== currentUser.password) { showToast('كلمة المرور الحالية غير صحيحة!'); return; } currentUser.password = newPassInput.value.trim(); const i = appData.users.findIndex(u => u.id === currentUser.id); if (i !== -1) appData.users[i] = currentUser; saveData(); e.target.reset(); showToast('تم تغيير كلمة المرور!'); });
     function deleteItem(col, id) { appData[col] = appData[col].filter(x => x.id !== id); saveData(); renderAll(); showToast('تم الحذف.'); }
 
-    function renderDigest() {
-      const exams = appData.exams.filter(x => matchesGrade(x.grade)).slice(0, 3), hws = appData.homeworks.filter(x => matchesGrade(x.grade)).slice(0, 3), revs = appData.revisions.filter(x => matchesGrade(x.grade)).slice(0, 3), imgs = appData.images.filter(x => matchesGrade(x.grade)).slice(0, 3);
-      digestExams.innerHTML = exams.length ? exams.map(e => `<div class="bg-slate-900/55 p-3 rounded-xl border border-sky-300/15"><div class="font-bold text-white">${e.title}</div><div class="text-sky-300 mt-0.5">${e.question}</div></div>`).join('') : '<div class="text-sky-300/70">لا توجد اختبارات.</div>';
-      digestHomework.innerHTML = hws.length ? hws.map(h => `<div class="bg-slate-900/55 p-3 rounded-xl border border-sky-300/15 flex justify-between"><div><div class="font-bold text-white">${h.title}</div><div class="text-amber-300">آخر موعد: ${h.due}</div></div><span class="text-emerald-300 font-bold">${h.submissions.includes(currentUser.name) ? 'تم التسليم' : 'بانتظار الحل'}</span></div>`).join('') : '<div class="text-sky-300/70">لا توجد واجبات.</div>';
-      digestRevisions.innerHTML = revs.length ? revs.map(r => `<div class="bg-slate-900/55 p-3 rounded-xl border border-sky-300/15"><div class="font-bold text-white">${r.title}</div><div class="text-sky-200 mt-0.5 line-clamp-2">${r.content}</div></div>`).join('') : '<div class="text-sky-300/70">لا توجد مراجعات.</div>';
-      digestImages.innerHTML = imgs.length ? imgs.map(i => `<div class="bg-slate-900/55 p-3 rounded-xl border border-sky-300/15 flex items-center gap-3"><img src="${i.src}" class="w-12 h-12 rounded-lg object-cover"><div><div class="font-bold text-white">${i.title}</div><div class="text-sky-300">${i.branch} • ${(i.likes || []).length} إعجاب</div></div></div>`).join('') : '<div class="text-sky-300/70">لا توجد صور.</div>';
-    }
-
     function updateStats() { statVideos.textContent = appData.videos.filter(v => matchesGrade(v.grade)).length; statImages.textContent = appData.images.filter(i => matchesGrade(i.grade)).length; statExams.textContent = appData.exams.filter(e => matchesGrade(e.grade)).length; statHomework.textContent = appData.homeworks.filter(h => matchesGrade(h.grade)).length; }
-    function renderAll() { populatePackageSelects(); updateStats(); renderDigest(); renderVideos(); renderImages(); renderRevisions(); renderExams(); renderHomework(); renderRatings(); renderLive(); if (currentUser.role === 'teacher') { renderPackages(); renderStudentsAdmin(); } }
+    function renderAll() { populatePackageSelects(); updateStats(); renderVideos(); renderImages(); renderRevisions(); renderExams(); renderHomework(); renderRatings(); renderLive(); if (currentUser.role === 'teacher') { renderPackages(); renderStudentsAdmin(); } }
   </script>
 </body>
 </html>
