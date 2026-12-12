@@ -295,14 +295,15 @@
           <div id="homeLessonsShelf" class="shelf-scroll"></div>
         </div>
 
-        <!-- اختبارات سريعة محكومة -->
+        <!-- اختبارات سريعة محكومة (20 سؤالاً تتجدد كل ساعة) -->
         <div class="magic-glass p-5 md:p-6 rounded-3xl border-amber-300/40 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3 border-b border-sky-300/20 pb-3">
             <div>
-              <h2 class="text-lg md:text-xl font-extrabold text-amber-300 flex items-center gap-2"><i class="fa-solid fa-shield-halved"></i>اختبارات سريعة محكومة (تحدي العرّاب)</h2>
-              <p class="text-xs text-sky-200">15 ثانية لكل سؤال • خصم نقاط على الخطأ • حد يومي لمنع الغش والنقر العشوائي</p>
+              <h2 class="text-lg md:text-xl font-extrabold text-amber-300 flex items-center gap-2"><i class="fa-solid fa-shield-halved"></i>اختبارات سريعة محكومة (20 سؤالاً / ساعة)</h2>
+              <p class="text-xs text-sky-200">+10 نقاط للصحيح • -5 نقاط للخطأ • 15 ثانية لكل سؤال • تتجدد تلقائياً كل ساعة</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
+              <span class="px-3 py-1.5 rounded-xl bg-indigo-500/25 border border-indigo-300/40 text-xs font-extrabold text-indigo-100"><i class="fa-solid fa-rotate ml-1"></i>تجديد بعد: <span id="hourlyRenewCountdown">60:00</span></span>
               <span class="px-3 py-1.5 rounded-xl bg-rose-500/20 border border-rose-300/40 text-xs font-extrabold text-rose-200"><i class="fa-solid fa-stopwatch ml-1"></i><span id="quickQuizTimer">15</span>ث</span>
               <span class="px-3 py-1.5 rounded-xl bg-sky-500/20 border border-sky-300/40 text-xs font-extrabold text-sky-200">الدقة: <span id="quickQuizAccuracy">0%</span></span>
               <span class="px-3 py-1.5 rounded-xl bg-amber-400/20 border border-amber-300/40 text-xs font-extrabold text-amber-200">نقاطك: <span id="quickQuizPoints">0</span></span>
@@ -351,7 +352,7 @@
         </div>
       </section>
 
-      <!-- باقي الأقسام بدون تغيير -->
+      <!-- باقي الأقسام -->
       <section id="sec-videos" class="app-section hidden space-y-6">
         <div id="teacherVideoFormBox" class="magic-glass p-6 rounded-2xl hidden border-amber-300/40">
           <h3 class="font-bold text-lg text-amber-300 mb-4 flex items-center gap-2"><i class="fa-solid fa-cloud-arrow-up"></i> إضافة فيديو جديد</h3>
@@ -628,15 +629,31 @@
     ];
 
     const QUICK_QUIZ_BANK = [
-      { q: 'ما إعراب (طالبًا) في: «حضر الطلاب إلا طالبًا»؟', opts: ['مستثنى منصوب', 'بدل مرفوع', 'مفعول به'], ans: 0, pts: 15, penalty: 10 },
-      { q: '«العلمُ نورٌ» — ما نوع الخبر في الجملة؟', opts: ['خبر مفرد', 'خبر جملة اسمية', 'شبه جملة'], ans: 0, pts: 15, penalty: 10 },
-      { q: 'أيٌّ من الآتي يُعدّ من المحسنات البديعية اللفظية؟', opts: ['الجناس', 'الطباق', 'المقابلة'], ans: 0, pts: 20, penalty: 12 },
-      { q: 'في قولنا: «الكتابُ خيرُ جليسٍ»، ما نوع التشبيه؟', opts: ['تشبيه بليغ', 'تشبيه تمثيلي', 'تشبيه ضمني'], ans: 0, pts: 20, penalty: 12 },
-      { q: 'ما نوع الهمزة في كلمة (استغفار)؟', opts: ['همزة وصل', 'همزة قطع'], ans: 0, pts: 15, penalty: 10 },
-      { q: '«لا مهملينَ متفوقون» — ما نوع (لا) هنا؟', opts: ['نافية للجنس', 'ناهية جازمة', 'عاطفة'], ans: 0, pts: 20, penalty: 12 }
+      { q: 'ما إعراب (طالبًا) في: «حضر الطلاب إلا طالبًا»؟', opts: ['مستثنى منصوب', 'بدل مرفوع', 'مفعول به'], ans: 0 },
+      { q: '«العلمُ نورٌ» — ما نوع الخبر في الجملة؟', opts: ['خبر مفرد', 'خبر جملة اسمية', 'شبه جملة'], ans: 0 },
+      { q: 'أيٌّ من الآتي يُعدّ من المحسنات البديعية اللفظية؟', opts: ['الجناس', 'الطباق', 'المقابلة'], ans: 0 },
+      { q: 'في قولنا: «الكتابُ خيرُ جليسٍ»، ما نوع التشبيه؟', opts: ['تشبيه بليغ', 'تشبيه تمثيلي', 'تشبيه ضمني'], ans: 0 },
+      { q: 'ما نوع الهمزة في كلمة (استغفار)؟', opts: ['همزة وصل', 'همزة قطع'], ans: 0 },
+      { q: '«لا مهملينَ متفوقون» — ما نوع (لا) هنا؟', opts: ['نافية للجنس', 'ناهية جازمة', 'عاطفة'], ans: 0 },
+      { q: '«ما أجملَ السماءَ!» — ما إعراب (السماءَ)؟', opts: ['مفعول به منصوب', 'فاعل مرفوع', 'مبتدأ منصوب'], ans: 0 },
+      { q: 'أيُّ الكلمات التالية ممنوعة من الصرف لعلة واحدة؟', opts: ['صحراء', 'أحمد', 'مصر'], ans: 0 },
+      { q: 'في قوله تعالى: ﴿يَغْشَى﴾، ما نوع المد؟', opts: ['مد طبيعي مقدر', 'مد متصل واجب', 'مد بدل'], ans: 0 },
+      { q: '«سِرتُ والنيلَ» — ما إعراب (النيلَ)؟', opts: ['مفعول معه منصوب', 'اسم معطوف مجرور', 'حال منصوبة'], ans: 0 },
+      { q: 'ما وزن الفعل (استخرج)؟', opts: ['استفعل', 'افتعل', 'انفعل'], ans: 0 },
+      { q: '«كلا الطالبينِ مجتهدان» — ما إعراب (كلا)؟', opts: ['مبتدأ مرفوع بالألف', 'توكيد معنوي', 'خبر مرفوع'], ans: 0 },
+      { q: 'أيُّ الأسلوبين يفيد التوكيد والقصر؟', opts: ['إنما المؤمنون إخوة', 'المؤمنون إخوة', 'كان المؤمنون إخوة'], ans: 0 },
+      { q: '«نِعمَ الخُلُقُ الصدقُ» — ما إعراب (الصدقُ)؟', opts: ['مبتدأ مؤخر أو خبر', 'فاعل مرفوع', 'مفعول به'], ans: 0 },
+      { q: 'ما نوع المنادى في: «يا طالبَ العلمِ اجتهد»؟', opts: ['منادى مضاف', 'نكرة مقصودة', 'علم مفرد'], ans: 0 },
+      { q: '«متى تسعَ في الخيرِ تُوفَّق» — ما علامة جزم (تسعَ)؟', opts: ['حذف حرف العلة', 'السكون', 'حذف النون'], ans: 0 },
+      { q: 'أيُّ الكلمات التالية تُكتب بألف لينة؟', opts: ['مستشفى', 'عصا', 'سما'], ans: 0 },
+      { q: '«رأيتُ الطالبَ يكتبُ» — ما محل جملة (يكتبُ)؟', opts: ['في محل نصب حال', 'في محل رفع خبر', 'لا محل لها'], ans: 0 },
+      { q: 'ما المصدر القياسي للفعل (تقدّم)؟', opts: ['تقدُّم', 'إقدام', 'تقديم'], ans: 0 },
+      { q: '«لولا العلمُ لانتشرَ الجهلُ» — ما إعراب (العلمُ)؟', opts: ['مبتدأ خبره محذوف', 'فاعل مرفوع', 'نائب فاعل'], ans: 0 }
     ];
 
-    const DAILY_QUIZ_LIMIT = 10;
+    const QUIZ_REWARD_PTS = 10;
+    const QUIZ_PENALTY_PTS = 5;
+    const DAILY_QUIZ_LIMIT = 20;
     const QUESTION_SECONDS = 15;
 
     let soundPreset = localStorage.getItem('arrabSoundPreset') || 'chime';
@@ -713,8 +730,8 @@
       ],
       users: [
         { id: 1, username: 'admin', password: '1234', role: 'teacher', name: 'أ. العرّاب (معلم اللغة العربية)', grade: 'جميع الصفوف', bio: 'معلم خبير اللغة العربية والبلاغة.', package: 'حساب المعلم الإداري', challengePoints: 0, streak: 0, quizCorrect: 0, quizTotal: 0, dailyQuizDate: '', dailyQuizCount: 0, avatar: 'https://images.unsplash.com/photo-1568602471122-7832951cc4c5?w=300&q=80' },
-        { id: 2, username: 'ahmed', password: '1234', role: 'student', name: 'أحمد طارق السعيد', grade: 'الصف الثالث الثانوي', bio: 'طامح للدرجة النهائية في اللغة العربية.', package: 'باقة العرّاب الماسية (العام كامل)', challengePoints: 120, streak: 3, quizCorrect: 6, quizTotal: 6, dailyQuizDate: '', dailyQuizCount: 0, avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300&q=80' },
-        { id: 3, username: 'sara', password: '1234', role: 'student', name: 'سارة محمود حسن', grade: 'الصف الثاني الثانوي', bio: 'أعشق البلاغة والشعر العربي.', package: 'الباقة الذهبية (الترم الكامل)', challengePoints: 95, streak: 2, quizCorrect: 5, quizTotal: 6, dailyQuizDate: '', dailyQuizCount: 0, avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=300&q=80' }
+        { id: 2, username: 'ahmed', password: '1234', role: 'student', name: 'أحمد طارق السعيد', grade: 'الصف الثالث الثانوي', bio: 'طامح للدرجة النهائية في اللغة العربية.', package: 'باقة العرّاب الماسية (العام كامل)', challengePoints: 120, streak: 3, quizCorrect: 12, quizTotal: 12, dailyQuizDate: '', dailyQuizCount: 0, avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300&q=80' },
+        { id: 3, username: 'sara', password: '1234', role: 'student', name: 'سارة محمود حسن', grade: 'الصف الثاني الثانوي', bio: 'أعشق البلاغة والشعر العربي.', package: 'الباقة الذهبية (الترم الكامل)', challengePoints: 95, streak: 2, quizCorrect: 10, quizTotal: 12, dailyQuizDate: '', dailyQuizCount: 0, avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=300&q=80' }
       ],
       videos: [
         { id: 101, title: 'الدرس الأول: أسلوب الاستثناء', type: 'series', series: 'سلسلة النحو الشامل', grade: 'الصف الثالث الثانوي', desc: 'شرح تفصيلي لأنواع الاستثناء.', url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', sourceType: 'youtube' },
@@ -737,13 +754,19 @@
       liveChat: [{ sender: 'أ. العرّاب', role: 'teacher', text: 'أهلاً بكم يا أبطال، جاهزون لبدء الشرح؟' }]
     };
 
-    let appData = JSON.parse(localStorage.getItem('arrabPlatformData_v5')) || defaultData;
+    let appData = JSON.parse(localStorage.getItem('arrabPlatformData_v6')) || defaultData;
     let currentUser = null, currentVideoFilter = 'all', currentImageIndex = 0, visibleImagesList = [];
     let homeLessonsExpanded = false, quickQuizIndex = 0, quickQuizFeedback = '';
     let quizLocked = false, quizRemainingSec = QUESTION_SECONDS, quizInterval = null;
+    let currentHourSlot = getCurrentHourSlot();
+
+    function getCurrentHourSlot() {
+      const d = new Date();
+      return `${d.toISOString().split('T')[0]}-${String(d.getHours()).padStart(2, '0')}`;
+    }
 
     function todayKey() { return new Date().toISOString().split('T')[0]; }
-    function saveData() { try { localStorage.setItem('arrabPlatformData_v5', JSON.stringify(appData)); } catch (e) { showToast('تنبيه: حجم البيانات تجاوز مساحة المتصفح.'); } }
+    function saveData() { try { localStorage.setItem('arrabPlatformData_v6', JSON.stringify(appData)); } catch (e) { showToast('تنبيه: حجم البيانات تجاوز مساحة المتصفح.'); } }
 
     function ensureDailyQuizCounter(user) {
       const today = todayKey();
@@ -777,6 +800,7 @@
       const isTeacher = currentUser.role === 'teacher';
       ['navManageStudents', 'teacherVideoFormBox', 'teacherImageFormBox', 'teacherRevisionFormBox', 'teacherExamFormBox', 'teacherHwFormBox', 'teacherRatingFormBox', 'teacherLiveControls'].forEach(id => document.getElementById(id).classList.toggle('hidden', !isTeacher));
       vidGradeFilter.classList.toggle('hidden', !isTeacher);
+      currentHourSlot = getCurrentHourSlot();
       refreshUserUI(); renderAll(); startQuizTimer(); showToast(`أهلاً بك يا ${currentUser.name}!`);
     }
 
@@ -814,23 +838,46 @@
     function matchesGrade(itemGrade) { return currentUser.role === 'teacher' || !itemGrade || itemGrade === 'الكل' || itemGrade === currentUser.grade; }
     function scrollShelf(id, amount) { const el = document.getElementById(id); if (el) el.scrollBy({ left: amount, behavior: 'smooth' }); }
 
-    function getQuickQuizPool() {
-      const customPool = appData.exams.filter(e => matchesGrade(e.grade)).map(e => ({ q: e.question, opts: e.options, ans: e.correct, pts: 20, penalty: 12 }));
-      return [...QUICK_QUIZ_BANK, ...customPool];
+    function getHourlyQuizPool() {
+      const hourNum = new Date().getHours();
+      const rotated = QUICK_QUIZ_BANK.map((_, i) => QUICK_QUIZ_BANK[(i + hourNum) % QUICK_QUIZ_BANK.length]);
+      return rotated.slice(0, 20);
+    }
+
+    function updateHourlyCountdownText() {
+      const now = new Date();
+      const secLeft = (59 - now.getMinutes()) * 60 + (60 - now.getSeconds());
+      const mm = String(Math.floor(secLeft / 60)).padStart(2, '0');
+      const ss = String(secLeft % 60).padStart(2, '0');
+      hourlyRenewCountdown.textContent = `${mm}:${ss}`;
     }
 
     function startQuizTimer() {
       clearInterval(quizInterval);
       quizRemainingSec = QUESTION_SECONDS;
       quickQuizTimer.textContent = quizRemainingSec;
+      updateHourlyCountdownText();
       quizInterval = setInterval(() => {
-        if (!currentUser || quizLocked) return;
+        if (!currentUser) return;
+        updateHourlyCountdownText();
+
+        const newSlot = getCurrentHourSlot();
+        if (newSlot !== currentHourSlot) {
+          currentHourSlot = newSlot;
+          quickQuizIndex = 0;
+          quizLocked = false;
+          quickQuizFeedback = 'تم تجديد مجموعة الأسئلة الـ 20 لهذه الساعة!';
+          renderQuickQuiz();
+          showToast('تم تجديد أسئلة التحدي لهذه الساعة!');
+        }
+
+        if (quizLocked) return;
         ensureDailyQuizCounter(currentUser);
         if (currentUser.role === 'student' && (currentUser.dailyQuizCount || 0) >= DAILY_QUIZ_LIMIT) return;
         quizRemainingSec--;
         quickQuizTimer.textContent = Math.max(0, quizRemainingSec);
         if (quizRemainingSec <= 0) {
-          const pool = getQuickQuizPool();
+          const pool = getHourlyQuizPool();
           const item = pool[quickQuizIndex % pool.length];
           finalizeQuizAttempt(false, item, true);
         }
@@ -844,13 +891,13 @@
         quickQuizBox.innerHTML = `<div class="text-center py-4 space-y-2"><div class="text-amber-300 font-extrabold text-sm">أنهيت حد التحدي اليومي (${DAILY_QUIZ_LIMIT}/${DAILY_QUIZ_LIMIT}) لمنع الغش!</div><div class="text-xs text-sky-200">عد غداً لمواصلة رفع تقييمك بدقة.</div></div>`;
         return;
       }
-      const pool = getQuickQuizPool();
-      if (!pool.length) { quickQuizBox.innerHTML = '<div class="text-sky-200 text-sm">لا توجد أسئلة متاحة حالياً.</div>'; return; }
+      const pool = getHourlyQuizPool();
+      const qNum = (quickQuizIndex % pool.length) + 1;
       const item = pool[quickQuizIndex % pool.length];
       quickQuizBox.innerHTML = `
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-sky-300">
-          <span>سؤال التحدي #${quickQuizIndex + 1} • المتبقي اليوم: ${currentUser.role === 'teacher' ? 'غير محدود' : remainingDaily}</span>
-          <span class="text-amber-300 font-bold">+${item.pts} نقطة / -${item.penalty} عند الخطأ</span>
+          <span>سؤال ${qNum} من ${pool.length} • المتبقي اليوم: ${currentUser.role === 'teacher' ? 'غير محدود' : remainingDaily}</span>
+          <span class="text-amber-300 font-bold">+${QUIZ_REWARD_PTS} نقطة / -${QUIZ_PENALTY_PTS} عند الخطأ</span>
         </div>
         <h3 class="text-base md:text-lg font-extrabold text-white">${item.q}</h3>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
@@ -864,7 +911,7 @@
       if (quizLocked) return;
       ensureDailyQuizCounter(currentUser);
       if (currentUser.role === 'student' && (currentUser.dailyQuizCount || 0) >= DAILY_QUIZ_LIMIT) { renderQuickQuiz(); return; }
-      const pool = getQuickQuizPool();
+      const pool = getHourlyQuizPool();
       const item = pool[quickQuizIndex % pool.length];
       finalizeQuizAttempt(chosen === item.ans, item, false);
     }
@@ -878,15 +925,14 @@
       if (isCorrect) {
         currentUser.quizCorrect = (currentUser.quizCorrect || 0) + 1;
         currentUser.streak = (currentUser.streak || 0) + 1;
-        const bonus = currentUser.streak >= 3 ? 5 : 0;
-        currentUser.challengePoints = (currentUser.challengePoints || 0) + item.pts + bonus;
-        quickQuizFeedback = `صحيح! +${item.pts + bonus} نقطة — جاري تحميل السؤال التالي...`;
-        showToast(`إجابة صحيحة! +${item.pts + bonus} نقطة`);
+        currentUser.challengePoints = (currentUser.challengePoints || 0) + QUIZ_REWARD_PTS;
+        quickQuizFeedback = `صحيح! +${QUIZ_REWARD_PTS} نقاط — جاري تحميل السؤال التالي...`;
+        showToast(`إجابة صحيحة! +${QUIZ_REWARD_PTS} نقاط`);
       } else {
         currentUser.streak = 0;
-        currentUser.challengePoints = Math.max(0, (currentUser.challengePoints || 0) - item.penalty);
-        quickQuizFeedback = `${timedOut ? 'انتهى الوقت!' : 'إجابة خاطئة!'} -${item.penalty} نقطة • الإجابة الصحيحة: «${item.opts[item.ans]}»`;
-        showToast(`تم خصم ${item.penalty} نقطة`);
+        currentUser.challengePoints = Math.max(0, (currentUser.challengePoints || 0) - QUIZ_PENALTY_PTS);
+        quickQuizFeedback = `${timedOut ? 'انتهى الوقت!' : 'إجابة خاطئة!'} -${QUIZ_PENALTY_PTS} نقاط • الإجابة الصحيحة: «${item.opts[item.ans]}»`;
+        showToast(`تم خصم ${QUIZ_PENALTY_PTS} نقاط`);
       }
 
       const idx = appData.users.findIndex(u => u.id === currentUser.id);
@@ -909,7 +955,7 @@
 
       setTimeout(() => {
         quizLocked = false;
-        quickQuizIndex++;
+        quickQuizIndex = (quickQuizIndex + 1) % getHourlyQuizPool().length;
         renderQuickQuiz();
         startQuizTimer();
       }, 1800);
