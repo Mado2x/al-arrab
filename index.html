@@ -269,9 +269,8 @@
         </div>
       </header>
 
-      <!-- 1. DASHBOARD (بالمربعات الزجاجية) -->
+      <!-- 1. DASHBOARD -->
       <section id="sec-dashboard" class="app-section space-y-7">
-        <!-- 1. الفيديوهات + شريط تمرير -->
         <div class="magic-glass p-5 md:p-6 rounded-3xl space-y-4">
           <div class="flex items-center justify-between gap-2">
             <h2 class="text-lg md:text-xl font-extrabold text-white flex items-center gap-2"><i class="fa-solid fa-circle-play text-cyan-300"></i>الفيديوهات</h2>
@@ -284,7 +283,6 @@
           <div id="homeVideosShelf" class="shelf-scroll"></div>
         </div>
 
-        <!-- 2. الدروس + شريط تمرير وإظهار المزيد -->
         <div class="magic-glass p-5 md:p-6 rounded-3xl space-y-4">
           <div class="flex items-center justify-between gap-2">
             <h2 class="text-lg md:text-xl font-extrabold text-white flex items-center gap-2"><i class="fa-solid fa-layer-group text-sky-300"></i>الدروس</h2>
@@ -297,14 +295,16 @@
           <div id="homeLessonsShelf" class="shelf-scroll"></div>
         </div>
 
-        <!-- 3. اختبارات سريعة متغيرة + تحدٍ ونقاط -->
+        <!-- اختبارات سريعة محكومة -->
         <div class="magic-glass p-5 md:p-6 rounded-3xl border-amber-300/40 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3 border-b border-sky-300/20 pb-3">
             <div>
-              <h2 class="text-lg md:text-xl font-extrabold text-amber-300 flex items-center gap-2"><i class="fa-solid fa-bolt"></i>اختبارات سريعة (تحدي العرّاب)</h2>
-              <p class="text-xs text-sky-200">كلما أجبت عن سؤال يختفي ويأتي سؤال جديد وتُضاف النقاط فوراً إلى تقييمك وترتيبك!</p>
+              <h2 class="text-lg md:text-xl font-extrabold text-amber-300 flex items-center gap-2"><i class="fa-solid fa-shield-halved"></i>اختبارات سريعة محكومة (تحدي العرّاب)</h2>
+              <p class="text-xs text-sky-200">15 ثانية لكل سؤال • خصم نقاط على الخطأ • حد يومي لمنع الغش والنقر العشوائي</p>
             </div>
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-3 py-1.5 rounded-xl bg-rose-500/20 border border-rose-300/40 text-xs font-extrabold text-rose-200"><i class="fa-solid fa-stopwatch ml-1"></i><span id="quickQuizTimer">15</span>ث</span>
+              <span class="px-3 py-1.5 rounded-xl bg-sky-500/20 border border-sky-300/40 text-xs font-extrabold text-sky-200">الدقة: <span id="quickQuizAccuracy">0%</span></span>
               <span class="px-3 py-1.5 rounded-xl bg-amber-400/20 border border-amber-300/40 text-xs font-extrabold text-amber-200">نقاطك: <span id="quickQuizPoints">0</span></span>
               <span class="px-3 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-300/40 text-xs font-extrabold text-emerald-200">المتتالية: <span id="quickQuizStreak">0</span></span>
             </div>
@@ -312,7 +312,6 @@
           <div id="quickQuizBox" class="bg-slate-950/55 border border-sky-300/25 rounded-2xl p-5 space-y-4"></div>
         </div>
 
-        <!-- 4. الصور + شريط تمرير -->
         <div class="magic-glass p-5 md:p-6 rounded-3xl space-y-4">
           <div class="flex items-center justify-between gap-2">
             <h2 class="text-lg md:text-xl font-extrabold text-white flex items-center gap-2"><i class="fa-solid fa-images text-indigo-300"></i>صور العرّاب</h2>
@@ -325,7 +324,6 @@
           <div id="homeImagesShelf" class="shelf-scroll"></div>
         </div>
 
-        <!-- 5. المراجعات + شريط تمرير -->
         <div class="magic-glass p-5 md:p-6 rounded-3xl space-y-4">
           <div class="flex items-center justify-between gap-2">
             <h2 class="text-lg md:text-xl font-extrabold text-white flex items-center gap-2"><i class="fa-solid fa-book-open-reader text-sky-300"></i>المراجعات والملخصات</h2>
@@ -334,7 +332,6 @@
           <div id="homeRevisionsShelf" class="shelf-scroll"></div>
         </div>
 
-        <!-- 6. تقييمات الطلبة (مع نقاط التحدي) + نتيجة الواجبات -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <div class="magic-glass p-6 rounded-3xl space-y-3">
             <div class="flex items-center justify-between border-b border-sky-300/20 pb-3">
@@ -354,7 +351,7 @@
         </div>
       </section>
 
-      <!-- 2. VIDEOS -->
+      <!-- باقي الأقسام بدون تغيير -->
       <section id="sec-videos" class="app-section hidden space-y-6">
         <div id="teacherVideoFormBox" class="magic-glass p-6 rounded-2xl hidden border-amber-300/40">
           <h3 class="font-bold text-lg text-amber-300 mb-4 flex items-center gap-2"><i class="fa-solid fa-cloud-arrow-up"></i> إضافة فيديو جديد</h3>
@@ -369,7 +366,6 @@
             <div class="md:col-span-2 lg:col-span-3 flex justify-end"><button type="submit" class="magic-btn px-6 py-2.5 rounded-xl font-bold text-sm text-white">نشر الفيديو</button></div>
           </form>
         </div>
-
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div class="flex flex-wrap gap-2">
             <button type="button" onclick="filterVideos('all', this)" class="vid-filter-btn active px-4 py-2 rounded-xl text-xs font-bold bg-sky-500 text-white">الكل</button>
@@ -384,7 +380,6 @@
         <div id="videosContainer" class="space-y-8"></div>
       </section>
 
-      <!-- 3. IMAGES -->
       <section id="sec-images" class="app-section hidden space-y-6">
         <div id="teacherImageFormBox" class="magic-glass p-6 rounded-2xl hidden border-amber-300/40">
           <h3 class="font-bold text-lg text-amber-300 mb-4"><i class="fa-solid fa-image ml-1"></i> نشر صورة في قسم صور العرّاب</h3>
@@ -399,7 +394,6 @@
         <div id="imagesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
       </section>
 
-      <!-- 4. REVISIONS -->
       <section id="sec-revisions" class="app-section hidden space-y-6">
         <div id="teacherRevisionFormBox" class="magic-glass p-6 rounded-2xl hidden border-amber-300/40">
           <h3 class="font-bold text-lg text-amber-300 mb-4"><i class="fa-solid fa-book-sparkles ml-1"></i> إضافة مراجعة</h3>
@@ -414,7 +408,6 @@
         <div id="revisionsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
       </section>
 
-      <!-- 5. EXAMS -->
       <section id="sec-exams" class="app-section hidden space-y-6">
         <div id="teacherExamFormBox" class="magic-glass p-6 rounded-2xl hidden border-amber-300/40">
           <h3 class="font-bold text-lg text-amber-300 mb-4"><i class="fa-solid fa-file-circle-plus ml-1"></i> إنشاء اختبار إلكتروني</h3>
@@ -438,7 +431,6 @@
         <div id="examsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
       </section>
 
-      <!-- 6. HOMEWORK -->
       <section id="sec-homework" class="app-section hidden space-y-6">
         <div id="teacherHwFormBox" class="magic-glass p-6 rounded-2xl hidden border-amber-300/40">
           <h3 class="font-bold text-lg text-amber-300 mb-4"><i class="fa-solid fa-pen-ruler ml-1"></i> إضافة واجب منزلي</h3>
@@ -453,7 +445,6 @@
         <div id="homeworkList" class="space-y-4"></div>
       </section>
 
-      <!-- 7. RATINGS -->
       <section id="sec-ratings" class="app-section hidden space-y-6">
         <div id="teacherRatingFormBox" class="magic-glass p-6 rounded-2xl hidden border-amber-300/40">
           <h3 class="font-bold text-lg text-amber-300 mb-4"><i class="fa-solid fa-medal ml-1"></i> إضافة تقييم لطالب</h3>
@@ -467,7 +458,6 @@
         <div id="ratingsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
       </section>
 
-      <!-- 8. LIVE -->
       <section id="sec-live" class="app-section hidden space-y-6">
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div class="lg:col-span-2 magic-glass rounded-3xl overflow-hidden flex flex-col">
@@ -496,7 +486,6 @@
         </div>
       </section>
 
-      <!-- 9. STUDENTS & PACKAGES ADMIN -->
       <section id="sec-studentsAdmin" class="app-section hidden space-y-6">
         <div class="magic-glass p-6 rounded-2xl border-sky-300/40 space-y-4">
           <h3 class="font-bold text-lg text-sky-300"><i class="fa-solid fa-gem ml-1"></i> إضافة أو تعديل الباقات الدراسية</h3>
@@ -512,7 +501,6 @@
           </form>
           <div id="packagesList" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
         </div>
-
         <div class="magic-glass p-6 rounded-2xl border-amber-300/40">
           <h3 class="font-bold text-lg text-amber-300 mb-4"><i class="fa-solid fa-user-plus ml-1"></i> إنشاء حساب طالب جديد</h3>
           <form id="createStudentForm" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-4">
@@ -524,7 +512,6 @@
             <button type="submit" class="magic-btn py-2.5 rounded-xl font-bold text-sm text-white">إنشاء الحساب</button>
           </form>
         </div>
-
         <div class="magic-glass rounded-2xl overflow-hidden">
           <div class="overflow-x-auto">
             <table class="w-full text-right text-sm">
@@ -537,7 +524,6 @@
         </div>
       </section>
 
-      <!-- 10. PROFILE -->
       <section id="sec-profile" class="app-section hidden space-y-6">
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div class="magic-glass p-6 rounded-3xl text-center space-y-4">
@@ -551,7 +537,6 @@
             <p id="profileBioText" class="text-xs text-sky-100/80 bg-sky-950/40 p-3 rounded-xl border border-sky-300/15"></p>
             <button type="button" onclick="reopenCropperForCurrentAvatar()" class="w-full py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/35 border border-sky-300/30 text-xs font-bold text-sky-100"><i class="fa-solid fa-crop-simple ml-1"></i> ضبط وقص الصورة الحالية</button>
           </div>
-
           <div class="lg:col-span-2 space-y-6">
             <div class="magic-glass p-6 rounded-3xl">
               <h3 class="font-bold text-lg text-white mb-4">تعديل بيانات الصفحة الشخصية</h3>
@@ -562,7 +547,6 @@
                 <div class="md:col-span-2 flex justify-end"><button type="submit" class="magic-btn px-6 py-2.5 rounded-xl font-bold text-sm text-white">حفظ التعديلات</button></div>
               </form>
             </div>
-
             <div class="magic-glass p-6 rounded-3xl border-sky-300/40">
               <h3 class="font-bold text-lg text-white mb-4">تغيير كلمة المرور</h3>
               <form id="changePasswordForm" class="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -577,15 +561,13 @@
     </main>
   </div>
 
-  <!-- VIDEO MODAL -->
+  <!-- MODALS -->
   <div id="videoModal" onclick="closeVideoModal()" class="fixed inset-0 z-50 bg-slate-950/90 hidden flex items-center justify-center p-4">
     <div class="max-w-4xl w-full magic-glass rounded-3xl p-4 md:p-6 space-y-4" onclick="event.stopPropagation()">
       <div class="flex items-center justify-between"><h4 id="videoModalTitle" class="font-bold text-white text-base md:text-lg"></h4><button onclick="closeVideoModal()" class="w-9 h-9 rounded-full bg-rose-500 text-white flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button></div>
       <div id="videoPlayerStage" class="w-full aspect-video bg-black rounded-2xl overflow-hidden flex items-center justify-center"></div>
     </div>
   </div>
-
-  <!-- IMAGE MODAL -->
   <div id="imageModal" onclick="closeImageModal()" class="fixed inset-0 z-50 bg-slate-950/90 hidden flex items-center justify-center p-3 md:p-6">
     <div class="max-w-5xl w-full magic-glass rounded-3xl p-4 md:p-6 grid grid-cols-1 lg:grid-cols-3 gap-5 max-h-[92vh] overflow-y-auto" onclick="event.stopPropagation()">
       <div class="lg:col-span-2 space-y-3">
@@ -611,8 +593,6 @@
       </div>
     </div>
   </div>
-
-  <!-- CROP MODAL -->
   <div id="cropModal" class="fixed inset-0 z-50 bg-slate-950/90 hidden flex items-center justify-center p-4">
     <div class="max-w-xl w-full magic-glass rounded-3xl p-5 md:p-6 space-y-4">
       <div class="flex items-center justify-between"><h4 class="font-bold text-white text-base"><i class="fa-solid fa-crop-simple text-sky-300 ml-2"></i>تحديد وقص الصورة الشخصية بحرية</h4><button type="button" onclick="closeCropModal()" class="w-8 h-8 rounded-full bg-rose-500 text-white"><i class="fa-solid fa-xmark"></i></button></div>
@@ -648,13 +628,16 @@
     ];
 
     const QUICK_QUIZ_BANK = [
-      { q: 'ما إعراب (طالبًا) في: «حضر الطلاب إلا طالبًا»؟', opts: ['مستثنى منصوب', 'بدل مرفوع', 'مفعول به'], ans: 0, pts: 15 },
-      { q: '«العلمُ نورٌ» — ما نوع الخبر في الجملة؟', opts: ['خبر مفرد', 'خبر جملة اسمية', 'شبه جملة'], ans: 0, pts: 15 },
-      { q: 'أيٌّ من الآتي يُعدّ من المحسنات البديعية اللفظية؟', opts: ['الجناس', 'الطباق', 'المقابلة'], ans: 0, pts: 20 },
-      { q: 'في قولنا: «الكتابُ خيرُ جليسٍ»، ما نوع التشبيه؟', opts: ['تشبيه بليغ', 'تشبيه تمثيلي', 'تشبيه ضمني'], ans: 0, pts: 20 },
-      { q: 'ما نوع الهمزة في كلمة (استغفار)؟', opts: ['همزة وصل', 'همزة قطع'], ans: 0, pts: 15 },
-      { q: '«لا مهملينَ متفوقون» — ما نوع (لا) هنا؟', opts: ['نافية للجنس', 'ناهية جازمة', 'عاطفة'], ans: 0, pts: 20 }
+      { q: 'ما إعراب (طالبًا) في: «حضر الطلاب إلا طالبًا»؟', opts: ['مستثنى منصوب', 'بدل مرفوع', 'مفعول به'], ans: 0, pts: 15, penalty: 10 },
+      { q: '«العلمُ نورٌ» — ما نوع الخبر في الجملة؟', opts: ['خبر مفرد', 'خبر جملة اسمية', 'شبه جملة'], ans: 0, pts: 15, penalty: 10 },
+      { q: 'أيٌّ من الآتي يُعدّ من المحسنات البديعية اللفظية؟', opts: ['الجناس', 'الطباق', 'المقابلة'], ans: 0, pts: 20, penalty: 12 },
+      { q: 'في قولنا: «الكتابُ خيرُ جليسٍ»، ما نوع التشبيه؟', opts: ['تشبيه بليغ', 'تشبيه تمثيلي', 'تشبيه ضمني'], ans: 0, pts: 20, penalty: 12 },
+      { q: 'ما نوع الهمزة في كلمة (استغفار)؟', opts: ['همزة وصل', 'همزة قطع'], ans: 0, pts: 15, penalty: 10 },
+      { q: '«لا مهملينَ متفوقون» — ما نوع (لا) هنا؟', opts: ['نافية للجنس', 'ناهية جازمة', 'عاطفة'], ans: 0, pts: 20, penalty: 12 }
     ];
+
+    const DAILY_QUIZ_LIMIT = 10;
+    const QUESTION_SECONDS = 15;
 
     let soundPreset = localStorage.getItem('arrabSoundPreset') || 'chime';
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -729,9 +712,9 @@
         { id: 3, name: 'باقة العرّاب الماسية (العام كامل)', price: '750 ج / عام', desc: 'وصول كامل + بث مباشر + متابعة خاصة' }
       ],
       users: [
-        { id: 1, username: 'admin', password: '1234', role: 'teacher', name: 'أ. العرّاب (معلم اللغة العربية)', grade: 'جميع الصفوف', bio: 'معلم خبير اللغة العربية والبلاغة.', package: 'حساب المعلم الإداري', challengePoints: 0, streak: 0, avatar: 'https://images.unsplash.com/photo-1568602471122-7832951cc4c5?w=300&q=80' },
-        { id: 2, username: 'ahmed', password: '1234', role: 'student', name: 'أحمد طارق السعيد', grade: 'الصف الثالث الثانوي', bio: 'طامح للدرجة النهائية في اللغة العربية.', package: 'باقة العرّاب الماسية (العام كامل)', challengePoints: 120, streak: 3, avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300&q=80' },
-        { id: 3, username: 'sara', password: '1234', role: 'student', name: 'سارة محمود حسن', grade: 'الصف الثاني الثانوي', bio: 'أعشق البلاغة والشعر العربي.', package: 'الباقة الذهبية (الترم الكامل)', challengePoints: 95, streak: 2, avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=300&q=80' }
+        { id: 1, username: 'admin', password: '1234', role: 'teacher', name: 'أ. العرّاب (معلم اللغة العربية)', grade: 'جميع الصفوف', bio: 'معلم خبير اللغة العربية والبلاغة.', package: 'حساب المعلم الإداري', challengePoints: 0, streak: 0, quizCorrect: 0, quizTotal: 0, dailyQuizDate: '', dailyQuizCount: 0, avatar: 'https://images.unsplash.com/photo-1568602471122-7832951cc4c5?w=300&q=80' },
+        { id: 2, username: 'ahmed', password: '1234', role: 'student', name: 'أحمد طارق السعيد', grade: 'الصف الثالث الثانوي', bio: 'طامح للدرجة النهائية في اللغة العربية.', package: 'باقة العرّاب الماسية (العام كامل)', challengePoints: 120, streak: 3, quizCorrect: 6, quizTotal: 6, dailyQuizDate: '', dailyQuizCount: 0, avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300&q=80' },
+        { id: 3, username: 'sara', password: '1234', role: 'student', name: 'سارة محمود حسن', grade: 'الصف الثاني الثانوي', bio: 'أعشق البلاغة والشعر العربي.', package: 'الباقة الذهبية (الترم الكامل)', challengePoints: 95, streak: 2, quizCorrect: 5, quizTotal: 6, dailyQuizDate: '', dailyQuizCount: 0, avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=300&q=80' }
       ],
       videos: [
         { id: 101, title: 'الدرس الأول: أسلوب الاستثناء', type: 'series', series: 'سلسلة النحو الشامل', grade: 'الصف الثالث الثانوي', desc: 'شرح تفصيلي لأنواع الاستثناء.', url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', sourceType: 'youtube' },
@@ -754,11 +737,24 @@
       liveChat: [{ sender: 'أ. العرّاب', role: 'teacher', text: 'أهلاً بكم يا أبطال، جاهزون لبدء الشرح؟' }]
     };
 
-    let appData = JSON.parse(localStorage.getItem('arrabPlatformData_v4')) || defaultData;
+    let appData = JSON.parse(localStorage.getItem('arrabPlatformData_v5')) || defaultData;
     let currentUser = null, currentVideoFilter = 'all', currentImageIndex = 0, visibleImagesList = [];
     let homeLessonsExpanded = false, quickQuizIndex = 0, quickQuizFeedback = '';
+    let quizLocked = false, quizRemainingSec = QUESTION_SECONDS, quizInterval = null;
 
-    function saveData() { try { localStorage.setItem('arrabPlatformData_v4', JSON.stringify(appData)); } catch (e) { showToast('تنبيه: حجم البيانات تجاوز مساحة المتصفح.'); } }
+    function todayKey() { return new Date().toISOString().split('T')[0]; }
+    function saveData() { try { localStorage.setItem('arrabPlatformData_v5', JSON.stringify(appData)); } catch (e) { showToast('تنبيه: حجم البيانات تجاوز مساحة المتصفح.'); } }
+
+    function ensureDailyQuizCounter(user) {
+      const today = todayKey();
+      if (user.dailyQuizDate !== today) { user.dailyQuizDate = today; user.dailyQuizCount = 0; }
+    }
+
+    function computeAccuracy(user) {
+      const total = user.quizTotal || 0;
+      if (!total) return 0;
+      return Math.round(((user.quizCorrect || 0) / total) * 100);
+    }
 
     function populateGradeSelects() {
       document.querySelectorAll('.grade-select').forEach(sel => sel.innerHTML = `<option value="الكل">جميع الصفوف</option>` + GRADES.map(g => `<option value="${g}">${g}</option>`).join(''));
@@ -773,7 +769,7 @@
       e.preventDefault();
       const found = appData.users.find(x => x.username === loginUsername.value.trim() && x.password === loginPassword.value.trim());
       if (!found) { loginError.classList.remove('hidden'); return; }
-      loginError.classList.add('hidden'); currentUser = found; enterPlatform();
+      loginError.classList.add('hidden'); currentUser = found; ensureDailyQuizCounter(currentUser); enterPlatform();
     });
 
     function enterPlatform() {
@@ -781,18 +777,21 @@
       const isTeacher = currentUser.role === 'teacher';
       ['navManageStudents', 'teacherVideoFormBox', 'teacherImageFormBox', 'teacherRevisionFormBox', 'teacherExamFormBox', 'teacherHwFormBox', 'teacherRatingFormBox', 'teacherLiveControls'].forEach(id => document.getElementById(id).classList.toggle('hidden', !isTeacher));
       vidGradeFilter.classList.toggle('hidden', !isTeacher);
-      refreshUserUI(); renderAll(); showToast(`أهلاً بك يا ${currentUser.name}!`);
+      refreshUserUI(); renderAll(); startQuizTimer(); showToast(`أهلاً بك يا ${currentUser.name}!`);
     }
 
-    function logout() { currentUser = null; mainApp.classList.add('hidden'); loginScreen.classList.remove('hidden'); loginPassword.value = ''; }
+    function logout() { clearInterval(quizInterval); currentUser = null; mainApp.classList.add('hidden'); loginScreen.classList.remove('hidden'); loginPassword.value = ''; }
 
     function refreshUserUI() {
+      ensureDailyQuizCounter(currentUser);
+      const acc = computeAccuracy(currentUser);
       sidebarName.textContent = currentUser.name; sidebarAvatar.src = currentUser.avatar;
       sidebarRoleBadge.textContent = currentUser.role === 'teacher' ? 'المدرس (العرّاب)' : currentUser.grade;
       headerGradeText.textContent = currentUser.grade; headerPackageText.textContent = currentUser.package;
       headerPointsText.textContent = `${currentUser.challengePoints || 0} نقطة`;
       quickQuizPoints.textContent = currentUser.challengePoints || 0;
       quickQuizStreak.textContent = currentUser.streak || 0;
+      quickQuizAccuracy.textContent = `${acc}%`;
       profileAvatarImg.src = currentUser.avatar; profileDisplayName.textContent = currentUser.name;
       profileUsernameTag.textContent = `@${currentUser.username}`;
       profilePackageBadge.innerHTML = `<i class="fa-solid fa-gem ml-1"></i> ${currentUser.package}`;
@@ -816,60 +815,107 @@
     function scrollShelf(id, amount) { const el = document.getElementById(id); if (el) el.scrollBy({ left: amount, behavior: 'smooth' }); }
 
     function getQuickQuizPool() {
-      const customPool = appData.exams.filter(e => matchesGrade(e.grade)).map(e => ({ q: e.question, opts: e.options, ans: e.correct, pts: 20 }));
+      const customPool = appData.exams.filter(e => matchesGrade(e.grade)).map(e => ({ q: e.question, opts: e.options, ans: e.correct, pts: 20, penalty: 12 }));
       return [...QUICK_QUIZ_BANK, ...customPool];
     }
 
+    function startQuizTimer() {
+      clearInterval(quizInterval);
+      quizRemainingSec = QUESTION_SECONDS;
+      quickQuizTimer.textContent = quizRemainingSec;
+      quizInterval = setInterval(() => {
+        if (!currentUser || quizLocked) return;
+        ensureDailyQuizCounter(currentUser);
+        if (currentUser.role === 'student' && (currentUser.dailyQuizCount || 0) >= DAILY_QUIZ_LIMIT) return;
+        quizRemainingSec--;
+        quickQuizTimer.textContent = Math.max(0, quizRemainingSec);
+        if (quizRemainingSec <= 0) {
+          const pool = getQuickQuizPool();
+          const item = pool[quickQuizIndex % pool.length];
+          finalizeQuizAttempt(false, item, true);
+        }
+      }, 1000);
+    }
+
     function renderQuickQuiz() {
+      ensureDailyQuizCounter(currentUser);
+      const remainingDaily = Math.max(0, DAILY_QUIZ_LIMIT - (currentUser.dailyQuizCount || 0));
+      if (currentUser.role === 'student' && remainingDaily <= 0) {
+        quickQuizBox.innerHTML = `<div class="text-center py-4 space-y-2"><div class="text-amber-300 font-extrabold text-sm">أنهيت حد التحدي اليومي (${DAILY_QUIZ_LIMIT}/${DAILY_QUIZ_LIMIT}) لمنع الغش!</div><div class="text-xs text-sky-200">عد غداً لمواصلة رفع تقييمك بدقة.</div></div>`;
+        return;
+      }
       const pool = getQuickQuizPool();
       if (!pool.length) { quickQuizBox.innerHTML = '<div class="text-sky-200 text-sm">لا توجد أسئلة متاحة حالياً.</div>'; return; }
       const item = pool[quickQuizIndex % pool.length];
       quickQuizBox.innerHTML = `
-        <div class="flex items-center justify-between text-xs text-sky-300">
-          <span>سؤال التحدي #${quickQuizIndex + 1}</span>
-          <span class="text-amber-300 font-bold">+${item.pts} نقطة</span>
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-sky-300">
+          <span>سؤال التحدي #${quickQuizIndex + 1} • المتبقي اليوم: ${currentUser.role === 'teacher' ? 'غير محدود' : remainingDaily}</span>
+          <span class="text-amber-300 font-bold">+${item.pts} نقطة / -${item.penalty} عند الخطأ</span>
         </div>
         <h3 class="text-base md:text-lg font-extrabold text-white">${item.q}</h3>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
-          ${item.opts.map((opt, i) => `<button type="button" onclick="answerQuickQuiz(${i}, ${item.ans}, ${item.pts})" class="p-3 rounded-xl bg-sky-950/70 hover:bg-sky-500/35 border border-sky-300/30 text-xs font-bold text-white text-right transition">${i + 1}. ${opt}</button>`).join('')}
+          ${item.opts.map((opt, i) => `<button type="button" ${quizLocked ? 'disabled' : ''} onclick="answerQuickQuiz(${i})" class="p-3 rounded-xl bg-sky-950/70 hover:bg-sky-500/35 disabled:opacity-50 border border-sky-300/30 text-xs font-bold text-white text-right transition">${i + 1}. ${opt}</button>`).join('')}
         </div>
-        ${quickQuizFeedback ? `<div class="text-xs font-bold text-emerald-300 bg-emerald-950/50 border border-emerald-400/30 rounded-xl px-3 py-2">${quickQuizFeedback}</div>` : ''}
+        ${quickQuizFeedback ? `<div class="text-xs font-bold text-amber-200 bg-slate-900/70 border border-sky-300/25 rounded-xl px-3 py-2">${quickQuizFeedback}</div>` : ''}
       `;
     }
 
-    function answerQuickQuiz(chosen, ans, pts) {
-      if (chosen === ans) {
-        currentUser.challengePoints = (currentUser.challengePoints || 0) + pts;
+    function answerQuickQuiz(chosen) {
+      if (quizLocked) return;
+      ensureDailyQuizCounter(currentUser);
+      if (currentUser.role === 'student' && (currentUser.dailyQuizCount || 0) >= DAILY_QUIZ_LIMIT) { renderQuickQuiz(); return; }
+      const pool = getQuickQuizPool();
+      const item = pool[quickQuizIndex % pool.length];
+      finalizeQuizAttempt(chosen === item.ans, item, false);
+    }
+
+    function finalizeQuizAttempt(isCorrect, item, timedOut) {
+      quizLocked = true;
+      clearInterval(quizInterval);
+      currentUser.quizTotal = (currentUser.quizTotal || 0) + 1;
+      currentUser.dailyQuizCount = (currentUser.dailyQuizCount || 0) + 1;
+
+      if (isCorrect) {
+        currentUser.quizCorrect = (currentUser.quizCorrect || 0) + 1;
         currentUser.streak = (currentUser.streak || 0) + 1;
-        quickQuizFeedback = `إجابة صحيحة! +${pts} نقطة — تم الانتقال تلقائياً لسؤال جديد.`;
-        showToast(`أحسنت! +${pts} نقطة في التحدي`);
+        const bonus = currentUser.streak >= 3 ? 5 : 0;
+        currentUser.challengePoints = (currentUser.challengePoints || 0) + item.pts + bonus;
+        quickQuizFeedback = `صحيح! +${item.pts + bonus} نقطة — جاري تحميل السؤال التالي...`;
+        showToast(`إجابة صحيحة! +${item.pts + bonus} نقطة`);
       } else {
         currentUser.streak = 0;
-        quickQuizFeedback = 'إجابة غير صحيحة، تم تبديل السؤال لتواصل التحدي!';
+        currentUser.challengePoints = Math.max(0, (currentUser.challengePoints || 0) - item.penalty);
+        quickQuizFeedback = `${timedOut ? 'انتهى الوقت!' : 'إجابة خاطئة!'} -${item.penalty} نقطة • الإجابة الصحيحة: «${item.opts[item.ans]}»`;
+        showToast(`تم خصم ${item.penalty} نقطة`);
       }
+
       const idx = appData.users.findIndex(u => u.id === currentUser.id);
       if (idx !== -1) appData.users[idx] = currentUser;
-      const rIdx = appData.ratings.findIndex(r => r.studentName === currentUser.name);
-      const calcScore = Math.min(100, 70 + Math.floor((currentUser.challengePoints || 0) / 5));
-      if (rIdx !== -1) {
-        appData.ratings[rIdx].score = Math.max(appData.ratings[rIdx].score, calcScore);
-        appData.ratings[rIdx].note = `تحدي الأسئلة: ${currentUser.challengePoints || 0} نقطة`;
-      } else if (currentUser.role === 'student') {
-        appData.ratings.unshift({ id: Date.now(), studentName: currentUser.name, score: calcScore, note: `تحدي الأسئلة: ${currentUser.challengePoints || 0} نقطة` });
+
+      if (currentUser.role === 'student') {
+        const acc = computeAccuracy(currentUser);
+        const realScore = Math.max(1, Math.min(100, Math.round(acc * 0.75 + Math.min(25, (currentUser.challengePoints || 0) / 10))));
+        const rIdx = appData.ratings.findIndex(r => r.studentName === currentUser.name);
+        const note = `دقة التحدي ${acc}% (${currentUser.quizCorrect || 0}/${currentUser.quizTotal || 0})`;
+        if (rIdx !== -1) { appData.ratings[rIdx].score = realScore; appData.ratings[rIdx].note = note; }
+        else appData.ratings.unshift({ id: Date.now(), studentName: currentUser.name, score: realScore, note });
       }
-      quickQuizIndex++;
+
       saveData();
       refreshUserUI();
       renderQuickQuiz();
       renderHomeLeaderboard();
       renderRatings();
+
+      setTimeout(() => {
+        quizLocked = false;
+        quickQuizIndex++;
+        renderQuickQuiz();
+        startQuizTimer();
+      }, 1800);
     }
 
-    function toggleHomeLessonsLimit() {
-      homeLessonsExpanded = !homeLessonsExpanded;
-      toggleMoreLessonsBtn.textContent = homeLessonsExpanded ? 'عرض أقل' : 'إظهار المزيد';
-      renderDashboardShelves();
-    }
+    function toggleHomeLessonsLimit() { homeLessonsExpanded = !homeLessonsExpanded; toggleMoreLessonsBtn.textContent = homeLessonsExpanded ? 'عرض أقل' : 'إظهار المزيد'; renderDashboardShelves(); }
 
     function renderHomeLeaderboard() {
       const students = appData.users.filter(u => u.role === 'student').sort((a, b) => (b.challengePoints || 0) - (a.challengePoints || 0));
@@ -877,7 +923,7 @@
         <div class="bg-slate-900/60 p-3 rounded-xl border border-sky-300/15 flex items-center justify-between gap-2">
           <div class="flex items-center gap-2.5">
             <span class="w-6 h-6 rounded-full flex items-center justify-center font-extrabold ${idx === 0 ? 'bg-amber-400 text-slate-950' : 'bg-sky-500/25 text-sky-200'}">${idx + 1}</span>
-            <div><div class="font-bold text-white">${s.name}</div><div class="text-sky-300">${s.grade}</div></div>
+            <div><div class="font-bold text-white">${s.name}</div><div class="text-sky-300">${s.grade} • دقة ${computeAccuracy(s)}%</div></div>
           </div>
           <span class="px-2.5 py-1 rounded-lg bg-amber-400/20 text-amber-300 font-extrabold">${s.challengePoints || 0} نقطة</span>
         </div>
@@ -892,124 +938,31 @@
       const revisions = appData.revisions.filter(r => matchesGrade(r.grade));
       const homeworks = appData.homeworks.filter(h => matchesGrade(h.grade));
 
-      homeVideosShelf.innerHTML = videos.length ? videos.map(v => `
-        <div onclick="openVideoPlayer(${v.id})" class="min-w-[260px] max-w-[260px] bg-slate-900/65 rounded-2xl overflow-hidden border border-sky-300/20 cursor-pointer shrink-0">
-          <div class="h-32 bg-gradient-to-br from-sky-900 to-blue-950 flex items-center justify-center relative">
-            <i class="fa-solid fa-circle-play text-4xl text-sky-300"></i>
-            <span class="absolute top-2 right-2 px-2 py-0.5 rounded bg-indigo-600/85 text-[10px] font-bold text-white">${v.grade || 'الكل'}</span>
-          </div>
-          <div class="p-3.5"><div class="font-bold text-white text-sm truncate">${v.title}</div><div class="text-[11px] text-sky-200/80 mt-1 truncate">${v.desc}</div></div>
-        </div>
-      `).join('') : '<div class="text-sky-200 text-sm">لا توجد فيديوهات حالياً.</div>';
-
-      homeLessonsShelf.innerHTML = visibleLessons.length ? visibleLessons.map(l => `
-        <div onclick="openVideoPlayer(${l.id})" class="min-w-[260px] max-w-[260px] bg-slate-900/65 rounded-2xl p-4 border border-sky-300/20 cursor-pointer shrink-0 space-y-2">
-          <span class="inline-block px-2.5 py-0.5 rounded-full bg-sky-500/25 text-sky-200 text-[10px] font-bold">${l.series || 'سلسلة دروس'}</span>
-          <div class="font-bold text-white text-sm">${l.title}</div>
-          <div class="text-[11px] text-sky-300">${l.grade || 'الكل'}</div>
-        </div>
-      `).join('') : '<div class="text-sky-200 text-sm">لا توجد دروس حالياً.</div>';
-
-      homeImagesShelf.innerHTML = images.length ? images.map((img, idx) => `
-        <div onclick="visibleImagesList = images; openImageModalByIndex(${idx})" class="min-w-[230px] max-w-[230px] bg-slate-900/65 rounded-2xl overflow-hidden border border-sky-300/20 cursor-pointer shrink-0">
-          <img src="${img.src}" class="h-32 w-full object-cover">
-          <div class="p-3"><div class="font-bold text-white text-xs truncate">${img.title}</div><div class="text-[10px] text-sky-300 mt-0.5">${img.branch}</div></div>
-        </div>
-      `).join('') : '<div class="text-sky-200 text-sm">لا توجد صور حالياً.</div>';
-
-      homeRevisionsShelf.innerHTML = revisions.length ? revisions.map(r => `
-        <div onclick="switchSection('revisions')" class="min-w-[260px] max-w-[260px] bg-slate-900/65 rounded-2xl p-4 border border-sky-300/20 cursor-pointer shrink-0 space-y-1.5">
-          <span class="text-[10px] font-bold text-sky-300">${r.tag}</span>
-          <div class="font-bold text-white text-sm">${r.title}</div>
-          <p class="text-xs text-sky-200/80 line-clamp-2">${r.content}</p>
-        </div>
-      `).join('') : '<div class="text-sky-200 text-sm">لا توجد مراجعات حالياً.</div>';
-
-      homeHomeworkBox.innerHTML = homeworks.length ? homeworks.map(hw => {
-        const done = hw.submissions.includes(currentUser.name);
-        return `<div class="bg-slate-900/60 p-3 rounded-xl border border-sky-300/15 flex items-center justify-between gap-2"><div><div class="font-bold text-white">${hw.title}</div><div class="text-sky-300">تسليم: ${hw.due}</div></div>${currentUser.role === 'student' ? `<button type="button" onclick="submitHomework(${hw.id})" class="px-3 py-1 rounded-lg font-bold ${done ? 'bg-emerald-500/25 text-emerald-300' : 'magic-btn text-white'}">${done ? 'تم التسليم ✓' : 'تسليم'}</button>` : `<span class="text-sky-300 font-bold">${hw.submissions.length} تسليم</span>`}</div>`;
-      }).join('') : '<div class="text-sky-300/70">لا توجد واجبات لصفك.</div>';
+      homeVideosShelf.innerHTML = videos.length ? videos.map(v => `<div onclick="openVideoPlayer(${v.id})" class="min-w-[260px] max-w-[260px] bg-slate-900/65 rounded-2xl overflow-hidden border border-sky-300/20 cursor-pointer shrink-0"><div class="h-32 bg-gradient-to-br from-sky-900 to-blue-950 flex items-center justify-center relative"><i class="fa-solid fa-circle-play text-4xl text-sky-300"></i><span class="absolute top-2 right-2 px-2 py-0.5 rounded bg-indigo-600/85 text-[10px] font-bold text-white">${v.grade || 'الكل'}</span></div><div class="p-3.5"><div class="font-bold text-white text-sm truncate">${v.title}</div><div class="text-[11px] text-sky-200/80 mt-1 truncate">${v.desc}</div></div></div>`).join('') : '<div class="text-sky-200 text-sm">لا توجد فيديوهات حالياً.</div>';
+      homeLessonsShelf.innerHTML = visibleLessons.length ? visibleLessons.map(l => `<div onclick="openVideoPlayer(${l.id})" class="min-w-[260px] max-w-[260px] bg-slate-900/65 rounded-2xl p-4 border border-sky-300/20 cursor-pointer shrink-0 space-y-2"><span class="inline-block px-2.5 py-0.5 rounded-full bg-sky-500/25 text-sky-200 text-[10px] font-bold">${l.series || 'سلسلة دروس'}</span><div class="font-bold text-white text-sm">${l.title}</div><div class="text-[11px] text-sky-300">${l.grade || 'الكل'}</div></div>`).join('') : '<div class="text-sky-200 text-sm">لا توجد دروس حالياً.</div>';
+      homeImagesShelf.innerHTML = images.length ? images.map((img, idx) => `<div onclick="visibleImagesList = images; openImageModalByIndex(${idx})" class="min-w-[230px] max-w-[230px] bg-slate-900/65 rounded-2xl overflow-hidden border border-sky-300/20 cursor-pointer shrink-0"><img src="${img.src}" class="h-32 w-full object-cover"><div class="p-3"><div class="font-bold text-white text-xs truncate">${img.title}</div><div class="text-[10px] text-sky-300 mt-0.5">${img.branch}</div></div></div>`).join('') : '<div class="text-sky-200 text-sm">لا توجد صور حالياً.</div>';
+      homeRevisionsShelf.innerHTML = revisions.length ? revisions.map(r => `<div onclick="switchSection('revisions')" class="min-w-[260px] max-w-[260px] bg-slate-900/65 rounded-2xl p-4 border border-sky-300/20 cursor-pointer shrink-0 space-y-1.5"><span class="text-[10px] font-bold text-sky-300">${r.tag}</span><div class="font-bold text-white text-sm">${r.title}</div><p class="text-xs text-sky-200/80 line-clamp-2">${r.content}</p></div>`).join('') : '<div class="text-sky-200 text-sm">لا توجد مراجعات حالياً.</div>';
+      homeHomeworkBox.innerHTML = homeworks.length ? homeworks.map(hw => { const done = hw.submissions.includes(currentUser.name); return `<div class="bg-slate-900/60 p-3 rounded-xl border border-sky-300/15 flex items-center justify-between gap-2"><div><div class="font-bold text-white">${hw.title}</div><div class="text-sky-300">تسليم: ${hw.due}</div></div>${currentUser.role === 'student' ? `<button type="button" onclick="submitHomework(${hw.id})" class="px-3 py-1 rounded-lg font-bold ${done ? 'bg-emerald-500/25 text-emerald-300' : 'magic-btn text-white'}">${done ? 'تم التسليم ✓' : 'تسليم'}</button>` : `<span class="text-sky-300 font-bold">${hw.submissions.length} تسليم</span>`}</div>`; }).join('') : '<div class="text-sky-300/70">لا توجد واجبات لصفك.</div>';
     }
 
     function toggleSeriesInput() { seriesSelectGroup.style.display = vidType.value === 'series' ? 'block' : 'none'; }
     function extractYouTubeId(url) { if (!url) return null; const m = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/); return m ? m[1] : null; }
-
-    addVideoForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const type = vidType.value, series = type === 'series' ? (vidSeries.value.trim() || 'سلسلة دروس عامة') : '';
-      const title = vidTitle.value.trim(), grade = vidGrade.value, desc = vidDesc.value.trim(), rawUrl = vidUrl.value.trim(), file = vidFileInput.files?.[0];
-      const pushVideo = (url, sourceType) => { appData.videos.unshift({ id: Date.now(), title, type, series, grade, desc, url, sourceType }); saveData(); e.target.reset(); toggleSeriesInput(); renderVideos(); renderDashboardShelves(); showToast('تم نشر الفيديو!'); };
-      if (file) { if (file.size > 12 * 1024 * 1024) { showToast('الملف كبير؛ استخدم يوتيوب أو رابط MP4.'); return; } const r = new FileReader(); r.onload = ev => pushVideo(ev.target.result, 'mp4'); r.readAsDataURL(file); }
-      else { const yt = extractYouTubeId(rawUrl); pushVideo(yt ? `https://www.youtube.com/embed/${yt}` : rawUrl, yt ? 'youtube' : (rawUrl ? 'mp4' : 'demo')); }
-    });
-
-    function filterVideos(type, btnEl) {
-      currentVideoFilter = type;
-      document.querySelectorAll('.vid-filter-btn').forEach(b => { b.classList.remove('bg-sky-500', 'text-white'); b.classList.add('magic-glass', 'text-sky-100'); });
-      if (btnEl) { btnEl.classList.add('bg-sky-500', 'text-white'); btnEl.classList.remove('magic-glass'); }
-      renderVideos();
-    }
-
-    function renderVideos() {
-      let list = appData.videos.filter(v => matchesGrade(v.grade));
-      if (currentUser.role === 'teacher' && vidGradeFilter.value !== 'all') list = list.filter(v => v.grade === vidGradeFilter.value || v.grade === 'الكل');
-      const seriesList = [...new Set(list.filter(v => v.type === 'series').map(v => v.series))];
-      const prev = seriesFilterDropdown.value;
-      seriesFilterDropdown.innerHTML = '<option value="all">جميع السلاسل</option>' + seriesList.map(s => `<option value="${s}">${s}</option>`).join('');
-      if (seriesList.includes(prev)) seriesFilterDropdown.value = prev;
-      if (currentVideoFilter !== 'all') list = list.filter(v => v.type === currentVideoFilter);
-      if (seriesFilterDropdown.value !== 'all') list = list.filter(v => v.series === seriesFilterDropdown.value);
-      if (!list.length) { videosContainer.innerHTML = `<div class="magic-glass p-8 rounded-2xl text-center text-sky-200">لا توجد فيديوهات لهذا الصف حالياً.</div>`; return; }
-      const groups = {}, general = [];
-      list.forEach(v => v.type === 'series' ? (groups[v.series] = groups[v.series] || []).push(v) : general.push(v));
-      let html = '';
-      for (const [name, vids] of Object.entries(groups)) html += `<div class="space-y-4"><h3 class="text-lg font-extrabold text-white border-b border-sky-300/25 pb-2">${name}</h3><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">${vids.map(videoCardHTML).join('')}</div></div>`;
-      if (general.length) html += `<div class="space-y-4"><h3 class="text-lg font-extrabold text-white border-b border-sky-300/25 pb-2">فيديوهات عامة</h3><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">${general.map(videoCardHTML).join('')}</div></div>`;
-      videosContainer.innerHTML = html;
-    }
-
-    function videoCardHTML(v) {
-      const badge = v.sourceType === 'youtube' ? 'YouTube' : v.sourceType === 'mp4' ? 'MP4' : 'تجريبي';
-      return `<div class="magic-glass rounded-2xl overflow-hidden flex flex-col justify-between"><div><div class="aspect-video bg-gradient-to-br from-sky-900 to-blue-950 relative flex items-center justify-center cursor-pointer" onclick="openVideoPlayer(${v.id})"><i class="fa-solid fa-circle-play text-5xl text-sky-300"></i><span class="absolute bottom-2 left-2 bg-slate-950/80 px-2 py-0.5 rounded text-[11px] text-sky-200">${badge}</span><span class="absolute top-2 right-2 bg-indigo-600/85 px-2.5 py-0.5 rounded-full text-[10px] font-bold text-white">${v.grade || 'الكل'}</span></div><div class="p-4"><h4 class="font-bold text-white text-base">${v.title}</h4><p class="text-xs text-sky-200/85 mt-2">${v.desc}</p></div></div><div class="px-4 pb-4 pt-2 flex items-center justify-between border-t border-sky-300/15"><button type="button" onclick="openVideoPlayer(${v.id})" class="text-xs font-bold text-sky-300 hover:text-white"><i class="fa-solid fa-play ml-1"></i>مشاهدة</button>${currentUser.role === 'teacher' ? `<button type="button" onclick="deleteItem('videos', ${v.id})" class="text-rose-400 text-xs"><i class="fa-solid fa-trash"></i></button>` : ''}</div></div>`;
-    }
-
-    function openVideoPlayer(id) {
-      const v = appData.videos.find(x => x.id === id); if (!v) return;
-      videoModalTitle.textContent = v.title; const yt = extractYouTubeId(v.url);
-      videoPlayerStage.innerHTML = yt ? `<iframe class="w-full h-full" src="https://www.youtube.com/embed/${yt}?autoplay=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>` : (v.url ? `<video class="w-full h-full" src="${v.url}" controls autoplay playsinline></video>` : `<div class="text-sky-200 p-6 text-center">لا يوجد رابط فيديو مرفق.</div>`);
-      videoModal.classList.remove('hidden');
-    }
+    addVideoForm.addEventListener('submit', (e) => { e.preventDefault(); const type = vidType.value, series = type === 'series' ? (vidSeries.value.trim() || 'سلسلة دروس عامة') : ''; const title = vidTitle.value.trim(), grade = vidGrade.value, desc = vidDesc.value.trim(), rawUrl = vidUrl.value.trim(), file = vidFileInput.files?.[0]; const pushVideo = (url, sourceType) => { appData.videos.unshift({ id: Date.now(), title, type, series, grade, desc, url, sourceType }); saveData(); e.target.reset(); toggleSeriesInput(); renderVideos(); renderDashboardShelves(); showToast('تم نشر الفيديو!'); }; if (file) { if (file.size > 12 * 1024 * 1024) { showToast('الملف كبير؛ استخدم يوتيوب أو رابط MP4.'); return; } const r = new FileReader(); r.onload = ev => pushVideo(ev.target.result, 'mp4'); r.readAsDataURL(file); } else { const yt = extractYouTubeId(rawUrl); pushVideo(yt ? `https://www.youtube.com/embed/${yt}` : rawUrl, yt ? 'youtube' : (rawUrl ? 'mp4' : 'demo')); } });
+    function filterVideos(type, btnEl) { currentVideoFilter = type; document.querySelectorAll('.vid-filter-btn').forEach(b => { b.classList.remove('bg-sky-500', 'text-white'); b.classList.add('magic-glass', 'text-sky-100'); }); if (btnEl) { btnEl.classList.add('bg-sky-500', 'text-white'); btnEl.classList.remove('magic-glass'); } renderVideos(); }
+    function renderVideos() { let list = appData.videos.filter(v => matchesGrade(v.grade)); if (currentUser.role === 'teacher' && vidGradeFilter.value !== 'all') list = list.filter(v => v.grade === vidGradeFilter.value || v.grade === 'الكل'); const seriesList = [...new Set(list.filter(v => v.type === 'series').map(v => v.series))]; const prev = seriesFilterDropdown.value; seriesFilterDropdown.innerHTML = '<option value="all">جميع السلاسل</option>' + seriesList.map(s => `<option value="${s}">${s}</option>`).join(''); if (seriesList.includes(prev)) seriesFilterDropdown.value = prev; if (currentVideoFilter !== 'all') list = list.filter(v => v.type === currentVideoFilter); if (seriesFilterDropdown.value !== 'all') list = list.filter(v => v.series === seriesFilterDropdown.value); if (!list.length) { videosContainer.innerHTML = `<div class="magic-glass p-8 rounded-2xl text-center text-sky-200">لا توجد فيديوهات لهذا الصف حالياً.</div>`; return; } const groups = {}, general = []; list.forEach(v => v.type === 'series' ? (groups[v.series] = groups[v.series] || []).push(v) : general.push(v)); let html = ''; for (const [name, vids] of Object.entries(groups)) html += `<div class="space-y-4"><h3 class="text-lg font-extrabold text-white border-b border-sky-300/25 pb-2">${name}</h3><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">${vids.map(videoCardHTML).join('')}</div></div>`; if (general.length) html += `<div class="space-y-4"><h3 class="text-lg font-extrabold text-white border-b border-sky-300/25 pb-2">فيديوهات عامة</h3><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">${general.map(videoCardHTML).join('')}</div></div>`; videosContainer.innerHTML = html; }
+    function videoCardHTML(v) { const badge = v.sourceType === 'youtube' ? 'YouTube' : v.sourceType === 'mp4' ? 'MP4' : 'تجريبي'; return `<div class="magic-glass rounded-2xl overflow-hidden flex flex-col justify-between"><div><div class="aspect-video bg-gradient-to-br from-sky-900 to-blue-950 relative flex items-center justify-center cursor-pointer" onclick="openVideoPlayer(${v.id})"><i class="fa-solid fa-circle-play text-5xl text-sky-300"></i><span class="absolute bottom-2 left-2 bg-slate-950/80 px-2 py-0.5 rounded text-[11px] text-sky-200">${badge}</span><span class="absolute top-2 right-2 bg-indigo-600/85 px-2.5 py-0.5 rounded-full text-[10px] font-bold text-white">${v.grade || 'الكل'}</span></div><div class="p-4"><h4 class="font-bold text-white text-base">${v.title}</h4><p class="text-xs text-sky-200/85 mt-2">${v.desc}</p></div></div><div class="px-4 pb-4 pt-2 flex items-center justify-between border-t border-sky-300/15"><button type="button" onclick="openVideoPlayer(${v.id})" class="text-xs font-bold text-sky-300 hover:text-white"><i class="fa-solid fa-play ml-1"></i>مشاهدة</button>${currentUser.role === 'teacher' ? `<button type="button" onclick="deleteItem('videos', ${v.id})" class="text-rose-400 text-xs"><i class="fa-solid fa-trash"></i></button>` : ''}</div></div>`; }
+    function openVideoPlayer(id) { const v = appData.videos.find(x => x.id === id); if (!v) return; videoModalTitle.textContent = v.title; const yt = extractYouTubeId(v.url); videoPlayerStage.innerHTML = yt ? `<iframe class="w-full h-full" src="https://www.youtube.com/embed/${yt}?autoplay=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>` : (v.url ? `<video class="w-full h-full" src="${v.url}" controls autoplay playsinline></video>` : `<div class="text-sky-200 p-6 text-center">لا يوجد رابط فيديو مرفق.</div>`); videoModal.classList.remove('hidden'); }
     function closeVideoModal() { videoPlayerStage.innerHTML = ''; videoModal.classList.add('hidden'); }
 
-    addImageForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const title = imgTitle.value.trim(), branch = imgBranch.value, grade = imgGrade.value, file = imgFileInput.files?.[0];
-      const saveImg = (src) => { appData.images.unshift({ id: Date.now(), title, branch, grade, date: new Date().toISOString().split('T')[0], src, likes: [], comments: [] }); saveData(); e.target.reset(); renderImages(); renderDashboardShelves(); showToast('تم نشر الصورة في صور العرّاب!'); };
-      if (file) { const r = new FileReader(); r.onload = ev => saveImg(ev.target.result); r.readAsDataURL(file); } else saveImg('https://images.unsplash.com/photo-1516979187457-637abb4f9353?w=800&q=80');
-    });
-
-    function renderImages() {
-      visibleImagesList = appData.images.filter(img => matchesGrade(img.grade));
-      imagesGrid.innerHTML = visibleImagesList.map((img, idx) => {
-        const liked = (img.likes || []).includes(currentUser.name);
-        return `<div class="magic-glass rounded-2xl overflow-hidden flex flex-col"><div class="h-52 overflow-hidden relative cursor-pointer" onclick="openImageModalByIndex(${idx})"><img src="${img.src}" class="w-full h-full object-cover"><span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-sky-600/90 text-xs font-bold text-white">${img.branch}</span><span class="absolute bottom-2 left-2 px-2.5 py-0.5 rounded-full bg-slate-950/75 text-[10px] text-sky-200">${img.grade || 'الكل'}</span></div><div class="p-4 space-y-3"><div class="flex items-start justify-between gap-2"><div><h4 class="font-bold text-white text-sm">${img.title}</h4><span class="text-[11px] text-sky-300">${img.date}</span></div>${currentUser.role === 'teacher' ? `<button type="button" onclick="deleteItem('images', ${img.id})" class="text-rose-400 text-xs"><i class="fa-solid fa-trash"></i></button>` : ''}</div><div class="flex items-center justify-between pt-2 border-t border-sky-300/15 text-xs"><button type="button" onclick="toggleImageLike(${img.id})" class="font-bold ${liked ? 'text-rose-400' : 'text-sky-200'}"><i class="fa-solid fa-heart ml-1"></i>${(img.likes || []).length}</button><button type="button" onclick="openImageModalByIndex(${idx})" class="text-sky-300 font-bold"><i class="fa-solid fa-comment ml-1"></i>${(img.comments || []).length}</button><button type="button" onclick="shareImage(${img.id})" class="text-emerald-300 font-bold"><i class="fa-solid fa-share-nodes ml-1"></i>مشاركة</button></div></div></div>`;
-      }).join('');
-    }
-
+    addImageForm.addEventListener('submit', (e) => { e.preventDefault(); const title = imgTitle.value.trim(), branch = imgBranch.value, grade = imgGrade.value, file = imgFileInput.files?.[0]; const saveImg = (src) => { appData.images.unshift({ id: Date.now(), title, branch, grade, date: new Date().toISOString().split('T')[0], src, likes: [], comments: [] }); saveData(); e.target.reset(); renderImages(); renderDashboardShelves(); showToast('تم نشر الصورة في صور العرّاب!'); }; if (file) { const r = new FileReader(); r.onload = ev => saveImg(ev.target.result); r.readAsDataURL(file); } else saveImg('https://images.unsplash.com/photo-1516979187457-637abb4f9353?w=800&q=80'); });
+    function renderImages() { visibleImagesList = appData.images.filter(img => matchesGrade(img.grade)); imagesGrid.innerHTML = visibleImagesList.map((img, idx) => { const liked = (img.likes || []).includes(currentUser.name); return `<div class="magic-glass rounded-2xl overflow-hidden flex flex-col"><div class="h-52 overflow-hidden relative cursor-pointer" onclick="openImageModalByIndex(${idx})"><img src="${img.src}" class="w-full h-full object-cover"><span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-sky-600/90 text-xs font-bold text-white">${img.branch}</span><span class="absolute bottom-2 left-2 px-2.5 py-0.5 rounded-full bg-slate-950/75 text-[10px] text-sky-200">${img.grade || 'الكل'}</span></div><div class="p-4 space-y-3"><div class="flex items-start justify-between gap-2"><div><h4 class="font-bold text-white text-sm">${img.title}</h4><span class="text-[11px] text-sky-300">${img.date}</span></div>${currentUser.role === 'teacher' ? `<button type="button" onclick="deleteItem('images', ${img.id})" class="text-rose-400 text-xs"><i class="fa-solid fa-trash"></i></button>` : ''}</div><div class="flex items-center justify-between pt-2 border-t border-sky-300/15 text-xs"><button type="button" onclick="toggleImageLike(${img.id})" class="font-bold ${liked ? 'text-rose-400' : 'text-sky-200'}"><i class="fa-solid fa-heart ml-1"></i>${(img.likes || []).length}</button><button type="button" onclick="openImageModalByIndex(${idx})" class="text-sky-300 font-bold"><i class="fa-solid fa-comment ml-1"></i>${(img.comments || []).length}</button><button type="button" onclick="shareImage(${img.id})" class="text-emerald-300 font-bold"><i class="fa-solid fa-share-nodes ml-1"></i>مشاركة</button></div></div></div>`; }).join(''); }
     function toggleImageLike(id) { const img = appData.images.find(x => x.id === id); if (!img) return; img.likes = img.likes || []; const i = img.likes.indexOf(currentUser.name); if (i >= 0) img.likes.splice(i, 1); else img.likes.push(currentUser.name); saveData(); renderImages(); if (!imageModal.classList.contains('hidden')) syncImageModal(); }
     function toggleLikeCurrentImage() { const img = visibleImagesList[currentImageIndex]; if (img) toggleImageLike(img.id); }
     function shareImage(id) { const img = appData.images.find(x => x.id === id); if (!img) return; const shareText = `صور العرّاب: ${img.title} (${img.branch})`; if (navigator.share) navigator.share({ title: 'صور العرّاب', text: shareText }).catch(() => {}); else { navigator.clipboard?.writeText(shareText); showToast('تم نسخ عنوان الصورة للمشاركة!'); } }
     function shareCurrentImage() { const img = visibleImagesList[currentImageIndex]; if (img) shareImage(img.id); }
     function openImageModalByIndex(idx) { currentImageIndex = idx; syncImageModal(); imageModal.classList.remove('hidden'); }
     function stepImageModal(delta) { if (!visibleImagesList.length) return; currentImageIndex = (currentImageIndex + delta + visibleImagesList.length) % visibleImagesList.length; syncImageModal(); }
-    function syncImageModal() {
-      const img = visibleImagesList[currentImageIndex]; if (!img) return;
-      modalImgTitle.textContent = img.title; modalImgSrc.src = img.src; modalImgCounter.textContent = `${currentImageIndex + 1} / ${visibleImagesList.length}`;
-      const liked = (img.likes || []).includes(currentUser.name);
-      modalLikeBtn.className = `px-4 py-2 rounded-xl border text-xs font-bold ${liked ? 'bg-rose-500 text-white border-rose-300' : 'bg-rose-500/20 border-rose-400/40 text-rose-200'}`;
-      modalLikeCount.textContent = (img.likes || []).length;
-      modalImgComments.innerHTML = (img.comments || []).length ? img.comments.map(c => `<div class="bg-slate-900/70 p-2.5 rounded-xl border border-sky-300/15"><div class="font-bold text-sky-300">${c.author}</div><div class="text-white mt-0.5">${c.text}</div></div>`).join('') : `<div class="text-sky-300/70 text-center py-6">لا توجد تعليقات بعد.</div>`;
-    }
+    function syncImageModal() { const img = visibleImagesList[currentImageIndex]; if (!img) return; modalImgTitle.textContent = img.title; modalImgSrc.src = img.src; modalImgCounter.textContent = `${currentImageIndex + 1} / ${visibleImagesList.length}`; const liked = (img.likes || []).includes(currentUser.name); modalLikeBtn.className = `px-4 py-2 rounded-xl border text-xs font-bold ${liked ? 'bg-rose-500 text-white border-rose-300' : 'bg-rose-500/20 border-rose-400/40 text-rose-200'}`; modalLikeCount.textContent = (img.likes || []).length; modalImgComments.innerHTML = (img.comments || []).length ? img.comments.map(c => `<div class="bg-slate-900/70 p-2.5 rounded-xl border border-sky-300/15"><div class="font-bold text-sky-300">${c.author}</div><div class="text-white mt-0.5">${c.text}</div></div>`).join('') : `<div class="text-sky-300/70 text-center py-6">لا توجد تعليقات بعد.</div>`; }
     imgCommentForm.addEventListener('submit', (e) => { e.preventDefault(); const img = visibleImagesList[currentImageIndex], txt = imgCommentInput.value.trim(); if (!img || !txt) return; img.comments = img.comments || []; img.comments.push({ author: currentUser.name, text: txt }); imgCommentInput.value = ''; saveData(); renderImages(); syncImageModal(); });
     let swipeStartX = 0; imageSwipeStage.addEventListener('pointerdown', e => swipeStartX = e.clientX); imageSwipeStage.addEventListener('pointerup', e => { const dx = e.clientX - swipeStartX; if (Math.abs(dx) > 45) stepImageModal(dx > 0 ? -1 : 1); });
     function closeImageModal() { imageModal.classList.add('hidden'); }
@@ -1053,7 +1006,7 @@
     function renderPackages() { packagesList.innerHTML = appData.packages.map(p => `<div class="bg-sky-950/60 border border-sky-300/25 rounded-2xl p-4 space-y-2"><div class="font-bold text-white text-sm">${p.name}</div><div class="text-xs text-amber-300 font-bold">${p.price}</div><div class="text-xs text-sky-200">${p.desc}</div><div class="flex gap-2 pt-2"><button type="button" onclick="editPackage(${p.id})" class="px-3 py-1 rounded-lg bg-sky-500/25 text-sky-200 text-xs font-bold">تعديل</button><button type="button" onclick="deletePackage(${p.id})" class="px-3 py-1 rounded-lg bg-rose-500/20 text-rose-300 text-xs font-bold">حذف</button></div></div>`).join(''); }
     function populatePackageSelects() { document.querySelectorAll('.package-select').forEach(sel => sel.innerHTML = appData.packages.map(p => `<option value="${p.name}">${p.name}</option>`).join('')); }
 
-    createStudentForm.addEventListener('submit', (e) => { e.preventDefault(); if (appData.users.some(u => u.username === newStuUser.value.trim())) { showToast('اسم المستخدم موجود بالفعل!'); return; } appData.users.push({ id: Date.now(), username: newStuUser.value.trim(), password: newStuPass.value.trim(), role: 'student', name: newStuName.value.trim(), grade: newStuGrade.value, bio: 'طالب مجتهد.', package: newStuPackage.value, challengePoints: 0, streak: 0, avatar: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=300&q=80' }); saveData(); e.target.reset(); renderStudentsAdmin(); renderRatings(); renderHomeLeaderboard(); showToast('تم إنشاء الحساب!'); });
+    createStudentForm.addEventListener('submit', (e) => { e.preventDefault(); if (appData.users.some(u => u.username === newStuUser.value.trim())) { showToast('اسم المستخدم موجود بالفعل!'); return; } appData.users.push({ id: Date.now(), username: newStuUser.value.trim(), password: newStuPass.value.trim(), role: 'student', name: newStuName.value.trim(), grade: newStuGrade.value, bio: 'طالب مجتهد.', package: newStuPackage.value, challengePoints: 0, streak: 0, quizCorrect: 0, quizTotal: 0, dailyQuizDate: '', dailyQuizCount: 0, avatar: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=300&q=80' }); saveData(); e.target.reset(); renderStudentsAdmin(); renderRatings(); renderHomeLeaderboard(); showToast('تم إنشاء الحساب!'); });
     function renderStudentsAdmin() { studentsTableBody.innerHTML = appData.users.filter(u => u.role === 'student').map(s => `<tr><td class="p-4 font-bold text-white">${s.name}</td><td class="p-4 text-xs text-indigo-200">${s.grade}</td><td class="p-4 text-xs font-extrabold text-amber-300">${s.challengePoints || 0}</td><td class="p-4 text-xs font-mono text-sky-200">${s.username} / <span class="text-amber-200">${s.password}</span></td><td class="p-4 text-xs text-sky-100">${s.package}</td><td class="p-4 flex flex-wrap gap-2"><select onchange="changeStudentGrade(${s.id}, this.value)" class="bg-slate-900/80 border border-sky-300/30 rounded-lg px-2 py-1 text-xs text-white"><option value="">تغيير الصف...</option>${GRADES.map(g => `<option value="${g}">${g}</option>`).join('')}</select><select onchange="changeStudentPackage(${s.id}, this.value)" class="bg-slate-900/80 border border-sky-300/30 rounded-lg px-2 py-1 text-xs text-white"><option value="">تغيير الباقة...</option>${appData.packages.map(p => `<option value="${p.name}">${p.name}</option>`).join('')}</select></td></tr>`).join(''); }
     function changeStudentGrade(id, g) { if (!g) return; const s = appData.users.find(u => u.id === id); if (s) { s.grade = g; saveData(); renderStudentsAdmin(); showToast('تم تحديث صف الطالب!'); } }
     function changeStudentPackage(id, pkg) { if (!pkg) return; const s = appData.users.find(u => u.id === id); if (s) { s.package = pkg; saveData(); renderStudentsAdmin(); showToast('تم تحديث الباقة!'); } }
