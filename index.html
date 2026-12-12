@@ -231,10 +231,8 @@
 
   <!-- MAIN APP -->
   <div id="mainApp" class="relative z-10 hidden min-h-screen flex flex-col lg:flex-row">
-    <!-- طبقة إغلاق القائمة الجانبية على الموبايل -->
     <div id="mobileDrawerBackdrop" onclick="toggleMobileDrawer(false)" class="fixed inset-0 z-30 bg-slate-950/75 hidden lg:hidden"></div>
 
-    <!-- القائمة الجانبية: مغلقة افتراضياً على الموبايل ولا تفتح إلا بزر القوائم -->
     <aside id="sidebarAside" class="fixed inset-y-0 right-0 w-72 max-w-[85vw] translate-x-full lg:translate-x-0 lg:static lg:w-72 magic-glass lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto flex flex-col justify-between border-l border-cyan-400/30 z-40 transition-transform duration-300">
       <div>
         <div class="p-5 flex items-center justify-between border-b border-cyan-400/20">
@@ -354,9 +352,15 @@
           <div class="flex flex-wrap items-center justify-between gap-3 border-b border-cyan-400/20 pb-3">
             <div>
               <h2 class="text-lg md:text-xl font-extrabold text-cyan-300 flex items-center gap-2"><i class="fa-solid fa-microchip"></i>اختبارات سريعة محكومة (20 سؤالاً / ساعة)</h2>
-              <p class="text-xs text-cyan-200">+10 نقاط للصحيح • -5 نقاط للخطأ • 15 ثانية لكل سؤال • تتجدد تلقائياً كل ساعة</p>
+              <p class="text-xs text-cyan-200">+10 نقاط للصحيح • -5 نقاط للخطأ • 15 ثانية لكل سؤال • 20 ثانية بين الأسئلة</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
+              <button type="button" id="startQuizBtn" onclick="startQuizSession()" class="magic-btn px-4 py-1.5 rounded-xl text-xs font-extrabold text-white flex items-center gap-1.5">
+                <i class="fa-solid fa-play"></i><span>بدء</span>
+              </button>
+              <button type="button" id="pauseQuizBtn" onclick="pauseQuizSession()" class="hidden px-3.5 py-1.5 rounded-xl bg-amber-500/25 hover:bg-amber-500/40 border border-amber-300/40 text-xs font-extrabold text-amber-200 flex items-center gap-1.5">
+                <i class="fa-solid fa-pause"></i><span>إيقاف مؤقت</span>
+              </button>
               <span class="px-3 py-1.5 rounded-xl bg-violet-500/25 border border-violet-300/40 text-xs font-extrabold text-violet-100"><i class="fa-solid fa-rotate ml-1"></i>تجديد بعد: <span id="hourlyRenewCountdown">60:00</span></span>
               <span class="px-3 py-1.5 rounded-xl bg-rose-500/20 border border-rose-300/40 text-xs font-extrabold text-rose-200"><i class="fa-solid fa-stopwatch ml-1"></i><span id="quickQuizTimer">15</span>ث</span>
               <span class="px-3 py-1.5 rounded-xl bg-cyan-500/20 border border-cyan-300/40 text-xs font-extrabold text-cyan-200">الدقة: <span id="quickQuizAccuracy">0%</span></span>
@@ -776,6 +780,7 @@
     const QUIZ_PENALTY_PTS = 5;
     const HOURLY_QUIZ_LIMIT = 20;
     const QUESTION_SECONDS = 15;
+    const BETWEEN_QUESTIONS_SECONDS = 20;
 
     let soundPreset = localStorage.getItem('arrabSoundPreset') || 'chime';
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -881,7 +886,8 @@
 
     let currentUser = null, currentVideoFilter = 'all', currentImageIndex = 0, visibleImagesList = [];
     let homeLessonsExpanded = false, quickQuizIndex = 0, quickQuizFeedback = '';
-    let quizLocked = false, quizRemainingSec = QUESTION_SECONDS, quizInterval = null;
+    let quizActive = false, quizLocked = false, quizRemainingSec = QUESTION_SECONDS;
+    let betweenQuestionsSec = 0, quizInterval = null;
     let currentHourSlot = getCurrentHourSlot();
     let isMobileDrawerOpen = false;
 
@@ -955,7 +961,8 @@
       ['navManageStudents', 'teacherVideoFormBox', 'teacherImageFormBox', 'teacherRevisionFormBox', 'teacherExamFormBox', 'teacherHwFormBox', 'teacherRatingFormBox', 'teacherLiveControls'].forEach(id => document.getElementById(id).classList.toggle('hidden', !isTeacher));
       vidGradeFilter.classList.toggle('hidden', !isTeacher);
       currentHourSlot = getCurrentHourSlot();
-      refreshUserUI(); renderAll(); startQuizTimer();
+      quizActive = false; quizLocked = false; betweenQuestionsSec = 0; quizRemainingSec = QUESTION_SECONDS;
+      refreshUserUI(); renderAll(); startQuizLoop();
 
       const savedSec = localStorage.getItem(ACTIVE_SECTION_KEY);
       const targetSec = (savedSec && VALID_SECTIONS.includes(savedSec) && (savedSec !== 'studentsAdmin' || isTeacher))
@@ -968,6 +975,7 @@
 
     function logout() {
       clearInterval(quizInterval);
+      quizActive = false;
       currentUser = null;
       localStorage.removeItem(SESSION_USER_KEY);
       localStorage.removeItem(ACTIVE_SECTION_KEY);
@@ -1044,22 +1052,90 @@
       hourlyRenewCountdown.textContent = `${String(Math.floor(secLeft / 60)).padStart(2, '0')}:${String(secLeft % 60).padStart(2, '0')}`;
     }
 
-    function startQuizTimer() {
-      clearInterval(quizInterval);
+    function syncQuizButtons() {
+      startQuizBtn.classList.toggle('hidden', quizActive);
+      pauseQuizBtn.classList.toggle('hidden', !quizActive);
+    }
+
+    function startQuizSession() {
+      ensureHourlyQuizCounter(currentUser);
+      if (currentUser.role === 'student' && (currentUser.hourlyQuizCount || 0) >= HOURLY_QUIZ_LIMIT) {
+        renderQuickQuiz();
+        return;
+      }
+      quizActive = true;
+      quizLocked = false;
+      betweenQuestionsSec = 0;
       quizRemainingSec = QUESTION_SECONDS;
       quickQuizTimer.textContent = quizRemainingSec;
+      quickQuizFeedback = '';
+      syncQuizButtons();
+      renderQuickQuiz();
+      showToast('بدأ عدّاد التحدي! أجب خلال 15 ثانية.');
+    }
+
+    function pauseQuizSession() {
+      quizActive = false;
+      quizLocked = false;
+      betweenQuestionsSec = 0;
+      syncQuizButtons();
+      renderQuickQuiz();
+      showToast('تم إيقاف التحدي مؤقتاً؛ اضغط بدء للمتابعة.');
+    }
+
+    function advanceToNextQuizQuestion() {
+      quizLocked = false;
+      betweenQuestionsSec = 0;
+      quizRemainingSec = QUESTION_SECONDS;
+      quickQuizTimer.textContent = quizRemainingSec;
+      quickQuizFeedback = '';
+      quickQuizIndex = (quickQuizIndex + 1) % getHourlyQuizPool().length;
+      renderQuickQuiz();
+    }
+
+    function startQuizLoop() {
+      clearInterval(quizInterval);
+      quickQuizTimer.textContent = quizRemainingSec;
       updateHourlyCountdownText();
+      syncQuizButtons();
+
       quizInterval = setInterval(() => {
         if (!currentUser) return;
         updateHourlyCountdownText();
+
         const newSlot = getCurrentHourSlot();
         if (newSlot !== currentHourSlot) {
-          currentHourSlot = newSlot; ensureHourlyQuizCounter(currentUser); quickQuizIndex = 0; quizLocked = false;
-          quickQuizFeedback = 'تم تجديد مجموعة الأسئلة الـ 20 لهذه الساعة!'; renderQuickQuiz(); showToast('تم تجديد أسئلة التحدي لهذه الساعة!');
+          currentHourSlot = newSlot;
+          ensureHourlyQuizCounter(currentUser);
+          quickQuizIndex = 0;
+          quizLocked = false;
+          betweenQuestionsSec = 0;
+          quizRemainingSec = QUESTION_SECONDS;
+          quickQuizFeedback = 'تم تجديد مجموعة الأسئلة الـ 20 لهذه الساعة!';
+          renderQuickQuiz();
+          showToast('تم تجديد أسئلة التحدي لهذه الساعة!');
         }
-        if (quizLocked) return;
+
+        if (!quizActive) return;
+
         ensureHourlyQuizCounter(currentUser);
-        if (currentUser.role === 'student' && (currentUser.hourlyQuizCount || 0) >= HOURLY_QUIZ_LIMIT) return;
+        if (currentUser.role === 'student' && (currentUser.hourlyQuizCount || 0) >= HOURLY_QUIZ_LIMIT) {
+          quizActive = false;
+          syncQuizButtons();
+          renderQuickQuiz();
+          return;
+        }
+
+        if (quizLocked) {
+          betweenQuestionsSec--;
+          const fbEl = document.getElementById('quizTransitionCountdown');
+          if (fbEl) fbEl.textContent = Math.max(0, betweenQuestionsSec);
+          if (betweenQuestionsSec <= 0) {
+            advanceToNextQuizQuestion();
+          }
+          return;
+        }
+
         quizRemainingSec--;
         quickQuizTimer.textContent = Math.max(0, quizRemainingSec);
         if (quizRemainingSec <= 0) {
@@ -1072,11 +1148,30 @@
     function renderQuickQuiz() {
       ensureHourlyQuizCounter(currentUser);
       const remainingHourly = Math.max(0, HOURLY_QUIZ_LIMIT - (currentUser.hourlyQuizCount || 0));
+      syncQuizButtons();
+
       if (currentUser.role === 'student' && remainingHourly <= 0) {
+        quizActive = false;
+        syncQuizButtons();
         quickQuizBox.innerHTML = `<div class="text-center py-4 space-y-2"><div class="text-amber-300 font-extrabold text-sm">انتهت نقاط التحدي الآن، عد بعد ساعة لتكملة التحدي</div><div class="text-xs text-cyan-200">الأسئلة والرصيد يتجددان تلقائياً مع بداية الساعة الجديدة.</div></div>`;
         return;
       }
+
       const pool = getHourlyQuizPool(), qNum = (quickQuizIndex % pool.length) + 1, item = pool[quickQuizIndex % pool.length];
+
+      if (!quizActive) {
+        quickQuizBox.innerHTML = `
+          <div class="text-center py-5 space-y-3">
+            <div class="text-cyan-200 font-bold text-sm">العداد متوقف لحماية وقتك • السؤال الحالي: <span class="text-white">${item.q}</span></div>
+            <p class="text-xs text-cyan-300/80">اضغط على زر <strong class="text-amber-300">بدء</strong> في الأعلى أو بالأسفل لبدء عدّاد الـ 15 ثانية للإجابة.</p>
+            <button type="button" onclick="startQuizSession()" class="magic-btn px-6 py-2.5 rounded-xl font-extrabold text-sm text-white inline-flex items-center gap-2">
+              <i class="fa-solid fa-play"></i><span>بدء الإجابة الآن</span>
+            </button>
+          </div>
+        `;
+        return;
+      }
+
       quickQuizBox.innerHTML = `
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-cyan-300">
           <span>سؤال ${qNum} من ${pool.length} • المتبقي هذه الساعة: ${currentUser.role === 'teacher' ? 'غير محدود' : remainingHourly}</span>
@@ -1086,12 +1181,17 @@
         <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
           ${item.opts.map((opt, i) => `<button type="button" ${quizLocked ? 'disabled' : ''} onclick="answerQuickQuiz(${i})" class="p-3 rounded-xl bg-slate-900/80 hover:bg-cyan-500/30 disabled:opacity-50 border border-cyan-400/30 text-xs font-bold text-white text-right transition">${i + 1}. ${opt}</button>`).join('')}
         </div>
-        ${quickQuizFeedback ? `<div class="text-xs font-bold text-amber-200 bg-slate-900/80 border border-cyan-400/25 rounded-xl px-3 py-2">${quickQuizFeedback}</div>` : ''}
+        ${quizLocked ? `
+          <div class="flex flex-wrap items-center justify-between gap-3 text-xs font-bold text-amber-200 bg-slate-900/85 border border-cyan-400/30 rounded-xl px-4 py-2.5">
+            <span>${quickQuizFeedback} — السؤال التالي بعد <strong id="quizTransitionCountdown" class="text-cyan-300">${betweenQuestionsSec}</strong> ثانية</span>
+            <button type="button" onclick="advanceToNextQuizQuestion()" class="px-3 py-1 rounded-lg bg-cyan-500/25 hover:bg-cyan-500/45 text-cyan-100">السؤال التالي فوراً</button>
+          </div>
+        ` : (quickQuizFeedback ? `<div class="text-xs font-bold text-amber-200 bg-slate-900/80 border border-cyan-400/25 rounded-xl px-3 py-2">${quickQuizFeedback}</div>` : '')}
       `;
     }
 
     function answerQuickQuiz(chosen) {
-      if (quizLocked) return;
+      if (!quizActive || quizLocked) return;
       ensureHourlyQuizCounter(currentUser);
       if (currentUser.role === 'student' && (currentUser.hourlyQuizCount || 0) >= HOURLY_QUIZ_LIMIT) { renderQuickQuiz(); return; }
       const pool = getHourlyQuizPool(), item = pool[quickQuizIndex % pool.length];
@@ -1099,7 +1199,9 @@
     }
 
     function finalizeQuizAttempt(isCorrect, item, timedOut) {
-      quizLocked = true; clearInterval(quizInterval); ensureHourlyQuizCounter(currentUser);
+      quizLocked = true;
+      betweenQuestionsSec = BETWEEN_QUESTIONS_SECONDS;
+      ensureHourlyQuizCounter(currentUser);
       currentUser.quizTotal = (currentUser.quizTotal || 0) + 1;
       currentUser.hourlyQuizCount = (currentUser.hourlyQuizCount || 0) + 1;
 
@@ -1107,7 +1209,7 @@
         currentUser.quizCorrect = (currentUser.quizCorrect || 0) + 1;
         currentUser.streak = (currentUser.streak || 0) + 1;
         currentUser.challengePoints = (currentUser.challengePoints || 0) + QUIZ_REWARD_PTS;
-        quickQuizFeedback = `صحيح! +${QUIZ_REWARD_PTS} نقاط — جاري تحميل السؤال التالي...`;
+        quickQuizFeedback = `صحيح! +${QUIZ_REWARD_PTS} نقاط`;
         showToast(`إجابة صحيحة! +${QUIZ_REWARD_PTS} نقاط`);
       } else {
         currentUser.streak = 0;
@@ -1129,7 +1231,6 @@
       }
 
       saveData(); refreshUserUI(); renderQuickQuiz(); renderHomeLeaderboard(); renderRatings();
-      setTimeout(() => { quizLocked = false; quickQuizIndex = (quickQuizIndex + 1) % getHourlyQuizPool().length; renderQuickQuiz(); startQuizTimer(); }, 1800);
     }
 
     function toggleHomeLessonsLimit() { homeLessonsExpanded = !homeLessonsExpanded; toggleMoreLessonsBtn.textContent = homeLessonsExpanded ? 'عرض أقل' : 'إظهار المزيد'; renderDashboardShelves(); }
@@ -1413,7 +1514,6 @@
 
     function renderAll() { populatePackageSelects(); renderDashboardShelves(); renderQuickQuiz(); renderHomeLeaderboard(); renderVideos(); renderImages(); renderRevisions(); renderExams(); renderHomework(); renderRatings(); renderLive(); if (currentUser.role === 'teacher') { renderPackages(); renderStudentsAdmin(); } }
 
-    // استعادة الجلسة والصفحة المفتوحة تلقائياً بعد الرفرش
     (function restoreSessionOnLoad() {
       const savedUserId = Number(localStorage.getItem(SESSION_USER_KEY));
       if (!savedUserId) return;
