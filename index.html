@@ -233,7 +233,7 @@
   <div id="mainApp" class="relative z-10 hidden min-h-screen flex flex-col lg:flex-row">
     <div id="mobileDrawerBackdrop" onclick="toggleMobileDrawer(false)" class="fixed inset-0 z-30 bg-slate-950/75 hidden lg:hidden"></div>
 
-    <aside id="sidebarAside" class="fixed inset-y-0 right-0 w-72 max-w-[85vw] translate-x-full lg:translate-x-0 lg:static lg:w-72 magic-glass lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto flex flex-col justify-between border-l border-cyan-400/30 z-40 transition-transform duration-300">
+    <aside id="sidebarAside" class="fixed inset-y-0 right-0 w-72 max-w-[85vw] translate-x-full lg:translate-x-0 lg:static lg:w-72 magic-glass lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto flex flex-col justify-between border-l border-cyan-400/30 z-40 transition-none lg:transition-transform lg:duration-300">
       <div>
         <div class="p-5 flex items-center justify-between border-b border-cyan-400/20">
           <div class="flex items-center gap-3">
@@ -261,9 +261,10 @@
         <nav id="navLinks" class="p-3 space-y-1.5">
           <button type="button" onclick="switchSection('dashboard')" data-sec="dashboard" class="nav-item active w-full flex items-center gap-3 px-4 py-3 rounded-xl text-cyan-100 hover:bg-cyan-400/15 font-bold text-sm transition"><i class="fa-solid fa-orbit w-5 text-cyan-300"></i><span>الرئيسية وساحة العرّاب</span></button>
           <button type="button" onclick="switchSection('videos')" data-sec="videos" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-cyan-100 hover:bg-cyan-400/15 font-bold text-sm transition"><i class="fa-solid fa-circle-play w-5 text-cyan-300"></i><span>الفيديوهات والدروس</span></button>
+          <button type="button" onclick="switchSection('writtenLessons')" data-sec="writtenLessons" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-cyan-100 hover:bg-cyan-400/15 font-bold text-sm transition"><i class="fa-solid fa-file-lines w-5 text-emerald-300"></i><span>الدروس المكتوبة</span></button>
           <button type="button" onclick="switchSection('images')" data-sec="images" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-cyan-100 hover:bg-cyan-400/15 font-bold text-sm transition"><i class="fa-solid fa-images w-5 text-cyan-300"></i><span>صور العرّاب</span></button>
           <button type="button" onclick="switchSection('revisions')" data-sec="revisions" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-cyan-100 hover:bg-cyan-400/15 font-bold text-sm transition"><i class="fa-solid fa-book-open-reader w-5 text-cyan-300"></i><span>المراجعات والملخصات</span></button>
-          <button type="button" onclick="switchSection('exams')" data-sec="exams" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-cyan-100 hover:bg-cyan-400/15 font-bold text-sm transition"><i class="fa-solid fa-file-signature w-5 text-cyan-300"></i><span>الاختبارات التفاعلية</span></button>
+          <button type="button" onclick="switchSection('exams')" data-sec="exams" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-cyan-100 hover:bg-cyan-400/15 font-bold text-sm transition"><i class="fa-solid fa-file-signature w-5 text-cyan-300"></i><span>الاختبارات المسندة والتفاعلية</span></button>
           <button type="button" onclick="switchSection('homework')" data-sec="homework" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-cyan-100 hover:bg-cyan-400/15 font-bold text-sm transition"><i class="fa-solid fa-pen-to-square w-5 text-cyan-300"></i><span>الفروض والواجبات</span></button>
           <button type="button" onclick="switchSection('ratings')" data-sec="ratings" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-cyan-100 hover:bg-cyan-400/15 font-bold text-sm transition"><i class="fa-solid fa-star w-5 text-amber-300"></i><span>تقييمات الطلبة ولوحة الشرف</span></button>
           <button type="button" onclick="switchSection('live')" data-sec="live" class="nav-item w-full flex items-center justify-between px-4 py-3 rounded-xl text-cyan-100 hover:bg-cyan-400/15 font-bold text-sm transition">
@@ -347,11 +348,11 @@
           <div id="homeLessonsShelf" class="shelf-scroll"></div>
         </div>
 
-        <!-- اختبارات سريعة محكومة -->
+        <!-- اختبارات سريعه انتا قد التحدي -->
         <div class="magic-glass p-5 md:p-6 rounded-3xl border-cyan-300/50 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3 border-b border-cyan-400/20 pb-3">
             <div>
-              <h2 class="text-lg md:text-xl font-extrabold text-cyan-300 flex items-center gap-2"><i class="fa-solid fa-microchip"></i>اختبارات سريعة محكومة (20 سؤالاً / ساعة)</h2>
+              <h2 class="text-lg md:text-xl font-extrabold text-cyan-300 flex items-center gap-2"><i class="fa-solid fa-microchip"></i>اختبارات سريعه انتا قد التحدي</h2>
               <p class="text-xs text-cyan-200">+10 نقاط للصحيح • -5 نقاط للخطأ • 15 ثانية لكل سؤال • 20 ثانية بين الأسئلة</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
@@ -369,6 +370,14 @@
             </div>
           </div>
           <div id="quickQuizBox" class="bg-slate-950/75 border border-cyan-400/25 rounded-2xl p-5 space-y-4"></div>
+        </div>
+
+        <div class="magic-glass p-5 md:p-6 rounded-3xl space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-lg md:text-xl font-extrabold text-white flex items-center gap-2"><i class="fa-solid fa-file-lines text-emerald-300"></i>الدروس المكتوبة للمذاكرة</h2>
+            <button type="button" onclick="switchSection('writtenLessons')" class="px-3 py-1.5 rounded-xl bg-emerald-500/25 hover:bg-emerald-500/45 text-xs font-bold text-emerald-100">إظهار المزيد</button>
+          </div>
+          <div id="homeWrittenLessonsShelf" class="shelf-scroll"></div>
         </div>
 
         <div class="magic-glass p-5 md:p-6 rounded-3xl space-y-4">
@@ -410,7 +419,7 @@
         </div>
       </section>
 
-      <!-- باقي الأقسام -->
+      <!-- 2. VIDEOS -->
       <section id="sec-videos" class="app-section hidden space-y-6">
         <div id="teacherVideoFormBox" class="magic-glass p-6 rounded-2xl hidden border-amber-300/40">
           <h3 class="font-bold text-lg text-amber-300 mb-4 flex items-center gap-2"><i class="fa-solid fa-cloud-arrow-up"></i> إضافة فيديو جديد</h3>
@@ -439,6 +448,28 @@
         <div id="videosContainer" class="space-y-8"></div>
       </section>
 
+      <!-- 2B. WRITTEN LESSONS -->
+      <section id="sec-writtenLessons" class="app-section hidden space-y-6">
+        <div id="teacherWrittenLessonFormBox" class="magic-glass p-6 rounded-2xl hidden border-emerald-300/40">
+          <h3 class="font-bold text-lg text-emerald-300 mb-4 flex items-center gap-2"><i class="fa-solid fa-file-pen"></i> كتابة درس جديد للمذاكرة</h3>
+          <form id="addWrittenLessonForm" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <input type="text" id="wlTitle" required placeholder="عنوان الدرس المكتوب" class="bg-slate-950/70 border border-cyan-400/30 rounded-xl p-2.5 text-sm text-white">
+            <select id="wlBranch" class="bg-slate-950/85 border border-cyan-400/30 rounded-xl p-2.5 text-sm text-white">
+              <option value="النحو">النحو</option>
+              <option value="البلاغة">البلاغة</option>
+              <option value="الأدب">الأدب</option>
+              <option value="النصوص">النصوص</option>
+              <option value="القراءة">القراءة</option>
+            </select>
+            <select id="wlGrade" class="grade-select bg-slate-950/85 border border-cyan-400/30 rounded-xl p-2.5 text-sm text-white"></select>
+            <textarea id="wlContent" required rows="6" placeholder="اكتب شرح الدرس بالتفصيل والأمثلة للمذاكرة..." class="md:col-span-3 bg-slate-950/75 border border-cyan-400/30 rounded-xl p-3.5 text-sm text-white leading-relaxed"></textarea>
+            <div class="md:col-span-3 flex justify-end"><button type="submit" class="magic-btn px-6 py-2.5 rounded-xl font-bold text-sm text-white">نشر الدرس المكتوب</button></div>
+          </form>
+        </div>
+        <div id="writtenLessonsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+      </section>
+
+      <!-- 3. IMAGES -->
       <section id="sec-images" class="app-section hidden space-y-6">
         <div id="teacherImageFormBox" class="magic-glass p-6 rounded-2xl hidden border-amber-300/40">
           <h3 class="font-bold text-lg text-amber-300 mb-4"><i class="fa-solid fa-image ml-1"></i> نشر صورة في قسم صور العرّاب</h3>
@@ -453,6 +484,7 @@
         <div id="imagesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
       </section>
 
+      <!-- 4. REVISIONS -->
       <section id="sec-revisions" class="app-section hidden space-y-6">
         <div id="teacherRevisionFormBox" class="magic-glass p-6 rounded-2xl hidden border-amber-300/40">
           <h3 class="font-bold text-lg text-amber-300 mb-4"><i class="fa-solid fa-book-sparkles ml-1"></i> إضافة مراجعة</h3>
@@ -467,9 +499,26 @@
         <div id="revisionsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
       </section>
 
-      <section id="sec-exams" class="app-section hidden space-y-6">
+      <!-- 5. EXAMS (ASSIGNED TESTS 0-10 + QUICK MCQ) -->
+      <section id="sec-exams" class="app-section hidden space-y-8">
+        <div id="teacherAssignedTestFormBox" class="magic-glass p-6 rounded-2xl hidden border-amber-300/40 space-y-4">
+          <h3 class="font-bold text-lg text-amber-300 flex items-center gap-2"><i class="fa-solid fa-clipboard-check"></i> إسناد اختبار جديد للطلاب (تقييم من 0 إلى 10)</h3>
+          <form id="addAssignedTestForm" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <input type="text" id="assignTitle" required placeholder="عنوان الاختبار المسند" class="bg-slate-950/70 border border-cyan-400/30 rounded-xl p-2.5 text-sm text-white">
+            <select id="assignGrade" class="grade-select bg-slate-950/85 border border-cyan-400/30 rounded-xl p-2.5 text-sm text-white"></select>
+            <select id="assignStudentId" class="bg-slate-950/85 border border-cyan-400/30 rounded-xl p-2.5 text-sm text-white"></select>
+            <textarea id="assignQuestions" required rows="3" placeholder="اكتب الأسئلة المطلوب إجابتها من الطالب..." class="md:col-span-3 bg-slate-950/70 border border-cyan-400/30 rounded-xl p-3 text-sm text-white"></textarea>
+            <div class="md:col-span-3 flex justify-end"><button type="submit" class="magic-btn px-6 py-2.5 rounded-xl font-bold text-sm text-white">إسناد الاختبار</button></div>
+          </form>
+        </div>
+
+        <div class="space-y-4">
+          <h3 class="text-lg font-extrabold text-amber-300 flex items-center gap-2"><i class="fa-solid fa-user-check"></i> الاختبارات المسندة للطلاب وتصحيح المدرس (0 - 10)</h3>
+          <div id="assignedTestsList" class="space-y-4"></div>
+        </div>
+
         <div id="teacherExamFormBox" class="magic-glass p-6 rounded-2xl hidden border-amber-300/40">
-          <h3 class="font-bold text-lg text-amber-300 mb-4"><i class="fa-solid fa-file-circle-plus ml-1"></i> إنشاء اختبار إلكتروني</h3>
+          <h3 class="font-bold text-lg text-amber-300 mb-4"><i class="fa-solid fa-file-circle-plus ml-1"></i> إنشاء اختبار إلكتروني اختياري</h3>
           <form id="addExamForm" class="space-y-4">
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
               <input type="text" id="examTitle" required placeholder="عنوان الاختبار" class="bg-slate-950/70 border border-cyan-400/30 rounded-xl p-2.5 text-sm text-white">
@@ -490,6 +539,7 @@
         <div id="examsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
       </section>
 
+      <!-- 6. HOMEWORK -->
       <section id="sec-homework" class="app-section hidden space-y-6">
         <div id="teacherHwFormBox" class="magic-glass p-6 rounded-2xl hidden border-amber-300/40">
           <h3 class="font-bold text-lg text-amber-300 mb-4"><i class="fa-solid fa-pen-ruler ml-1"></i> إضافة واجب منزلي</h3>
@@ -504,6 +554,7 @@
         <div id="homeworkList" class="space-y-4"></div>
       </section>
 
+      <!-- 7. RATINGS -->
       <section id="sec-ratings" class="app-section hidden space-y-6">
         <div id="teacherRatingFormBox" class="magic-glass p-6 rounded-2xl hidden border-amber-300/40">
           <h3 class="font-bold text-lg text-amber-300 mb-4"><i class="fa-solid fa-medal ml-1"></i> إضافة تقييم لطالب</h3>
@@ -517,23 +568,43 @@
         <div id="ratingsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
       </section>
 
+      <!-- 8. LIVE STREAM (CAMERA + AUDIO + JOIN PERMISSION) -->
       <section id="sec-live" class="app-section hidden space-y-6">
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div class="lg:col-span-2 magic-glass rounded-3xl overflow-hidden flex flex-col">
-            <div class="bg-slate-950/90 aspect-video relative flex flex-col items-center justify-center p-6 text-center border-b border-cyan-400/20">
-              <div class="absolute top-4 right-4 flex items-center gap-2 bg-rose-600/90 px-3 py-1 rounded-full text-xs font-bold text-white live-pulse"><span class="w-2 h-2 rounded-full bg-white"></span> بث مباشر الآن</div>
-              <div class="w-20 h-20 rounded-full bg-gradient-to-tr from-cyan-400 to-violet-600 flex items-center justify-center mb-4 border-2 border-cyan-200/60"><i class="fa-solid fa-microphone-lines text-3xl text-white"></i></div>
-              <h3 id="liveStreamTitle" class="font-amiri text-2xl md:text-3xl font-bold text-white"></h3>
-              <div id="teacherLiveControls" class="hidden mt-5 flex flex-wrap justify-center gap-3">
-                <button type="button" onclick="updateLiveTitle()" class="px-4 py-2 rounded-xl bg-amber-500/25 border border-amber-300/40 text-xs font-bold text-amber-200">تغيير عنوان البث</button>
-                <button type="button" onclick="showToast('تم إرسال تنبيه فضائي لجميع الطلاب!')" class="magic-btn px-4 py-2 rounded-xl text-xs font-bold text-white">إرسال تنبيه</button>
+            <div class="bg-slate-950/95 aspect-video relative flex flex-col items-center justify-center p-4 text-center border-b border-cyan-400/20">
+              <div class="absolute top-4 right-4 z-10 flex items-center gap-2 bg-rose-600/90 px-3 py-1 rounded-full text-xs font-bold text-white live-pulse">
+                <span class="w-2 h-2 rounded-full bg-white"></span>
+                <span id="liveStatusBadge">بث مباشر الآن</span>
+              </div>
+              <div class="absolute top-4 left-4 z-10 px-3 py-1 rounded-full text-xs font-bold border" id="joinPermissionBadge"></div>
+
+              <video id="liveCameraVideo" autoplay playsinline class="hidden w-full h-full object-cover rounded-2xl"></video>
+
+              <div id="livePlaceholderBox" class="flex flex-col items-center justify-center p-6">
+                <div class="w-20 h-20 rounded-full bg-gradient-to-tr from-cyan-400 to-violet-600 flex items-center justify-center mb-4 border-2 border-cyan-200/60"><i class="fa-solid fa-microphone-lines text-3xl text-white"></i></div>
+                <h3 id="liveStreamTitle" class="font-amiri text-2xl md:text-3xl font-bold text-white"></h3>
+                <p id="liveAccessMessage" class="text-xs text-cyan-200 mt-2"></p>
               </div>
             </div>
-            <div class="p-4 flex items-center justify-between bg-slate-950/70">
-              <span class="text-xs text-cyan-200"><i class="fa-solid fa-signal text-emerald-400 ml-1"></i> جودة البث: 1080p HD</span>
-              <button type="button" onclick="raiseHand()" class="px-4 py-2 rounded-xl bg-cyan-400/20 border border-cyan-300/40 text-xs font-bold text-white">رفع اليد للمداخلة</button>
+
+            <div class="p-4 flex flex-wrap items-center justify-between gap-3 bg-slate-950/75">
+              <div id="teacherLiveControls" class="hidden flex flex-wrap gap-2">
+                <button type="button" id="startCameraLiveBtn" onclick="startTeacherCameraStream()" class="magic-btn px-4 py-2 rounded-xl text-xs font-extrabold text-white"><i class="fa-solid fa-video ml-1"></i>فتح الكاميرا وبدء البث</button>
+                <button type="button" id="stopCameraLiveBtn" onclick="stopTeacherCameraStream()" class="hidden px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-xs font-extrabold text-white"><i class="fa-solid fa-video-slash ml-1"></i>إيقاف البث</button>
+                <button type="button" onclick="toggleMicMute()" class="px-3.5 py-2 rounded-xl bg-cyan-500/20 border border-cyan-300/40 text-xs font-bold text-cyan-100"><i class="fa-solid fa-microphone ml-1"></i><span id="micBtnLabel">كتم الصوت</span></button>
+                <button type="button" onclick="toggleStudentJoinPermission()" class="px-3.5 py-2 rounded-xl bg-amber-500/25 border border-amber-300/40 text-xs font-bold text-amber-200"><i class="fa-solid fa-user-shield ml-1"></i><span id="joinPermBtnLabel">السماح للطلاب بالانضمام</span></button>
+                <button type="button" onclick="updateLiveTitle()" class="px-3.5 py-2 rounded-xl bg-violet-500/25 border border-violet-300/40 text-xs font-bold text-violet-100">تغيير العنوان</button>
+              </div>
+
+              <div id="studentLiveControls" class="hidden flex flex-wrap items-center gap-2">
+                <button type="button" id="joinLiveBtn" onclick="studentJoinLive()" class="magic-btn px-4 py-2 rounded-xl text-xs font-extrabold text-white"><i class="fa-solid fa-door-open ml-1"></i>انضمام إلى البث</button>
+                <button type="button" id="leaveLiveBtn" onclick="studentLeaveLive()" class="hidden px-4 py-2 rounded-xl bg-rose-500/25 border border-rose-400/40 text-xs font-bold text-rose-200">مغادرة البث</button>
+                <button type="button" onclick="raiseHand()" class="px-4 py-2 rounded-xl bg-cyan-400/20 border border-cyan-300/40 text-xs font-bold text-white">رفع اليد للمداخلة</button>
+              </div>
             </div>
           </div>
+
           <div class="magic-glass rounded-3xl flex flex-col h-[460px]">
             <div class="p-4 border-b border-cyan-400/20 font-bold text-sm text-white">المحادثة المباشرة</div>
             <div id="liveChatMessages" class="flex-1 p-4 overflow-y-auto space-y-3 text-sm"></div>
@@ -659,6 +730,20 @@
     </main>
   </div>
 
+  <!-- WRITTEN LESSON READER MODAL -->
+  <div id="writtenLessonModal" onclick="closeWrittenLessonModal()" class="fixed inset-0 z-50 bg-slate-950/90 hidden flex items-center justify-center p-4">
+    <div class="max-w-3xl w-full magic-glass rounded-3xl p-6 space-y-4 max-h-[88vh] overflow-y-auto" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between border-b border-cyan-400/20 pb-3">
+        <div>
+          <h4 id="wlModalTitle" class="font-bold text-xl text-white"></h4>
+          <span id="wlModalMeta" class="text-xs text-emerald-300"></span>
+        </div>
+        <button type="button" onclick="closeWrittenLessonModal()" class="w-9 h-9 rounded-full bg-rose-500 text-white"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div id="wlModalBody" class="text-sm text-cyan-50 leading-loose whitespace-pre-line bg-slate-950/75 p-5 rounded-2xl border border-cyan-400/20"></div>
+    </div>
+  </div>
+
   <!-- MODALS -->
   <div id="editStudentModal" onclick="closeEditStudentModal()" class="fixed inset-0 z-50 bg-slate-950/90 hidden flex items-center justify-center p-4">
     <div class="max-w-xl w-full magic-glass rounded-3xl p-6 space-y-4" onclick="event.stopPropagation()">
@@ -749,7 +834,7 @@
       'الصف الأول الثانوي', 'الصف الثاني الثانوي', 'الصف الثالث الثانوي'
     ];
 
-    const VALID_SECTIONS = ['dashboard', 'videos', 'images', 'revisions', 'exams', 'homework', 'ratings', 'live', 'studentsAdmin', 'profile'];
+    const VALID_SECTIONS = ['dashboard', 'videos', 'writtenLessons', 'images', 'revisions', 'exams', 'homework', 'ratings', 'live', 'studentsAdmin', 'profile'];
     const SESSION_USER_KEY = 'arrabSessionUserId_v1';
     const ACTIVE_SECTION_KEY = 'arrabActiveSection_v1';
 
@@ -860,6 +945,12 @@
         { id: 3, username: 'sara', password: '1234', role: 'student', name: 'سارة محمود حسن', phone: '01198765432', birthDate: '2009-09-22', school: 'مدرسة الزهراء الثانوية بنات', grade: 'الصف الثاني الثانوي', bio: 'أعشق البلاغة والشعر العربي.', package: 'الباقة الذهبية (الترم الكامل)', challengePoints: 95, streak: 2, quizCorrect: 10, quizTotal: 12, hourlyQuizSlot: '', hourlyQuizCount: 0, avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=300&q=80' }
       ],
       pendingProfileRequests: [],
+      writtenLessons: [
+        { id: 901, title: 'درس مكتوب: أسلوب الاختصاص وإعرابه', branch: 'النحو', grade: 'الصف الثالث الثانوي', content: 'أسلوب الاختصاص هو أسلوب يذكر فيه اسم ظاهر منصوب على الاختصاص بعد ضمير للمتكلم غالباً (أو المخاطب أحياناً) لبيان المقصود منه.\n\nمثال: «نحنُ العربَ نُكرم الضيف».\n- العربَ: مفعول به منصوب على الاختصاص لفعل محذوف تقديره (أخصّ).' }
+      ],
+      assignedTests: [
+        { id: 801, title: 'اختبار بلاغة ونحو مسند', grade: 'الصف الثالث الثانوي', studentId: 2, studentName: 'أحمد طارق السعيد', questions: 'استخرج تشبيهاً بليغاً من بيت شعر تحفظه، وأعرب (العلمَ) في: «إنّ العلمَ نورٌ».', answer: '', score: null, feedback: '' }
+      ],
       videos: [
         { id: 101, title: 'الدرس الأول: أسلوب الاستثناء', type: 'series', series: 'سلسلة النحو الشامل', grade: 'الصف الثالث الثانوي', desc: 'شرح تفصيلي لأنواع الاستثناء.', url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', sourceType: 'youtube' },
         { id: 102, title: 'الدرس الأول: التشبيه بأنواعه', type: 'series', series: 'سلسلة أسرار البلاغة', grade: 'الصف الأول الثانوي', desc: 'التفريق بين أنواع التشبيه.', url: '', sourceType: 'demo' },
@@ -878,11 +969,15 @@
       homeworks: [{ id: 501, title: 'واجب المحاضرة الثالثة: النصوص', grade: 'الصف الثالث الثانوي', due: '2026-12-18', desc: 'حل تدريبات صفحة 45 إلى 48.', submissions: ['أحمد طارق السعيد'] }],
       ratings: [{ id: 601, studentName: 'أحمد طارق السعيد', score: 99, note: 'أداء استثنائي في النحو!' }],
       liveTitle: 'المراجعة الفضائية المباشرة: أسرار البلاغة والنحو',
+      liveActive: false,
+      allowStudentJoin: false,
       liveChat: [{ sender: 'أ. العرّاب', role: 'teacher', text: 'أهلاً بكم يا أبطال، جاهزون لبدء الشرح؟' }]
     };
 
-    let appData = JSON.parse(localStorage.getItem('arrabPlatformData_v9_approval')) || defaultData;
+    let appData = JSON.parse(localStorage.getItem('arrabPlatformData_v10_full')) || defaultData;
     appData.pendingProfileRequests = appData.pendingProfileRequests || [];
+    appData.writtenLessons = appData.writtenLessons || defaultData.writtenLessons;
+    appData.assignedTests = appData.assignedTests || defaultData.assignedTests;
 
     let currentUser = null, currentVideoFilter = 'all', currentImageIndex = 0, visibleImagesList = [];
     let homeLessonsExpanded = false, quickQuizIndex = 0, quickQuizFeedback = '';
@@ -890,6 +985,7 @@
     let betweenQuestionsSec = 0, quizInterval = null;
     let currentHourSlot = getCurrentHourSlot();
     let isMobileDrawerOpen = false;
+    let liveMediaStream = null, micMuted = false, studentJoinedLive = false;
 
     function getCurrentHourSlot() {
       const d = new Date();
@@ -897,7 +993,7 @@
     }
 
     function saveData() {
-      try { localStorage.setItem('arrabPlatformData_v9_approval', JSON.stringify(appData)); }
+      try { localStorage.setItem('arrabPlatformData_v10_full', JSON.stringify(appData)); }
       catch (e) { showToast('تنبيه: حجم البيانات تجاوز مساحة المتصفح.'); }
     }
 
@@ -958,7 +1054,8 @@
       loginScreen.classList.add('hidden'); mainApp.classList.remove('hidden');
       toggleMobileDrawer(false);
       const isTeacher = currentUser.role === 'teacher';
-      ['navManageStudents', 'teacherVideoFormBox', 'teacherImageFormBox', 'teacherRevisionFormBox', 'teacherExamFormBox', 'teacherHwFormBox', 'teacherRatingFormBox', 'teacherLiveControls'].forEach(id => document.getElementById(id).classList.toggle('hidden', !isTeacher));
+      ['navManageStudents', 'teacherVideoFormBox', 'teacherWrittenLessonFormBox', 'teacherAssignedTestFormBox', 'teacherImageFormBox', 'teacherRevisionFormBox', 'teacherExamFormBox', 'teacherHwFormBox', 'teacherRatingFormBox', 'teacherLiveControls'].forEach(id => document.getElementById(id).classList.toggle('hidden', !isTeacher));
+      studentLiveControls.classList.toggle('hidden', isTeacher);
       vidGradeFilter.classList.toggle('hidden', !isTeacher);
       currentHourSlot = getCurrentHourSlot();
       quizActive = false; quizLocked = false; betweenQuestionsSec = 0; quizRemainingSec = QUESTION_SECONDS;
@@ -974,6 +1071,7 @@
     }
 
     function logout() {
+      stopTeacherCameraStream();
       clearInterval(quizInterval);
       quizActive = false;
       currentUser = null;
@@ -1059,89 +1157,48 @@
 
     function startQuizSession() {
       ensureHourlyQuizCounter(currentUser);
-      if (currentUser.role === 'student' && (currentUser.hourlyQuizCount || 0) >= HOURLY_QUIZ_LIMIT) {
-        renderQuickQuiz();
-        return;
-      }
-      quizActive = true;
-      quizLocked = false;
-      betweenQuestionsSec = 0;
-      quizRemainingSec = QUESTION_SECONDS;
-      quickQuizTimer.textContent = quizRemainingSec;
-      quickQuizFeedback = '';
-      syncQuizButtons();
-      renderQuickQuiz();
-      showToast('بدأ عدّاد التحدي! أجب خلال 15 ثانية.');
+      if (currentUser.role === 'student' && (currentUser.hourlyQuizCount || 0) >= HOURLY_QUIZ_LIMIT) { renderQuickQuiz(); return; }
+      quizActive = true; quizLocked = false; betweenQuestionsSec = 0; quizRemainingSec = QUESTION_SECONDS;
+      quickQuizTimer.textContent = quizRemainingSec; quickQuizFeedback = '';
+      syncQuizButtons(); renderQuickQuiz(); showToast('بدأ عدّاد التحدي! أجب خلال 15 ثانية.');
     }
 
     function pauseQuizSession() {
-      quizActive = false;
-      quizLocked = false;
-      betweenQuestionsSec = 0;
-      syncQuizButtons();
-      renderQuickQuiz();
-      showToast('تم إيقاف التحدي مؤقتاً؛ اضغط بدء للمتابعة.');
+      quizActive = false; quizLocked = false; betweenQuestionsSec = 0;
+      syncQuizButtons(); renderQuickQuiz(); showToast('تم إيقاف التحدي مؤقتاً؛ اضغط بدء للمتابعة.');
     }
 
     function advanceToNextQuizQuestion() {
-      quizLocked = false;
-      betweenQuestionsSec = 0;
-      quizRemainingSec = QUESTION_SECONDS;
-      quickQuizTimer.textContent = quizRemainingSec;
-      quickQuizFeedback = '';
-      quickQuizIndex = (quickQuizIndex + 1) % getHourlyQuizPool().length;
-      renderQuickQuiz();
+      quizLocked = false; betweenQuestionsSec = 0; quizRemainingSec = QUESTION_SECONDS;
+      quickQuizTimer.textContent = quizRemainingSec; quickQuizFeedback = '';
+      quickQuizIndex = (quickQuizIndex + 1) % getHourlyQuizPool().length; renderQuickQuiz();
     }
 
     function startQuizLoop() {
       clearInterval(quizInterval);
       quickQuizTimer.textContent = quizRemainingSec;
-      updateHourlyCountdownText();
-      syncQuizButtons();
-
+      updateHourlyCountdownText(); syncQuizButtons();
       quizInterval = setInterval(() => {
         if (!currentUser) return;
         updateHourlyCountdownText();
-
         const newSlot = getCurrentHourSlot();
         if (newSlot !== currentHourSlot) {
-          currentHourSlot = newSlot;
-          ensureHourlyQuizCounter(currentUser);
-          quickQuizIndex = 0;
-          quizLocked = false;
-          betweenQuestionsSec = 0;
-          quizRemainingSec = QUESTION_SECONDS;
-          quickQuizFeedback = 'تم تجديد مجموعة الأسئلة الـ 20 لهذه الساعة!';
-          renderQuickQuiz();
-          showToast('تم تجديد أسئلة التحدي لهذه الساعة!');
+          currentHourSlot = newSlot; ensureHourlyQuizCounter(currentUser); quickQuizIndex = 0; quizLocked = false; betweenQuestionsSec = 0; quizRemainingSec = QUESTION_SECONDS;
+          quickQuizFeedback = 'تم تجديد مجموعة الأسئلة الـ 20 لهذه الساعة!'; renderQuickQuiz(); showToast('تم تجديد أسئلة التحدي لهذه الساعة!');
         }
-
         if (!quizActive) return;
-
         ensureHourlyQuizCounter(currentUser);
-        if (currentUser.role === 'student' && (currentUser.hourlyQuizCount || 0) >= HOURLY_QUIZ_LIMIT) {
-          quizActive = false;
-          syncQuizButtons();
-          renderQuickQuiz();
-          return;
-        }
-
+        if (currentUser.role === 'student' && (currentUser.hourlyQuizCount || 0) >= HOURLY_QUIZ_LIMIT) { quizActive = false; syncQuizButtons(); renderQuickQuiz(); return; }
         if (quizLocked) {
           betweenQuestionsSec--;
           const fbEl = document.getElementById('quizTransitionCountdown');
           if (fbEl) fbEl.textContent = Math.max(0, betweenQuestionsSec);
-          if (betweenQuestionsSec <= 0) {
-            advanceToNextQuizQuestion();
-          }
+          if (betweenQuestionsSec <= 0) advanceToNextQuizQuestion();
           return;
         }
-
         quizRemainingSec--;
         quickQuizTimer.textContent = Math.max(0, quizRemainingSec);
-        if (quizRemainingSec <= 0) {
-          const pool = getHourlyQuizPool();
-          finalizeQuizAttempt(false, pool[quickQuizIndex % pool.length], true);
-        }
+        if (quizRemainingSec <= 0) finalizeQuizAttempt(false, getHourlyQuizPool()[quickQuizIndex % getHourlyQuizPool().length], true);
       }, 1000);
     }
 
@@ -1149,120 +1206,157 @@
       ensureHourlyQuizCounter(currentUser);
       const remainingHourly = Math.max(0, HOURLY_QUIZ_LIMIT - (currentUser.hourlyQuizCount || 0));
       syncQuizButtons();
-
       if (currentUser.role === 'student' && remainingHourly <= 0) {
-        quizActive = false;
-        syncQuizButtons();
-        quickQuizBox.innerHTML = `<div class="text-center py-4 space-y-2"><div class="text-amber-300 font-extrabold text-sm">انتهت نقاط التحدي الآن، عد بعد ساعة لتكملة التحدي</div><div class="text-xs text-cyan-200">الأسئلة والرصيد يتجددان تلقائياً مع بداية الساعة الجديدة.</div></div>`;
+        quizActive = false; syncQuizButtons();
+        quickQuizBox.innerHTML = `<div class="text-center py-4 space-y-2"><div class="text-amber-300 font-extrabold text-sm">انتهت نقاط التحدي الآن، عد بعد ساعة لتكملة التحدي</div></div>`;
         return;
       }
-
       const pool = getHourlyQuizPool(), qNum = (quickQuizIndex % pool.length) + 1, item = pool[quickQuizIndex % pool.length];
-
       if (!quizActive) {
-        quickQuizBox.innerHTML = `
-          <div class="text-center py-5 space-y-3">
-            <div class="text-cyan-200 font-bold text-sm">العداد متوقف لحماية وقتك • السؤال الحالي: <span class="text-white">${item.q}</span></div>
-            <p class="text-xs text-cyan-300/80">اضغط على زر <strong class="text-amber-300">بدء</strong> في الأعلى أو بالأسفل لبدء عدّاد الـ 15 ثانية للإجابة.</p>
-            <button type="button" onclick="startQuizSession()" class="magic-btn px-6 py-2.5 rounded-xl font-extrabold text-sm text-white inline-flex items-center gap-2">
-              <i class="fa-solid fa-play"></i><span>بدء الإجابة الآن</span>
-            </button>
-          </div>
-        `;
+        quickQuizBox.innerHTML = `<div class="text-center py-5 space-y-3"><div class="text-cyan-200 font-bold text-sm">العداد متوقف لحماية وقتك • السؤال الحالي: <span class="text-white">${item.q}</span></div><button type="button" onclick="startQuizSession()" class="magic-btn px-6 py-2.5 rounded-xl font-extrabold text-sm text-white inline-flex items-center gap-2"><i class="fa-solid fa-play"></i><span>بدء الإجابة الآن</span></button></div>`;
         return;
       }
-
       quickQuizBox.innerHTML = `
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-cyan-300">
           <span>سؤال ${qNum} من ${pool.length} • المتبقي هذه الساعة: ${currentUser.role === 'teacher' ? 'غير محدود' : remainingHourly}</span>
           <span class="text-amber-300 font-bold">+${QUIZ_REWARD_PTS} نقطة / -${QUIZ_PENALTY_PTS} عند الخطأ</span>
         </div>
         <h3 class="text-base md:text-lg font-extrabold text-white">${item.q}</h3>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
-          ${item.opts.map((opt, i) => `<button type="button" ${quizLocked ? 'disabled' : ''} onclick="answerQuickQuiz(${i})" class="p-3 rounded-xl bg-slate-900/80 hover:bg-cyan-500/30 disabled:opacity-50 border border-cyan-400/30 text-xs font-bold text-white text-right transition">${i + 1}. ${opt}</button>`).join('')}
-        </div>
-        ${quizLocked ? `
-          <div class="flex flex-wrap items-center justify-between gap-3 text-xs font-bold text-amber-200 bg-slate-900/85 border border-cyan-400/30 rounded-xl px-4 py-2.5">
-            <span>${quickQuizFeedback} — السؤال التالي بعد <strong id="quizTransitionCountdown" class="text-cyan-300">${betweenQuestionsSec}</strong> ثانية</span>
-            <button type="button" onclick="advanceToNextQuizQuestion()" class="px-3 py-1 rounded-lg bg-cyan-500/25 hover:bg-cyan-500/45 text-cyan-100">السؤال التالي فوراً</button>
-          </div>
-        ` : (quickQuizFeedback ? `<div class="text-xs font-bold text-amber-200 bg-slate-900/80 border border-cyan-400/25 rounded-xl px-3 py-2">${quickQuizFeedback}</div>` : '')}
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">${item.opts.map((opt, i) => `<button type="button" ${quizLocked ? 'disabled' : ''} onclick="answerQuickQuiz(${i})" class="p-3 rounded-xl bg-slate-900/80 hover:bg-cyan-500/30 disabled:opacity-50 border border-cyan-400/30 text-xs font-bold text-white text-right transition">${i + 1}. ${opt}</button>`).join('')}</div>
+        ${quizLocked ? `<div class="flex flex-wrap items-center justify-between gap-3 text-xs font-bold text-amber-200 bg-slate-900/85 border border-cyan-400/30 rounded-xl px-4 py-2.5"><span>${quickQuizFeedback} — السؤال التالي بعد <strong id="quizTransitionCountdown" class="text-cyan-300">${betweenQuestionsSec}</strong> ثانية</span><button type="button" onclick="advanceToNextQuizQuestion()" class="px-3 py-1 rounded-lg bg-cyan-500/25 hover:bg-cyan-500/45 text-cyan-100">السؤال التالي فوراً</button></div>` : ''}
       `;
     }
 
     function answerQuickQuiz(chosen) {
       if (!quizActive || quizLocked) return;
-      ensureHourlyQuizCounter(currentUser);
-      if (currentUser.role === 'student' && (currentUser.hourlyQuizCount || 0) >= HOURLY_QUIZ_LIMIT) { renderQuickQuiz(); return; }
       const pool = getHourlyQuizPool(), item = pool[quickQuizIndex % pool.length];
       finalizeQuizAttempt(chosen === item.ans, item, false);
     }
 
     function finalizeQuizAttempt(isCorrect, item, timedOut) {
-      quizLocked = true;
-      betweenQuestionsSec = BETWEEN_QUESTIONS_SECONDS;
+      quizLocked = true; betweenQuestionsSec = BETWEEN_QUESTIONS_SECONDS;
       ensureHourlyQuizCounter(currentUser);
       currentUser.quizTotal = (currentUser.quizTotal || 0) + 1;
       currentUser.hourlyQuizCount = (currentUser.hourlyQuizCount || 0) + 1;
-
-      if (isCorrect) {
-        currentUser.quizCorrect = (currentUser.quizCorrect || 0) + 1;
-        currentUser.streak = (currentUser.streak || 0) + 1;
-        currentUser.challengePoints = (currentUser.challengePoints || 0) + QUIZ_REWARD_PTS;
-        quickQuizFeedback = `صحيح! +${QUIZ_REWARD_PTS} نقاط`;
-        showToast(`إجابة صحيحة! +${QUIZ_REWARD_PTS} نقاط`);
-      } else {
-        currentUser.streak = 0;
-        currentUser.challengePoints = Math.max(0, (currentUser.challengePoints || 0) - QUIZ_PENALTY_PTS);
-        quickQuizFeedback = `${timedOut ? 'انتهى الوقت!' : 'إجابة خاطئة!'} -${QUIZ_PENALTY_PTS} نقاط • الإجابة الصحيحة: «${item.opts[item.ans]}»`;
-        showToast(`تم خصم ${QUIZ_PENALTY_PTS} نقاط`);
-      }
-
+      if (isCorrect) { currentUser.quizCorrect = (currentUser.quizCorrect || 0) + 1; currentUser.streak = (currentUser.streak || 0) + 1; currentUser.challengePoints = (currentUser.challengePoints || 0) + QUIZ_REWARD_PTS; quickQuizFeedback = `صحيح! +${QUIZ_REWARD_PTS} نقاط`; }
+      else { currentUser.streak = 0; currentUser.challengePoints = Math.max(0, (currentUser.challengePoints || 0) - QUIZ_PENALTY_PTS); quickQuizFeedback = `${timedOut ? 'انتهى الوقت!' : 'إجابة خاطئة!'} -${QUIZ_PENALTY_PTS} نقاط • الإجابة: «${item.opts[item.ans]}»`; }
       const idx = appData.users.findIndex(u => u.id === currentUser.id);
       if (idx !== -1) appData.users[idx] = currentUser;
-
-      if (currentUser.role === 'student') {
-        const acc = computeAccuracy(currentUser);
-        const realScore = Math.max(1, Math.min(100, Math.round(acc * 0.75 + Math.min(25, (currentUser.challengePoints || 0) / 10))));
-        const rIdx = appData.ratings.findIndex(r => r.studentName === currentUser.name);
-        const note = `دقة التحدي ${acc}% (${currentUser.quizCorrect || 0}/${currentUser.quizTotal || 0})`;
-        if (rIdx !== -1) { appData.ratings[rIdx].score = realScore; appData.ratings[rIdx].note = note; }
-        else appData.ratings.unshift({ id: Date.now(), studentName: currentUser.name, score: realScore, note });
-      }
-
-      saveData(); refreshUserUI(); renderQuickQuiz(); renderHomeLeaderboard(); renderRatings();
+      saveData(); refreshUserUI(); renderQuickQuiz(); renderHomeLeaderboard();
     }
 
     function toggleHomeLessonsLimit() { homeLessonsExpanded = !homeLessonsExpanded; toggleMoreLessonsBtn.textContent = homeLessonsExpanded ? 'عرض أقل' : 'إظهار المزيد'; renderDashboardShelves(); }
 
     function renderHomeLeaderboard() {
       const students = appData.users.filter(u => u.role === 'student').sort((a, b) => (b.challengePoints || 0) - (a.challengePoints || 0));
-      homeLeaderboardBox.innerHTML = students.map((s, idx) => `
-        <div class="bg-slate-950/70 p-3 rounded-xl border border-cyan-400/20 flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2.5">
-            <span class="w-6 h-6 rounded-full flex items-center justify-center font-extrabold ${idx === 0 ? 'bg-amber-400 text-slate-950' : 'bg-cyan-500/25 text-cyan-200'}">${idx + 1}</span>
-            <div><div class="font-bold text-white">${s.name}</div><div class="text-cyan-300">${s.grade} • دقة ${computeAccuracy(s)}%</div></div>
-          </div>
-          <span class="px-2.5 py-1 rounded-lg bg-amber-400/20 text-amber-300 font-extrabold">${s.challengePoints || 0} نقطة</span>
-        </div>
-      `).join('');
+      homeLeaderboardBox.innerHTML = students.map((s, idx) => `<div class="bg-slate-950/70 p-3 rounded-xl border border-cyan-400/20 flex items-center justify-between gap-2"><div class="flex items-center gap-2.5"><span class="w-6 h-6 rounded-full flex items-center justify-center font-extrabold ${idx === 0 ? 'bg-amber-400 text-slate-950' : 'bg-cyan-500/25 text-cyan-200'}">${idx + 1}</span><div><div class="font-bold text-white">${s.name}</div><div class="text-cyan-300">${s.grade} • دقة ${computeAccuracy(s)}%</div></div></div><span class="px-2.5 py-1 rounded-lg bg-amber-400/20 text-amber-300 font-extrabold">${s.challengePoints || 0} نقطة</span></div>`).join('');
     }
 
     function renderDashboardShelves() {
       const videos = appData.videos.filter(v => matchesGrade(v.grade));
       const lessons = videos.filter(v => v.type === 'series');
       const visibleLessons = homeLessonsExpanded ? lessons : lessons.slice(0, 4);
+      const written = appData.writtenLessons.filter(w => matchesGrade(w.grade));
       const images = appData.images.filter(i => matchesGrade(i.grade));
       const revisions = appData.revisions.filter(r => matchesGrade(r.grade));
       const homeworks = appData.homeworks.filter(h => matchesGrade(h.grade));
 
       homeVideosShelf.innerHTML = videos.length ? videos.map(v => `<div onclick="openVideoPlayer(${v.id})" class="min-w-[260px] max-w-[260px] bg-slate-950/75 rounded-2xl overflow-hidden border border-cyan-400/25 cursor-pointer shrink-0"><div class="h-32 bg-gradient-to-br from-cyan-950 via-slate-900 to-violet-950 flex items-center justify-center relative"><i class="fa-solid fa-circle-play text-4xl text-cyan-300"></i><span class="absolute top-2 right-2 px-2 py-0.5 rounded bg-violet-600/85 text-[10px] font-bold text-white">${v.grade || 'الكل'}</span></div><div class="p-3.5"><div class="font-bold text-white text-sm truncate">${v.title}</div><div class="text-[11px] text-cyan-200/80 mt-1 truncate">${v.desc}</div></div></div>`).join('') : '<div class="text-cyan-200 text-sm">لا توجد فيديوهات حالياً.</div>';
       homeLessonsShelf.innerHTML = visibleLessons.length ? visibleLessons.map(l => `<div onclick="openVideoPlayer(${l.id})" class="min-w-[260px] max-w-[260px] bg-slate-950/75 rounded-2xl p-4 border border-cyan-400/25 cursor-pointer shrink-0 space-y-2"><span class="inline-block px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-200 text-[10px] font-bold">${l.series || 'سلسلة دروس'}</span><div class="font-bold text-white text-sm">${l.title}</div><div class="text-[11px] text-cyan-300">${l.grade || 'الكل'}</div></div>`).join('') : '<div class="text-cyan-200 text-sm">لا توجد دروس حالياً.</div>';
+      homeWrittenLessonsShelf.innerHTML = written.length ? written.map(w => `<div onclick="openWrittenLessonModal(${w.id})" class="min-w-[260px] max-w-[260px] bg-slate-950/75 rounded-2xl p-4 border border-emerald-400/30 cursor-pointer shrink-0 space-y-2"><span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 text-[10px] font-bold">${w.branch}</span><div class="font-bold text-white text-sm">${w.title}</div><p class="text-xs text-cyan-200/80 line-clamp-2">${w.content}</p></div>`).join('') : '<div class="text-cyan-200 text-sm">لا توجد دروس مكتوبة حالياً.</div>';
       homeImagesShelf.innerHTML = images.length ? images.map((img, idx) => `<div onclick="visibleImagesList = images; openImageModalByIndex(${idx})" class="min-w-[230px] max-w-[230px] bg-slate-950/75 rounded-2xl overflow-hidden border border-cyan-400/25 cursor-pointer shrink-0"><img src="${img.src}" class="h-32 w-full object-cover"><div class="p-3"><div class="font-bold text-white text-xs truncate">${img.title}</div><div class="text-[10px] text-cyan-300 mt-0.5">${img.branch}</div></div></div>`).join('') : '<div class="text-cyan-200 text-sm">لا توجد صور حالياً.</div>';
       homeRevisionsShelf.innerHTML = revisions.length ? revisions.map(r => `<div onclick="switchSection('revisions')" class="min-w-[260px] max-w-[260px] bg-slate-950/75 rounded-2xl p-4 border border-cyan-400/25 cursor-pointer shrink-0 space-y-1.5"><span class="text-[10px] font-bold text-cyan-300">${r.tag}</span><div class="font-bold text-white text-sm">${r.title}</div><p class="text-xs text-cyan-200/80 line-clamp-2">${r.content}</p></div>`).join('') : '<div class="text-cyan-200 text-sm">لا توجد مراجعات حالياً.</div>';
       homeHomeworkBox.innerHTML = homeworks.length ? homeworks.map(hw => { const done = hw.submissions.includes(currentUser.name); return `<div class="bg-slate-950/70 p-3 rounded-xl border border-cyan-400/20 flex items-center justify-between gap-2"><div><div class="font-bold text-white">${hw.title}</div><div class="text-cyan-300">تسليم: ${hw.due}</div></div>${currentUser.role === 'student' ? `<button type="button" onclick="submitHomework(${hw.id})" class="px-3 py-1 rounded-lg font-bold ${done ? 'bg-emerald-500/25 text-emerald-300' : 'magic-btn text-white'}">${done ? 'تم التسليم ✓' : 'تسليم'}</button>` : `<span class="text-cyan-300 font-bold">${hw.submissions.length} تسليم</span>`}</div>`; }).join('') : '<div class="text-cyan-300/70">لا توجد واجبات لصفك.</div>';
     }
 
+    // Written Lessons
+    addWrittenLessonForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      appData.writtenLessons.unshift({ id: Date.now(), title: wlTitle.value.trim(), branch: wlBranch.value, grade: wlGrade.value, content: wlContent.value.trim() });
+      saveData(); e.target.reset(); renderWrittenLessons(); renderDashboardShelves(); showToast('تم نشر الدرس المكتوب للمذاكرة!');
+    });
+    function renderWrittenLessons() {
+      writtenLessonsGrid.innerHTML = appData.writtenLessons.filter(w => matchesGrade(w.grade)).map(w => `
+        <div class="magic-glass p-6 rounded-2xl space-y-3 flex flex-col justify-between">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-200 text-xs font-bold">${w.branch} • ${w.grade || 'الكل'}</span>
+              ${currentUser.role === 'teacher' ? `<button type="button" onclick="deleteItem('writtenLessons', ${w.id})" class="text-rose-400 text-xs"><i class="fa-solid fa-trash"></i></button>` : ''}
+            </div>
+            <h4 class="font-bold text-lg text-white">${w.title}</h4>
+            <p class="text-xs text-cyan-100/85 line-clamp-4 whitespace-pre-line bg-slate-950/60 p-3.5 rounded-xl">${w.content}</p>
+          </div>
+          <button type="button" onclick="openWrittenLessonModal(${w.id})" class="magic-btn w-full py-2 rounded-xl text-xs font-extrabold text-white">فتح الدرس للمذاكرة</button>
+        </div>
+      `).join('');
+    }
+    function openWrittenLessonModal(id) {
+      const w = appData.writtenLessons.find(x => x.id === id);
+      if (!w) return;
+      wlModalTitle.textContent = w.title;
+      wlModalMeta.textContent = `${w.branch} • ${w.grade || 'الكل'}`;
+      wlModalBody.textContent = w.content;
+      writtenLessonModal.classList.remove('hidden');
+    }
+    function closeWrittenLessonModal() { writtenLessonModal.classList.add('hidden'); }
+
+    // Assigned Tests (0-10 grading + notes)
+    function populateAssignedStudentSelect() {
+      const students = appData.users.filter(u => u.role === 'student');
+      assignStudentId.innerHTML = `<option value="all">جميع طلاب الصف المختار</option>` + students.map(s => `<option value="${s.id}">${s.name} (${s.grade})</option>`).join('');
+    }
+    addAssignedTestForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const targetVal = assignStudentId.value;
+      const students = targetVal === 'all' ? appData.users.filter(u => u.role === 'student' && (assignGrade.value === 'الكل' || u.grade === assignGrade.value)) : appData.users.filter(u => u.id === Number(targetVal));
+      if (!students.length) { showToast('لا يوجد طلاب مطابقون للاختيار.'); return; }
+      students.forEach(s => {
+        appData.assignedTests.unshift({ id: Date.now() + Math.random(), title: assignTitle.value.trim(), grade: assignGrade.value, studentId: s.id, studentName: s.name, questions: assignQuestions.value.trim(), answer: '', score: null, feedback: '' });
+      });
+      saveData(); e.target.reset(); renderAssignedTests(); showToast('تم إسناد الاختبار للطلاب!');
+    });
+    function renderAssignedTests() {
+      const list = currentUser.role === 'teacher' ? appData.assignedTests : appData.assignedTests.filter(t => t.studentId === currentUser.id);
+      if (!list.length) { assignedTestsList.innerHTML = `<div class="magic-glass p-5 rounded-2xl text-xs text-cyan-200">لا توجد اختبارات مسندة حالياً.</div>`; return; }
+      assignedTestsList.innerHTML = list.map(t => `
+        <div class="magic-glass p-5 rounded-2xl space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div><h4 class="font-bold text-white text-base">${t.title} <span class="text-xs text-amber-300">(${t.studentName})</span></h4><span class="text-[11px] text-cyan-300">${t.grade}</span></div>
+            ${t.score !== null && t.score !== undefined ? `<span class="px-3 py-1 rounded-xl bg-emerald-500/25 border border-emerald-300/40 text-emerald-200 font-extrabold text-xs">الدرجة: ${t.score} / 10</span>` : `<span class="px-3 py-1 rounded-xl bg-amber-500/20 text-amber-200 text-xs font-bold">بانتظار التقييم</span>`}
+          </div>
+          <div class="bg-slate-950/75 p-3.5 rounded-xl text-xs text-cyan-100 whitespace-pre-line">الأسئلة: ${t.questions}</div>
+          ${currentUser.role === 'student' ? `
+            <div class="space-y-2">
+              <textarea id="stuAns-${t.id}" rows="3" placeholder="اكتب إجابتك هنا..." class="w-full bg-slate-950/80 border border-cyan-400/30 rounded-xl p-3 text-xs text-white">${t.answer || ''}</textarea>
+              <button type="button" onclick="submitAssignedAnswer(${t.id})" class="magic-btn px-5 py-2 rounded-xl text-xs font-extrabold text-white">إرسال الإجابة للمدرس</button>
+            </div>
+          ` : `
+            <div class="bg-slate-900/75 p-3 rounded-xl text-xs text-white"><strong class="text-cyan-300">إجابة الطالب:</strong> ${t.answer || 'لم يجب بعد'}</div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <input type="number" id="gradeScore-${t.id}" min="0" max="10" step="0.5" value="${t.score ?? ''}" placeholder="الدرجة من 0 إلى 10" class="bg-slate-950/85 border border-cyan-400/30 rounded-xl p-2 text-xs text-white">
+              <input type="text" id="gradeNote-${t.id}" value="${t.feedback || ''}" placeholder="ملاحظات المدرس للطالب..." class="bg-slate-950/85 border border-cyan-400/30 rounded-xl p-2 text-xs text-white">
+              <button type="button" onclick="gradeAssignedTest(${t.id})" class="px-4 py-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold text-xs">اعتماد التقييم (0-10)</button>
+            </div>
+          `}
+          ${t.feedback ? `<div class="text-xs text-amber-200 bg-amber-950/40 border border-amber-400/30 rounded-xl p-3"><strong>ملاحظة المدرس:</strong> ${t.feedback}</div>` : ''}
+        </div>
+      `).join('');
+    }
+    function submitAssignedAnswer(id) {
+      const t = appData.assignedTests.find(x => x.id === id);
+      const ans = document.getElementById(`stuAns-${id}`)?.value.trim();
+      if (!t || !ans) { showToast('اكتب إجابتك أولاً.'); return; }
+      t.answer = ans; saveData(); renderAssignedTests(); showToast('تم إرسال إجابتك إلى المدرس!');
+    }
+    function gradeAssignedTest(id) {
+      const t = appData.assignedTests.find(x => x.id === id);
+      const rawScore = parseFloat(document.getElementById(`gradeScore-${id}`)?.value);
+      const note = document.getElementById(`gradeNote-${id}`)?.value.trim() || '';
+      if (!t || Number.isNaN(rawScore) || rawScore < 0 || rawScore > 10) { showToast('أدخل درجة صحيحة بين 0 و 10.'); return; }
+      t.score = rawScore; t.feedback = note; saveData(); renderAssignedTests(); showToast(`تم رصد الدرجة ${rawScore}/10 للطالب!`);
+    }
+
+    // Videos
     function toggleSeriesInput() { seriesSelectGroup.style.display = vidType.value === 'series' ? 'block' : 'none'; }
     function extractYouTubeId(url) { if (!url) return null; const m = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/); return m ? m[1] : null; }
     addVideoForm.addEventListener('submit', (e) => { e.preventDefault(); const type = vidType.value, series = type === 'series' ? (vidSeries.value.trim() || 'سلسلة دروس عامة') : ''; const title = vidTitle.value.trim(), grade = vidGrade.value, desc = vidDesc.value.trim(), rawUrl = vidUrl.value.trim(), file = vidFileInput.files?.[0]; const pushVideo = (url, sourceType) => { appData.videos.unshift({ id: Date.now(), title, type, series, grade, desc, url, sourceType }); saveData(); e.target.reset(); toggleSeriesInput(); renderVideos(); renderDashboardShelves(); showToast('تم نشر الفيديو!'); }; if (file) { if (file.size > 12 * 1024 * 1024) { showToast('الملف كبير؛ استخدم يوتيوب أو رابط MP4.'); return; } const r = new FileReader(); r.onload = ev => pushVideo(ev.target.result, 'mp4'); r.readAsDataURL(file); } else { const yt = extractYouTubeId(rawUrl); pushVideo(yt ? `https://www.youtube.com/embed/${yt}` : rawUrl, yt ? 'youtube' : (rawUrl ? 'mp4' : 'demo')); } });
@@ -1272,6 +1366,7 @@
     function openVideoPlayer(id) { const v = appData.videos.find(x => x.id === id); if (!v) return; videoModalTitle.textContent = v.title; const yt = extractYouTubeId(v.url); videoPlayerStage.innerHTML = yt ? `<iframe class="w-full h-full" src="https://www.youtube.com/embed/${yt}?autoplay=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>` : (v.url ? `<video class="w-full h-full" src="${v.url}" controls autoplay playsinline></video>` : `<div class="text-cyan-200 p-6 text-center">لا يوجد رابط فيديو مرفق.</div>`); videoModal.classList.remove('hidden'); }
     function closeVideoModal() { videoPlayerStage.innerHTML = ''; videoModal.classList.add('hidden'); }
 
+    // Images
     addImageForm.addEventListener('submit', (e) => { e.preventDefault(); const title = imgTitle.value.trim(), branch = imgBranch.value, grade = imgGrade.value, file = imgFileInput.files?.[0]; const saveImg = (src) => { appData.images.unshift({ id: Date.now(), title, branch, grade, date: new Date().toISOString().split('T')[0], src, likes: [], comments: [] }); saveData(); e.target.reset(); renderImages(); renderDashboardShelves(); showToast('تم نشر الصورة في صور العرّاب!'); }; if (file) { const r = new FileReader(); r.onload = ev => saveImg(ev.target.result); r.readAsDataURL(file); } else saveImg('https://images.unsplash.com/photo-1516979187457-637abb4f9353?w=800&q=80'); });
     function renderImages() { visibleImagesList = appData.images.filter(img => matchesGrade(img.grade)); imagesGrid.innerHTML = visibleImagesList.map((img, idx) => { const liked = (img.likes || []).includes(currentUser.name); return `<div class="magic-glass rounded-2xl overflow-hidden flex flex-col"><div class="h-52 overflow-hidden relative cursor-pointer" onclick="openImageModalByIndex(${idx})"><img src="${img.src}" class="w-full h-full object-cover"><span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-cyan-600/90 text-xs font-bold text-white">${img.branch}</span><span class="absolute bottom-2 left-2 px-2.5 py-0.5 rounded-full bg-slate-950/80 text-[10px] text-cyan-200">${img.grade || 'الكل'}</span></div><div class="p-4 space-y-3"><div class="flex items-start justify-between gap-2"><div><h4 class="font-bold text-white text-sm">${img.title}</h4><span class="text-[11px] text-cyan-300">${img.date}</span></div>${currentUser.role === 'teacher' ? `<button type="button" onclick="deleteItem('images', ${img.id})" class="text-rose-400 text-xs"><i class="fa-solid fa-trash"></i></button>` : ''}</div><div class="flex items-center justify-between pt-2 border-t border-cyan-400/15 text-xs"><button type="button" onclick="toggleImageLike(${img.id})" class="font-bold ${liked ? 'text-rose-400' : 'text-cyan-200'}"><i class="fa-solid fa-heart ml-1"></i>${(img.likes || []).length}</button><button type="button" onclick="openImageModalByIndex(${idx})" class="text-cyan-300 font-bold"><i class="fa-solid fa-comment ml-1"></i>${(img.comments || []).length}</button><button type="button" onclick="shareImage(${img.id})" class="text-emerald-300 font-bold"><i class="fa-solid fa-share-nodes ml-1"></i>مشاركة</button></div></div></div>`; }).join(''); }
     function toggleImageLike(id) { const img = appData.images.find(x => x.id === id); if (!img) return; img.likes = img.likes || []; const i = img.likes.indexOf(currentUser.name); if (i >= 0) img.likes.splice(i, 1); else img.likes.push(currentUser.name); saveData(); renderImages(); if (!imageModal.classList.contains('hidden')) syncImageModal(); }
@@ -1285,6 +1380,7 @@
     let swipeStartX = 0; imageSwipeStage.addEventListener('pointerdown', e => swipeStartX = e.clientX); imageSwipeStage.addEventListener('pointerup', e => { const dx = e.clientX - swipeStartX; if (Math.abs(dx) > 45) stepImageModal(dx > 0 ? -1 : 1); });
     function closeImageModal() { imageModal.classList.add('hidden'); }
 
+    // Cropper
     let freeCrop = { mode: null, startX: 0, startY: 0, box: { left: 0, top: 0, width: 160, height: 160 }, initialBox: { left: 0, top: 0, width: 160, height: 160 }, imgRect: { left: 0, top: 0, width: 0, height: 0 } };
     avatarUploadInput.addEventListener('change', (e) => { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = ev => openCropModal(ev.target.result); r.readAsDataURL(f); e.target.value = ''; });
     function reopenCropperForCurrentAvatar() { if (currentUser?.avatar) openCropModal(currentUser.avatar); }
@@ -1298,10 +1394,11 @@
     cropBox.addEventListener('pointerup', () => { freeCrop.mode = null; });
     function applyCroppedAvatar() { const { imgRect } = getWorkspaceAndImageBounds(); const natW = cropImageEl.naturalWidth || 1, natH = cropImageEl.naturalHeight || 1; const sx = ((freeCrop.box.left - imgRect.left) / imgRect.width) * natW, sy = ((freeCrop.box.top - imgRect.top) / imgRect.height) * natH, sw = (freeCrop.box.width / imgRect.width) * natW, sh = (freeCrop.box.height / imgRect.height) * natH; const canvas = document.createElement('canvas'); canvas.width = Math.max(120, Math.round(sw)); canvas.height = Math.max(120, Math.round(sh)); canvas.getContext('2d').drawImage(cropImageEl, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height); currentUser.avatar = canvas.toDataURL('image/jpeg', 0.9); const i = appData.users.findIndex(u => u.id === currentUser.id); if (i !== -1) appData.users[i] = currentUser; saveData(); refreshUserUI(); closeCropModal(); showToast('تم قص وحفظ الجزء المحدد!'); }
 
+    // Revisions, Exams, Homework, Ratings
     addRevisionForm.addEventListener('submit', (e) => { e.preventDefault(); appData.revisions.unshift({ id: Date.now(), title: revTitle.value.trim(), tag: revTag.value.trim(), grade: revGrade.value, content: revContent.value.trim() }); saveData(); e.target.reset(); renderRevisions(); renderDashboardShelves(); showToast('تم نشر المراجعة!'); });
     function renderRevisions() { revisionsGrid.innerHTML = appData.revisions.filter(r => matchesGrade(r.grade)).map(r => `<div class="magic-glass p-6 rounded-2xl space-y-3"><div class="flex justify-between"><span class="px-3 py-1 rounded-full bg-cyan-400/20 text-xs font-bold text-cyan-200">${r.tag} • ${r.grade || 'الكل'}</span>${currentUser.role === 'teacher' ? `<button onclick="deleteItem('revisions', ${r.id})" class="text-rose-400 text-xs"><i class="fa-solid fa-trash"></i></button>` : ''}</div><h4 class="font-bold text-lg text-white">${r.title}</h4><p class="text-sm text-cyan-100/90 bg-slate-950/60 p-4 rounded-xl">${r.content}</p></div>`).join(''); }
 
-    addExamForm.addEventListener('submit', (e) => { e.preventDefault(); appData.exams.unshift({ id: Date.now(), title: examTitle.value.trim(), grade: examGrade.value, question: examQuestion.value.trim(), options: [examOpt1.value.trim(), examOpt2.value.trim(), examOpt3.value.trim()], correct: parseInt(examCorrect.value) }); saveData(); e.target.reset(); renderExams(); renderQuickQuiz(); showToast('تم نشر الاختبار!'); });
+    addExamForm.addEventListener('submit', (e) => { e.preventDefault(); appData.exams.unshift({ id: Date.now(), title: examTitle.value.trim(), grade: examGrade.value, question: examQuestion.value.trim(), options: [examOpt1.value.trim(), examOpt2.value.trim(), examOpt3.value.trim()], correct: parseInt(examCorrect.value) }); saveData(); e.target.reset(); renderExams(); showToast('تم نشر الاختبار!'); });
     function renderExams() { examsGrid.innerHTML = appData.exams.filter(ex => matchesGrade(ex.grade)).map(ex => `<div class="magic-glass p-6 rounded-2xl space-y-4"><div class="flex justify-between"><h4 class="font-bold text-amber-300">${ex.title} <span class="text-[11px] text-cyan-300">(${ex.grade || 'الكل'})</span></h4>${currentUser.role === 'teacher' ? `<button onclick="deleteItem('exams', ${ex.id})" class="text-rose-400 text-xs"><i class="fa-solid fa-trash"></i></button>` : ''}</div><p class="font-bold text-white text-sm">${ex.question}</p><div class="space-y-2">${ex.options.map((opt, idx) => `<button onclick="checkExamAnswer(${ex.id}, ${idx}, ${ex.correct})" class="w-full text-right p-3 rounded-xl bg-slate-950/70 hover:bg-cyan-500/25 border border-cyan-400/25 text-xs font-bold text-cyan-100">${idx + 1}. ${opt}</button>`).join('')}</div><div id="examResult-${ex.id}" class="text-xs font-bold hidden"></div></div>`).join(''); }
     function checkExamAnswer(examId, chosen, correct) { const box = document.getElementById(`examResult-${examId}`); box.classList.remove('hidden'); box.className = chosen === correct ? 'text-xs font-bold text-emerald-300 bg-emerald-950/60 p-2.5 rounded-xl' : 'text-xs font-bold text-rose-300 bg-rose-950/60 p-2.5 rounded-xl'; box.textContent = chosen === correct ? 'أحسنت! إجابة صحيحة.' : 'إجابة غير دقيقة، حاول مرة أخرى.'; }
 
@@ -1312,11 +1409,88 @@
     addRatingForm.addEventListener('submit', (e) => { e.preventDefault(); appData.ratings.unshift({ id: Date.now(), studentName: ratingStudentSelect.value, score: ratingScore.value, note: ratingNote.value.trim() }); saveData(); e.target.reset(); renderRatings(); renderHomeLeaderboard(); showToast('تم رصد التقييم!'); });
     function renderRatings() { const students = appData.users.filter(u => u.role === 'student'); ratingStudentSelect.innerHTML = students.map(s => `<option value="${s.name}">${s.name}</option>`).join(''); ratingsGrid.innerHTML = appData.ratings.map(r => `<div class="magic-glass p-5 rounded-2xl space-y-2"><div class="flex justify-between"><h4 class="font-bold text-white">${r.studentName}</h4><span class="text-xs font-bold text-amber-300">${r.score}/100</span></div><p class="text-xs text-cyan-100 bg-slate-950/60 p-3 rounded-xl">«${r.note}»</p></div>`).join(''); }
 
-    function renderLive() { liveStreamTitle.textContent = appData.liveTitle; liveChatMessages.innerHTML = appData.liveChat.map(m => `<div class="p-2.5 rounded-xl ${m.role === 'teacher' ? 'bg-amber-500/20 border border-amber-300/40' : 'bg-slate-950/75 border border-cyan-400/20'}"><div class="text-[11px] font-bold ${m.role === 'teacher' ? 'text-amber-300' : 'text-cyan-300'}">${m.sender}</div><div class="text-xs text-white">${m.text}</div></div>`).join(''); liveChatMessages.scrollTop = liveChatMessages.scrollHeight; }
+    // Live Stream (Camera + Audio + Join Permission)
+    function renderLive() {
+      liveStreamTitle.textContent = appData.liveTitle;
+      liveStatusBadge.textContent = appData.liveActive ? 'بث مباشر نشط' : 'بث متوقف حالياً';
+      joinPermissionBadge.textContent = appData.allowStudentJoin ? 'الانضمام متاح للطلاب' : 'الانضمام مغلق (بانتظار إذن المدرس)';
+      joinPermissionBadge.className = `absolute top-4 left-4 z-10 px-3 py-1 rounded-full text-xs font-bold border ${appData.allowStudentJoin ? 'bg-emerald-500/25 border-emerald-300/50 text-emerald-200' : 'bg-amber-500/20 border-amber-300/40 text-amber-200'}`;
+      joinPermBtnLabel.textContent = appData.allowStudentJoin ? 'إغلاق الانضمام للطلاب' : 'السماح للطلاب بالانضمام';
+
+      if (currentUser?.role === 'teacher') {
+        startCameraLiveBtn.classList.toggle('hidden', !!liveMediaStream);
+        stopCameraLiveBtn.classList.toggle('hidden', !liveMediaStream);
+        liveAccessMessage.textContent = liveMediaStream ? 'الكاميرا والميكروفون يعملان الآن.' : 'اضغط على «فتح الكاميرا وبدء البث» لبدء الشرح بالصوت والصورة.';
+      } else {
+        if (!appData.liveActive) {
+          liveAccessMessage.textContent = 'لم يبدأ المدرس البث المباشر بعد.';
+          joinLiveBtn.disabled = true;
+        } else if (!appData.allowStudentJoin) {
+          liveAccessMessage.textContent = 'البث يعمل، لكن المدرس لم يسمح بالانضمام بعد.';
+          joinLiveBtn.disabled = true;
+        } else {
+          liveAccessMessage.textContent = studentJoinedLive ? 'أنت منضم إلى البث المباشر.' : 'سمح لك المدرس بالانضمام — اضغط «انضمام إلى البث».';
+          joinLiveBtn.disabled = studentJoinedLive;
+        }
+        joinLiveBtn.classList.toggle('hidden', studentJoinedLive);
+        leaveLiveBtn.classList.toggle('hidden', !studentJoinedLive);
+      }
+
+      liveChatMessages.innerHTML = appData.liveChat.map(m => `<div class="p-2.5 rounded-xl ${m.role === 'teacher' ? 'bg-amber-500/20 border border-amber-300/40' : 'bg-slate-950/75 border border-cyan-400/20'}"><div class="text-[11px] font-bold ${m.role === 'teacher' ? 'text-amber-300' : 'text-cyan-300'}">${m.sender}</div><div class="text-xs text-white">${m.text}</div></div>`).join('');
+      liveChatMessages.scrollTop = liveChatMessages.scrollHeight;
+    }
+
+    async function startTeacherCameraStream() {
+      try {
+        if (!navigator.mediaDevices?.getUserMedia) { showToast('المتصفح لا يدعم تشغيل الكاميرا.'); return; }
+        liveMediaStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+        liveCameraVideo.srcObject = liveMediaStream;
+        liveCameraVideo.classList.remove('hidden');
+        livePlaceholderBox.classList.add('hidden');
+        appData.liveActive = true;
+        saveData(); renderLive(); showToast('تم فتح الكاميرا وبدء البث المباشر!');
+      } catch (err) {
+        showToast('تعذر الوصول للكاميرا أو الميكروفون؛ تحقق من الصلاحيات.');
+      }
+    }
+
+    function stopTeacherCameraStream() {
+      if (liveMediaStream) { liveMediaStream.getTracks().forEach(t => t.stop()); liveMediaStream = null; }
+      liveCameraVideo.srcObject = null;
+      liveCameraVideo.classList.add('hidden');
+      livePlaceholderBox.classList.remove('hidden');
+      appData.liveActive = false;
+      studentJoinedLive = false;
+      saveData(); renderLive();
+    }
+
+    function toggleMicMute() {
+      if (!liveMediaStream) { showToast('افتح الكاميرا أولاً.'); return; }
+      micMuted = !micMuted;
+      liveMediaStream.getAudioTracks().forEach(t => t.enabled = !micMuted);
+      micBtnLabel.textContent = micMuted ? 'تشغيل الصوت' : 'كتم الصوت';
+      showToast(micMuted ? 'تم كتم الميكروفون.' : 'تم تشغيل الميكروفون.');
+    }
+
+    function toggleStudentJoinPermission() {
+      appData.allowStudentJoin = !appData.allowStudentJoin;
+      saveData(); renderLive();
+      showToast(appData.allowStudentJoin ? 'تم السماح للطلاب بالانضمام للبث.' : 'تم إغلاق انضمام الطلاب للبث.');
+    }
+
+    function studentJoinLive() {
+      if (!appData.liveActive || !appData.allowStudentJoin) { showToast('الانضمام غير متاح حالياً.'); return; }
+      studentJoinedLive = true;
+      appData.liveChat.push({ sender: currentUser.name, role: 'student', text: '🎥 انضم إلى البث المباشر.' });
+      saveData(); renderLive(); showToast('تم انضمامك إلى البث المباشر!');
+    }
+
+    function studentLeaveLive() { studentJoinedLive = false; renderLive(); showToast('غادرت البث المباشر.'); }
     liveChatForm.addEventListener('submit', (e) => { e.preventDefault(); const val = liveChatInput.value.trim(); if (!val) return; appData.liveChat.push({ sender: currentUser.name, role: currentUser.role, text: val }); liveChatInput.value = ''; saveData(); renderLive(); });
     function updateLiveTitle() { const t = prompt('عنوان البث الجديد:', appData.liveTitle); if (t?.trim()) { appData.liveTitle = t.trim(); saveData(); renderLive(); showToast('تم تحديث عنوان البث!'); } }
     function raiseHand() { appData.liveChat.push({ sender: currentUser.name, role: currentUser.role, text: '✋ يرفع يده لطلب مداخلة صوتية!' }); saveData(); renderLive(); showToast('تم إرسال طلب رفع اليد!'); }
 
+    // Packages & Students Admin
     savePackageForm.addEventListener('submit', (e) => { e.preventDefault(); const id = editPkgId.value ? Number(editPkgId.value) : null; const name = pkgName.value.trim(), price = pkgPrice.value.trim(), desc = pkgDesc.value.trim(); if (id) { const p = appData.packages.find(x => x.id === id); if (p) { const oldName = p.name; p.name = name; p.price = price; p.desc = desc; appData.users.forEach(u => { if (u.package === oldName) u.package = name; }); } } else appData.packages.push({ id: Date.now(), name, price, desc }); saveData(); resetPkgForm(); renderPackages(); populatePackageSelects(); renderStudentsAdmin(); showToast('تم حفظ الباقة!'); });
     function resetPkgForm() { editPkgId.value = ''; pkgName.value = ''; pkgPrice.value = ''; pkgDesc.value = ''; }
     function editPackage(id) { const p = appData.packages.find(x => x.id === id); if (!p) return; editPkgId.value = p.id; pkgName.value = p.name; pkgPrice.value = p.price; pkgDesc.value = p.desc; }
@@ -1327,192 +1501,47 @@
     createStudentForm.addEventListener('submit', (e) => {
       e.preventDefault();
       if (appData.users.some(u => u.username === newStuUser.value.trim())) { showToast('اسم المستخدم موجود بالفعل!'); return; }
-      appData.users.push({
-        id: Date.now(),
-        username: newStuUser.value.trim(),
-        password: newStuPass.value.trim(),
-        role: 'student',
-        name: newStuName.value.trim(),
-        phone: newStuPhone.value.trim(),
-        birthDate: newStuBirth.value,
-        school: newStuSchool.value.trim(),
-        grade: newStuGrade.value,
-        bio: 'طالب مجتهد.',
-        package: newStuPackage.value,
-        challengePoints: 0,
-        streak: 0,
-        quizCorrect: 0,
-        quizTotal: 0,
-        hourlyQuizSlot: '',
-        hourlyQuizCount: 0,
-        avatar: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=300&q=80'
-      });
-      saveData(); e.target.reset(); renderStudentsAdmin(); renderRatings(); renderHomeLeaderboard(); showToast('تم تسجيل بيانات الطالب وإنشاء حسابه!');
+      appData.users.push({ id: Date.now(), username: newStuUser.value.trim(), password: newStuPass.value.trim(), role: 'student', name: newStuName.value.trim(), phone: newStuPhone.value.trim(), birthDate: newStuBirth.value, school: newStuSchool.value.trim(), grade: newStuGrade.value, bio: 'طالب مجتهد.', package: newStuPackage.value, challengePoints: 0, streak: 0, quizCorrect: 0, quizTotal: 0, hourlyQuizSlot: '', hourlyQuizCount: 0, avatar: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=300&q=80' });
+      saveData(); e.target.reset(); renderStudentsAdmin(); renderRatings(); renderHomeLeaderboard(); populateAssignedStudentSelect(); showToast('تم تسجيل بيانات الطالب وإنشاء حسابه!');
     });
 
-    function openEditStudentModal(id) {
-      const s = appData.users.find(u => u.id === id);
-      if (!s) return;
-      populatePackageSelects();
-      editStuId.value = s.id;
-      editStuName.value = s.name;
-      editStuPhone.value = s.phone || '';
-      editStuBirth.value = s.birthDate || '';
-      editStuSchool.value = s.school || '';
-      editStuGrade.value = s.grade;
-      editStuPackage.value = s.package;
-      editStudentModal.classList.remove('hidden');
-    }
-
+    function openEditStudentModal(id) { const s = appData.users.find(u => u.id === id); if (!s) return; populatePackageSelects(); editStuId.value = s.id; editStuName.value = s.name; editStuPhone.value = s.phone || ''; editStuBirth.value = s.birthDate || ''; editStuSchool.value = s.school || ''; editStuGrade.value = s.grade; editStuPackage.value = s.package; editStudentModal.classList.remove('hidden'); }
     function closeEditStudentModal() { editStudentModal.classList.add('hidden'); }
-
-    teacherEditStudentForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const id = Number(editStuId.value);
-      const s = appData.users.find(u => u.id === id);
-      if (!s) return;
-      const oldName = s.name;
-      s.name = editStuName.value.trim();
-      s.phone = editStuPhone.value.trim();
-      s.birthDate = editStuBirth.value;
-      s.school = editStuSchool.value.trim();
-      s.grade = editStuGrade.value;
-      s.package = editStuPackage.value;
-      appData.ratings.forEach(r => { if (r.studentName === oldName) r.studentName = s.name; });
-      saveData();
-      closeEditStudentModal();
-      renderStudentsAdmin();
-      renderRatings();
-      renderHomeLeaderboard();
-      showToast('تم حفظ تعديلات الطالب مباشرة!');
-    });
+    teacherEditStudentForm.addEventListener('submit', (e) => { e.preventDefault(); const id = Number(editStuId.value); const s = appData.users.find(u => u.id === id); if (!s) return; const oldName = s.name; s.name = editStuName.value.trim(); s.phone = editStuPhone.value.trim(); s.birthDate = editStuBirth.value; s.school = editStuSchool.value.trim(); s.grade = editStuGrade.value; s.package = editStuPackage.value; appData.ratings.forEach(r => { if (r.studentName === oldName) r.studentName = s.name; }); saveData(); closeEditStudentModal(); renderStudentsAdmin(); renderRatings(); renderHomeLeaderboard(); showToast('تم حفظ تعديلات الطالب مباشرة!'); });
 
     function renderPendingProfileRequests() {
       const reqs = appData.pendingProfileRequests || [];
       pendingCountLabel.textContent = `${reqs.length} طلبات`;
       pendingRequestsBadge.textContent = reqs.length;
       pendingRequestsBadge.classList.toggle('hidden', reqs.length === 0);
-
-      if (!reqs.length) {
-        pendingProfileRequestsList.innerHTML = `<div class="text-xs text-cyan-300/75 bg-slate-950/60 p-4 rounded-xl border border-cyan-400/15">لا توجد طلبات تعديل معلقة من الطلاب حالياً.</div>`;
-        return;
-      }
-
+      if (!reqs.length) { pendingProfileRequestsList.innerHTML = `<div class="text-xs text-cyan-300/75 bg-slate-950/60 p-4 rounded-xl border border-cyan-400/15">لا توجد طلبات تعديل معلقة من الطلاب حالياً.</div>`; return; }
       pendingProfileRequestsList.innerHTML = reqs.map(req => {
-        const stu = appData.users.find(u => u.id === req.studentId);
-        if (!stu) return '';
-        return `
-          <div class="bg-slate-950/80 border border-amber-400/40 rounded-2xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-            <div class="space-y-1.5 text-xs">
-              <div class="font-extrabold text-amber-300 text-sm">الطالب: ${stu.name} (@${stu.username}) <span class="text-[11px] text-cyan-300 font-normal">• ${req.requestedAt}</span></div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1 text-cyan-100">
-                <div><span class="text-cyan-400">الاسم:</span> ${stu.name} ← <strong class="text-emerald-300">${req.proposed.name}</strong></div>
-                <div><span class="text-cyan-400">الهاتف:</span> ${stu.phone || '-'} ← <strong class="text-emerald-300">${req.proposed.phone || '-'}</strong></div>
-                <div><span class="text-cyan-400">الميلاد:</span> ${stu.birthDate || '-'} ← <strong class="text-emerald-300">${req.proposed.birthDate || '-'}</strong></div>
-                <div><span class="text-cyan-400">المدرسة:</span> ${stu.school || '-'} ← <strong class="text-emerald-300">${req.proposed.school || '-'}</strong></div>
-                <div><span class="text-cyan-400">الصف:</span> ${stu.grade} ← <strong class="text-emerald-300">${req.proposed.grade}</strong></div>
-                <div><span class="text-cyan-400">النبذة:</span> ${stu.bio || '-'} ← <strong class="text-emerald-300">${req.proposed.bio || '-'}</strong></div>
-              </div>
-            </div>
-            <div class="flex gap-2 shrink-0">
-              <button type="button" onclick="approveProfileRequest(${req.id})" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs"><i class="fa-solid fa-check ml-1"></i>موافقة واعتماد</button>
-              <button type="button" onclick="rejectProfileRequest(${req.id})" class="px-4 py-2 rounded-xl bg-rose-500/25 hover:bg-rose-500/40 border border-rose-400/40 text-rose-200 font-bold text-xs"><i class="fa-solid fa-xmark ml-1"></i>رفض</button>
-            </div>
-          </div>
-        `;
+        const stu = appData.users.find(u => u.id === req.studentId); if (!stu) return '';
+        return `<div class="bg-slate-950/80 border border-amber-400/40 rounded-2xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4"><div class="space-y-1.5 text-xs"><div class="font-extrabold text-amber-300 text-sm">الطالب: ${stu.name} (@${stu.username})</div><div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1 text-cyan-100"><div>الاسم: ${stu.name} ← <strong class="text-emerald-300">${req.proposed.name}</strong></div><div>الهاتف: ${stu.phone || '-'} ← <strong class="text-emerald-300">${req.proposed.phone || '-'}</strong></div><div>المدرسة: ${stu.school || '-'} ← <strong class="text-emerald-300">${req.proposed.school || '-'}</strong></div><div>الصف: ${stu.grade} ← <strong class="text-emerald-300">${req.proposed.grade}</strong></div></div></div><div class="flex gap-2 shrink-0"><button type="button" onclick="approveProfileRequest(${req.id})" class="px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 font-extrabold text-xs">موافقة</button><button type="button" onclick="rejectProfileRequest(${req.id})" class="px-4 py-2 rounded-xl bg-rose-500/25 text-rose-200 font-bold text-xs">رفض</button></div></div>`;
       }).join('');
     }
 
-    function approveProfileRequest(reqId) {
-      const req = appData.pendingProfileRequests.find(r => r.id === reqId);
-      if (!req) return;
-      const stu = appData.users.find(u => u.id === req.studentId);
-      if (stu) {
-        const oldName = stu.name;
-        stu.name = req.proposed.name;
-        stu.phone = req.proposed.phone;
-        stu.birthDate = req.proposed.birthDate;
-        stu.school = req.proposed.school;
-        stu.grade = req.proposed.grade;
-        stu.bio = req.proposed.bio;
-        appData.ratings.forEach(r => { if (r.studentName === oldName) r.studentName = stu.name; });
-      }
-      appData.pendingProfileRequests = appData.pendingProfileRequests.filter(r => r.id !== reqId);
-      saveData();
-      renderPendingProfileRequests();
-      renderStudentsAdmin();
-      renderRatings();
-      renderHomeLeaderboard();
-      showToast('تمت الموافقة واعتماد تعديلات الطالب!');
-    }
-
-    function rejectProfileRequest(reqId) {
-      appData.pendingProfileRequests = appData.pendingProfileRequests.filter(r => r.id !== reqId);
-      saveData();
-      renderPendingProfileRequests();
-      showToast('تم رفض طلب التعديل.');
-    }
+    function approveProfileRequest(reqId) { const req = appData.pendingProfileRequests.find(r => r.id === reqId); if (!req) return; const stu = appData.users.find(u => u.id === req.studentId); if (stu) { Object.assign(stu, req.proposed); } appData.pendingProfileRequests = appData.pendingProfileRequests.filter(r => r.id !== reqId); saveData(); renderPendingProfileRequests(); renderStudentsAdmin(); showToast('تمت الموافقة واعتماد التعديلات!'); }
+    function rejectProfileRequest(reqId) { appData.pendingProfileRequests = appData.pendingProfileRequests.filter(r => r.id !== reqId); saveData(); renderPendingProfileRequests(); showToast('تم رفض الطلب.'); }
 
     function renderStudentsAdmin() {
       renderPendingProfileRequests();
-      studentsTableBody.innerHTML = appData.users.filter(u => u.role === 'student').map(s => `
-        <tr>
-          <td class="p-4 font-bold text-white">${s.name}</td>
-          <td class="p-4 text-xs text-cyan-200">
-            <div><i class="fa-solid fa-phone text-cyan-400 ml-1"></i>${s.phone || '-'}</div>
-            <div class="text-[11px] opacity-80 mt-0.5"><i class="fa-solid fa-cake-candles text-violet-300 ml-1"></i>${s.birthDate || '-'}</div>
-          </td>
-          <td class="p-4 text-xs">
-            <div class="text-white font-semibold">${s.school || '-'}</div>
-            <div class="text-violet-300 mt-0.5">${s.grade}</div>
-          </td>
-          <td class="p-4 text-xs font-mono text-cyan-200">${s.username} / <span class="text-amber-200">${s.password}</span></td>
-          <td class="p-4 text-xs text-cyan-100">${s.package}</td>
-          <td class="p-4">
-            <button type="button" onclick="openEditStudentModal(${s.id})" class="px-3 py-1.5 rounded-xl bg-cyan-500/25 hover:bg-cyan-500/45 border border-cyan-300/35 text-xs font-bold text-cyan-100">
-              <i class="fa-solid fa-pen-to-square ml-1"></i>تعديل البيانات
-            </button>
-          </td>
-        </tr>
-      `).join('');
+      studentsTableBody.innerHTML = appData.users.filter(u => u.role === 'student').map(s => `<tr><td class="p-4 font-bold text-white">${s.name}</td><td class="p-4 text-xs text-cyan-200">${s.phone || '-'}<br><span class="opacity-80">${s.birthDate || '-'}</span></td><td class="p-4 text-xs">${s.school || '-'}<br><span class="text-violet-300">${s.grade}</span></td><td class="p-4 text-xs font-mono text-cyan-200">${s.username} / <span class="text-amber-200">${s.password}</span></td><td class="p-4 text-xs text-cyan-100">${s.package}</td><td class="p-4"><button type="button" onclick="openEditStudentModal(${s.id})" class="px-3 py-1.5 rounded-xl bg-cyan-500/25 border border-cyan-300/35 text-xs font-bold text-cyan-100">تعديل البيانات</button></td></tr>`).join('');
     }
 
     updateProfileForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      const proposed = {
-        name: editProfileName.value.trim(),
-        phone: editProfilePhone.value.trim(),
-        birthDate: editProfileBirth.value,
-        school: editProfileSchool.value.trim(),
-        grade: currentUser.role === 'student' ? editProfileGrade.value : currentUser.grade,
-        bio: editProfileBio.value.trim()
-      };
-
-      if (currentUser.role === 'teacher') {
-        Object.assign(currentUser, proposed);
-        const i = appData.users.findIndex(u => u.id === currentUser.id);
-        if (i !== -1) appData.users[i] = currentUser;
-        saveData(); refreshUserUI(); renderAll();
-        showToast('تم حفظ تعديلاتك مباشرة!');
-        return;
-      }
-
+      const proposed = { name: editProfileName.value.trim(), phone: editProfilePhone.value.trim(), birthDate: editProfileBirth.value, school: editProfileSchool.value.trim(), grade: currentUser.role === 'student' ? editProfileGrade.value : currentUser.grade, bio: editProfileBio.value.trim() };
+      if (currentUser.role === 'teacher') { Object.assign(currentUser, proposed); const i = appData.users.findIndex(u => u.id === currentUser.id); if (i !== -1) appData.users[i] = currentUser; saveData(); refreshUserUI(); renderAll(); showToast('تم حفظ تعديلاتك مباشرة!'); return; }
       appData.pendingProfileRequests = appData.pendingProfileRequests.filter(r => r.studentId !== currentUser.id);
-      appData.pendingProfileRequests.unshift({
-        id: Date.now(),
-        studentId: currentUser.id,
-        requestedAt: new Date().toLocaleString('ar-EG'),
-        proposed
-      });
-      saveData();
-      refreshUserUI();
-      showToast('تم إرسال تعديلاتك إلى المدرس بانتظار الموافقة عليها!');
+      appData.pendingProfileRequests.unshift({ id: Date.now(), studentId: currentUser.id, requestedAt: new Date().toLocaleString('ar-EG'), proposed });
+      saveData(); refreshUserUI(); showToast('تم إرسال تعديلاتك إلى المدرس بانتظار الموافقة!');
     });
 
     changePasswordForm.addEventListener('submit', (e) => { e.preventDefault(); if (oldPassInput.value !== currentUser.password) { showToast('كلمة المرور الحالية غير صحيحة!'); return; } currentUser.password = newPassInput.value.trim(); const i = appData.users.findIndex(u => u.id === currentUser.id); if (i !== -1) appData.users[i] = currentUser; saveData(); e.target.reset(); showToast('تم تغيير كلمة المرور!'); });
     function deleteItem(col, id) { appData[col] = appData[col].filter(x => x.id !== id); saveData(); renderAll(); showToast('تم الحذف.'); }
 
-    function renderAll() { populatePackageSelects(); renderDashboardShelves(); renderQuickQuiz(); renderHomeLeaderboard(); renderVideos(); renderImages(); renderRevisions(); renderExams(); renderHomework(); renderRatings(); renderLive(); if (currentUser.role === 'teacher') { renderPackages(); renderStudentsAdmin(); } }
+    function renderAll() { populatePackageSelects(); populateAssignedStudentSelect(); renderDashboardShelves(); renderQuickQuiz(); renderHomeLeaderboard(); renderVideos(); renderWrittenLessons(); renderAssignedTests(); renderImages(); renderRevisions(); renderExams(); renderHomework(); renderRatings(); renderLive(); if (currentUser.role === 'teacher') { renderPackages(); renderStudentsAdmin(); } }
 
     (function restoreSessionOnLoad() {
       const savedUserId = Number(localStorage.getItem(SESSION_USER_KEY));
